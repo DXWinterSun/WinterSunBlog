@@ -710,6 +710,29 @@
    "status": "已到货",
    "memo": "这首歌我本身就喜欢。",
    "added": "2026-11-22"
+  },
+  {
+   "id": "goo-goo-dolls-superstar-car-wash-jp",
+   "album": "Superstar Car Wash",
+   "artist": "Goo Goo Dolls",
+   "year": 1993,
+   "cover": "goo-goo-dolls-superstar-car-wash-jp.jpg",
+   "ver": "日本版 · Warner Bros. / Metal Blade · 日本制造 · 14首 · 彩色原版内页及另附黑白日文歌词本 · 日版具体编号待核",
+   "status": "品相很好",
+   "memo": "两张日版到了！品相超好🥺",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "sherwood-a-different-light-jp",
+   "album": "A Different Light",
+   "artist": "Sherwood",
+   "year": 2007,
+   "cover": "sherwood-a-different-light-jp.jpg",
+   "ver": "日本版 · RX-014 · MySpace Records / RX-Records · UK PROJECT · 15首，含 Up To My Eyes、The Best In Me (Electro) · 彩色内页及另附黑白日文歌词本",
+   "status": "品相很好",
+   "memo": "两张日版到了！品相超好🥺",
+   "added": "2026-11-29",
+   "wall": "a-different-light"
   }
  ]
 }
