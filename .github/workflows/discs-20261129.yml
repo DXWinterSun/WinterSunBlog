@@ -1,0 +1,45 @@
+name: Register November 29 Japanese CDs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discs-20261129.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Register two received discs with local covers
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python -c 'import json,sys; sys.exit(0 if any(x["id"]=="goo-goo-dolls-superstar-car-wash-jp" for x in json.load(open("_data/discs.json"))["items"]) else 1)'; then
+            python tools/discs/add.py --id goo-goo-dolls-superstar-car-wash-jp --album "Superstar Car Wash" --artist "Goo Goo Dolls" --year 1993 --ver "日本版 · Warner Bros. / Metal Blade · 日本制造 · 14首 · 彩色原版内页及另附黑白日文歌词本 · 日版具体编号待核" --status "品相很好" --memo "两张日版到了！品相超好🥺" --cover-url "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/f6/58/56/f6585632-1801-ff9c-bac8-9a1d8fc75f22/093624919179.jpg/600x600bf-60.jpg"
+          fi
+          if ! python -c 'import json,sys; sys.exit(0 if any(x["id"]=="sherwood-a-different-light-jp" for x in json.load(open("_data/discs.json"))["items"]) else 1)'; then
+            python tools/discs/add.py --id sherwood-a-different-light-jp --album "A Different Light" --artist "Sherwood" --year 2007 --ver "日本版 · RX-014 · MySpace Records / RX-Records · UK PROJECT · 15首，含 Up To My Eyes、The Best In Me (Electro) · 彩色内页及另附黑白日文歌词本" --status "品相很好" --memo "两张日版到了！品相超好🥺" --wall a-different-light --cover-file images/song-a-different-light.jpg
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('_data/discs.json')
+          d=json.loads(p.read_text())
+          for a in d['items']:
+              if a['id'] in ('goo-goo-dolls-superstar-car-wash-jp','sherwood-a-different-light-jp'):
+                  a['added']='2026-11-29'
+                  assert a['cover'] and (Path('discs/covers')/a['cover']).is_file()
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
+          PY
+          git add _data/discs.json discs/covers/goo-goo-dolls-superstar-car-wash-jp.jpg discs/covers/sherwood-a-different-light-jp.jpg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · 新到两张日版 CD'
+          git pull --rebase origin main
+          git push origin HEAD:main
