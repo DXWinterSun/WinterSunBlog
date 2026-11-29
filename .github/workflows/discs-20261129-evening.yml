@@ -1,0 +1,26 @@
+name: Register four received CDs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discs-20261129-evening.yml','tools/discs/register-20261129-evening.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/discs/register-20261129-evening.py
+      - run: |
+          git add _data/discs.json discs/covers/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · 新到四张 CD'
+          git pull --rebase origin main
+          git push origin HEAD:main
