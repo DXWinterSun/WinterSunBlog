@@ -1,0 +1,47 @@
+name: Register Live in Buffalo CD and DVD
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discs-20261130-buffalo.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Register physical release and archive official cover
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -c 'import json,sys;sys.exit(0 if any(x["id"]=="goo-goo-dolls-live-in-buffalo" for x in json.load(open("_data/discs.json"))["items"]) else 1)'; then exit 0; fi
+          art=$(python - <<'PY'
+          import urllib.request,json
+          req=urllib.request.Request('https://itunes.apple.com/lookup?id=1109656825&country=us&entity=album',headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:d=json.load(r)
+          a=next(x for x in d['results'] if x.get('wrapperType')=='collection' and 'buffalo' in x.get('collectionName','').lower())
+          assert 'goo goo dolls' in a['artistName'].lower()
+          print(a['artworkUrl100'].replace('100x100bb','600x600bb'))
+          PY
+          )
+          python tools/discs/add.py --id goo-goo-dolls-live-in-buffalo --album "Live in Buffalo: July 4th, 2004" --artist "Goo Goo Dolls" --year 2004 --ver "Warner Bros. · Digipak CD+DVD · 48867-2 · 093624886723（卖家实拍，压制地区待核）· CD 20首，DVD 19首现场及幕后、乐队评论音轨 · Dolby Surround / Dolby 2.0 / Commentary" --status "已到货 · DVD正常进入菜单" --memo "我特别喜欢 Iris的那个现场，他们下着雨，然后这样特别好看。" --cover-url "$art"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('_data/discs.json');d=json.loads(p.read_text())
+          a=next(x for x in d['items'] if x['id']=='goo-goo-dolls-live-in-buffalo')
+          a['added']='2026-11-30'
+          assert (Path('discs/covers')/a['cover']).is_file()
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
+          PY
+          git add _data/discs.json discs/covers/goo-goo-dolls-live-in-buffalo.jpg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · Live in Buffalo CD+DVD'
+          git pull --rebase origin main
+          git push origin HEAD:main
