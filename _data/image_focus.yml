@@ -723,3 +723,14 @@
   card: "100% 50%"
   banner: "50% 0%"
   banner_m: "100% 50%"
+"randy-next-door.jpeg":
+  x: 65.0
+  y: 24.0
+  w: 173
+  h: 130
+  fs: 28.0
+  sq: "100% 50%"
+  card: "50% 10%"
+  banner: "50% 8%"
+  banner_m: "50% 10%"
+  manual: true

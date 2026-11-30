@@ -1004,3 +1004,19 @@
   text_en: "Doughnut Glaze"
   muted_cn: "雨街铅色"
   muted_en: "Rainy-Street Lead"
+
+"Right Next Door":          # Randy Collins · Clownhouse · Sam Rockwell · 色卡同源画册 id: randy
+  mf_id: randy
+  accent: "#5b82d0"
+  accent_ink: "#405d9c"
+  bg: "#141b2a"
+  text: "#eee9dd"
+  muted: "#b58d82"
+  accent_cn: "夹克宝蓝"
+  accent_en: "Varsity Blue"
+  bg_cn: "门廊夜色"
+  bg_en: "Porch Midnight"
+  text_cn: "栏杆漆白"
+  text_en: "Painted Rail"
+  muted_cn: "衬衫暗红"
+  muted_en: "Faded Plaid"

@@ -1,6 +1,6 @@
 # Randy Collins · 新角色完整配置
 
-状态：全部配置完成；2026-11-16 Winter 已确认全部新增文案，并明确授权“都上线吧”。画册正文已获认可，原样保留；邻家 AU 仍在独立档案中。
+状态：全部配置完成；2026-12-01 邻家大学 AU《Right Next Door》第 01—05 章已正式上线，角色联动入口已同步。
 
 ## 完成清单
 
@@ -14,7 +14,7 @@
 | 深夜热线 | 10 类情境、22 条回复，playful 声口，无新造专属昵称 |
 | 冬的岛屿 | 住宅区白栏杆小楼，地图重新生成，原有 66 户不变 |
 | 放映室／游戏厅／节目单 | 共用角色数据自动增加 Randy，人数文案补齐 |
-| AU 入口 | 本次未发布 AU 系列，不制造不存在的博客链接；保留先前独立归档 |
+| AU 入口 | 《Right Next Door》第 01—05 章上线；画册、测验、光谱、台词墙与岛屿均链接到 /series/right-next-door/。 |
 
 ## 色卡
 
@@ -225,3 +225,12 @@ Winter 已批准四色及六维 7/2/4/8/4/4。往后默认对话内预览；本�
 ## 姓名补全
 
 全名 Randy Collins。画册、测验、光谱、色卡、台词与热线共用姓名已统一；叙事中保留 Randy 简称。来源：https://www.fandango.com/clownhouse-214898/cast-and-crew 。
+
+## 2026-12-01 · Right Next Door 上线
+
+- 系列首页：`series/right-next-door/index.html`
+- 正篇：第 01—05 章
+- 封面：`images/randy-next-door.jpeg`（Winter 提供）
+- 配色：沿用 Randy 画册四色
+- 互链：many-faces / quiz / spectrum / lines / island 已同步
+- 当前进度：ongoing；下一章从第 05 章“四点接你”之后续写

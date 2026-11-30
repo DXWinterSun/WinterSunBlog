@@ -1362,7 +1362,7 @@ residents:
   - id: randy
     name: "Randy"
     full: "Randy Collins"
-    mf: randy
+    series: "Right Next Door"
     home: "白栏杆后面那栋吵吵闹闹的房子"
     region: "小镇边上的住宅区 · 门廊留灯的那一家"
     zone: suburb
