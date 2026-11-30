@@ -448,6 +448,17 @@
   card: "50% 50%"
   banner: "50% 0%"
   banner_m: "0% 50%"
+"randy-next-door.jpeg":
+  x: 65.0
+  y: 24.0
+  w: 173
+  h: 130
+  fs: 28.0
+  sq: "100% 50%"
+  card: "50% 10%"
+  banner: "50% 8%"
+  banner_m: "50% 10%"
+  manual: true
 "rob-cove-au.jpeg":
   x: 51.6
   y: 30.7
@@ -558,6 +569,17 @@
   card: "50% 32%"
   banner: "50% 31%"
   banner_m: "50% 22%"
+"song-cant-love-cant-hurt.jpg":
+  x: 44.8
+  y: 53.8
+  w: 600
+  h: 600
+  score: 0.93
+  fs: 6.3
+  sq: "50% 50%"
+  card: "50% 60%"
+  banner: "50% 55%"
+  banner_m: "50% 57%"
 "song-clumsy-words.jpg":
   x: 25.8
   y: 59.0
@@ -575,7 +597,7 @@
   w: 600
   h: 600
   score: 0.93
-  fs: 27.8
+  fs: 27.7
   sq: "50% 50%"
   card: "50% 8%"
   banner: "50% 6%"
@@ -602,6 +624,17 @@
   card: "50% 0%"
   banner: "50% 0%"
   banner_m: "50% 0%"
+"song-the-way-it-was.jpg":
+  x: 53.1
+  y: 52.0
+  w: 1200
+  h: 1200
+  score: 0.92
+  fs: 10.8
+  sq: "50% 50%"
+  card: "50% 55%"
+  banner: "50% 49%"
+  banner_m: "50% 49%"
 "the-most-powerful-man.jpeg":
   x: 83.4
   y: 28.9
@@ -723,14 +756,3 @@
   card: "100% 50%"
   banner: "50% 0%"
   banner_m: "100% 50%"
-"randy-next-door.jpeg":
-  x: 65.0
-  y: 24.0
-  w: 173
-  h: 130
-  fs: 28.0
-  sq: "100% 50%"
-  card: "50% 10%"
-  banner: "50% 8%"
-  banner_m: "50% 10%"
-  manual: true
