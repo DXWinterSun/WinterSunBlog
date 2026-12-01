@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "updated": "2026-11-27",
-  "note": "在手与在途分开记录，quantity为两者之和。2026-11-25最新四张到货后，2010 Upper Deck《钢铁侠2》横版剧情卡现货26张、9款（#20×6、#65×4、#26×3、#43×3、#44×3、#31×2、#42×2、#32×2、#18×1）；原在途#32已到手。2026-11-27新拍下2016 Topps Hero Attax #34、#61各1张，均待收货，发货尚未确认。AA #35单独计1张。衣料卡IMC-8×1、IMC-11×2。当前详细图鉴确认在手89张；未核清项目继续保留null/“待核对”，不擅自按0处理。",
+  "updated": "2026-12-01",
+  "note": "在手与在途分开记录，quantity 为两者之和。2026-12-01 到货后，2010 Upper Deck《钢铁侠2》横版剧情卡在手28张、9款（#20×7、#65×4、#26×3、#43×3、#44×3、#31×2、#42×2、#32×3、#18×1）。Hero Attax #34、#61各1张已到手；2012 Avengers Assemble #41 Happy、#32 Vanko 为赠卡，各1张，#35 Justin 仍单独计1张。衣料卡 IMC-8×1、IMC-11×2。当前详细图鉴确认在手95张；未核清项目保留待核对。",
   "cards": [
     {
       "id": "im2-26",
@@ -176,13 +176,13 @@
       "series": "2010 · Upper Deck Iron Man 2",
       "number": "20",
       "kind": "剧情卡",
-      "quantity": 6,
+      "quantity": 7,
       "image": "images/im2-20.jpg",
       "variant": "基础版",
-      "note": "共6张；前两批共4张，2026-11-25两次到货各增加1张。",
+      "note": "共6张；前两批共4张，2026-11-25两次到货各增加1张。 2026-12-01 再到1张，在手共7张。",
       "photo": "卡面参考图",
       "status": "已到手",
-      "on_hand": 6,
+      "on_hand": 7,
       "in_transit": 0,
       "detailImages": [
         {
@@ -196,6 +196,10 @@
         {
           "label": "2026-11-25 四张到货合照",
           "image": "images/im2-four-arrivals-20261125.jpg"
+        },
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
         }
       ]
     },
@@ -220,18 +224,22 @@
       "series": "2010 · Upper Deck Iron Man 2",
       "number": "32",
       "kind": "剧情卡",
-      "quantity": 2,
+      "quantity": 3,
       "image": "images/im2-32.jpg",
       "variant": "基础版",
-      "note": "工厂与Vanko对话共2张；原在途1张已于2026-11-25到手，目前无在途。",
+      "note": "工厂与Vanko对话共2张；原在途1张已于2026-11-25到手，目前无在途。 2026-12-01 再到1张，在手共3张。",
       "photo": "卡面参考图",
       "status": "已到手",
-      "on_hand": 2,
+      "on_hand": 3,
       "in_transit": 0,
       "detailImages": [
         {
           "label": "2026-11-25 四张到货合照",
           "image": "images/im2-four-arrivals-20261125.jpg"
+        },
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
         }
       ]
     },
@@ -426,11 +434,21 @@
       "quantity": 1,
       "image": "images/attax34.jpg",
       "variant": "Mirror Foil",
-      "note": "2026-11-27 已拍下1张（灰西装蜂巢背景）；发货尚未确认。",
+      "note": "2026-11-27 拍下1张，2026-12-01 已到手。",
       "photo": "卡面参考图",
-      "status": "在途",
-      "on_hand": 0,
-      "in_transit": 1
+      "status": "已到手",
+      "on_hand": 1,
+      "in_transit": 0,
+      "detailImages": [
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
+        },
+        {
+          "label": "2026-12-01 赠卡与 Hero Attax 卡背实拍",
+          "image": "images/arrivals-20261201-back.svg"
+        }
+      ]
     },
     {
       "id": "attax61",
@@ -441,11 +459,21 @@
       "quantity": 1,
       "image": "images/attax61.jpg",
       "variant": "基础版",
-      "note": "2026-11-27 已拍下1张（厂房灰色三件套）；发货尚未确认。",
+      "note": "2026-11-27 拍下1张，2026-12-01 已到手。",
       "photo": "卡面参考图",
-      "status": "在途",
-      "on_hand": 0,
-      "in_transit": 1
+      "status": "已到手",
+      "on_hand": 1,
+      "in_transit": 0,
+      "detailImages": [
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
+        },
+        {
+          "label": "2026-12-01 赠卡与 Hero Attax 卡背实拍",
+          "image": "images/arrivals-20261201-back.svg"
+        }
+      ]
     },
     {
       "id": "missions197",
@@ -587,6 +615,56 @@
       "on_hand": 54,
       "in_transit": 0,
       "shelfId": "mu48ssu7-y9i98"
+    },
+    {
+      "id": "aa41",
+      "number": "41",
+      "name": "Happy 到达 Hammer Industries",
+      "series": "2012 · Upper Deck Avengers Assemble",
+      "kind": "剧情卡",
+      "quantity": 1,
+      "image": "images/aa41.svg",
+      "variant": "基础版",
+      "note": "卖家赠卡。Happy Hogan 在 Hammer Industries 下车，卡面能看到 HAMMER 招牌；卡背说明他把 Rushman 送到这里。",
+      "photo": "到货正面实拍",
+      "status": "已到手",
+      "on_hand": 1,
+      "in_transit": 0,
+      "detailImages": [
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
+        },
+        {
+          "label": "2026-12-01 赠卡与 Hero Attax 卡背实拍",
+          "image": "images/arrivals-20261201-back.svg"
+        }
+      ]
+    },
+    {
+      "id": "aa32",
+      "number": "32",
+      "name": "Ivan Vanko · 摩纳哥",
+      "series": "2012 · Upper Deck Avengers Assemble",
+      "kind": "剧情卡",
+      "quantity": 1,
+      "image": "images/aa32.svg",
+      "variant": "基础版",
+      "note": "卖家赠卡。卡面是 Ivan Vanko 的单人镜头，卡背讲述他在摩纳哥赛道突袭 Stark。",
+      "photo": "到货正面实拍",
+      "status": "已到手",
+      "on_hand": 1,
+      "in_transit": 0,
+      "detailImages": [
+        {
+          "label": "2026-12-01 到货正面合照",
+          "image": "images/arrivals-20261201-front.svg"
+        },
+        {
+          "label": "2026-12-01 赠卡与 Hero Attax 卡背实拍",
+          "image": "images/arrivals-20261201-back.svg"
+        }
+      ]
     }
   ],
   "legacy": [
@@ -613,5 +691,5 @@
     }
   ],
   "in_transit_pending": false,
-  "in_transit_note": "截至2026-11-27，已确认购入尚未到手2张：Hero Attax #34、#61各1张。此口径包括已购待发货，发货尚未确认。"
+  "in_transit_note": "2026-12-01 Hero Attax #34、#61 各1张均已到手；目前没有已确认在途卡。"
 }
