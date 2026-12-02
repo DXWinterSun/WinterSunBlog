@@ -1,0 +1,54 @@
+name: Register December 2 received CDs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discs-20261202-batch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Add received CDs with local covers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, urllib.request, subprocess, sys
+          from pathlib import Path
+          p=Path('_data/discs.json')
+          items=[
+            ('goo-goo-dolls-jed','Jed','Goo Goo Dolls',1989,'硬盒 CD · 原专辑14首 · 实物发行地区、编号待核','56820020',None),
+            ('goo-goo-dolls-hold-me-up-jp','Hold Me Up','Goo Goo Dolls',1990,'日本版 · 硬盒 CD · 卖家实拍附腰封与日文歌词册 · 14首 · 具体发行编号待核','60380109',None),
+            ('jacks-mannequin-transit-cd-dvd','Everything in Transit',"Jack's Mannequin",2005,'CD+DVD 双碟版 · 硬盒 · 与原有单CD版分开收藏 · DVD标识可见 · 具体发行编号、地区待核',None,'discs/covers/jacks-mannequin-transit.jpg')]
+          for sid,title,artist,year,ver,apple,local in items:
+              d=json.loads(p.read_text())
+              if any(x['id']==sid for x in d['items']):continue
+              cmd=[sys.executable,'tools/discs/add.py','--id',sid,'--album',title,'--artist',artist,'--year',str(year),'--ver',ver,'--status','已到货']
+              if local: cmd+=['--cover-file',local,'--wall','everything-in-transit']
+              else:
+                  req=urllib.request.Request('https://itunes.apple.com/lookup?id='+apple+'&country=us',headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=30) as r: entries=json.load(r)['results']
+                  a=next(x for x in entries if x.get('collectionName','').lower()==title.lower() and 'goo goo dolls' in x.get('artistName','').lower())
+                  cmd+=['--cover-url',a['artworkUrl100'].replace('100x100bb','600x600bb')]
+              subprocess.run(cmd,check=True)
+          d=json.loads(p.read_text())
+          for sid in [x[0] for x in items]+['goo-goo-dolls-ego-jp']:
+              a=next(x for x in d['items'] if x['id']==sid)
+              a['added']='2026-12-02'
+              assert a['cover'] and (Path('discs/covers')/a['cover']).is_file()
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
+          PY
+          git add _data/discs.json discs/covers/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · 12月2日到货三张及海报版核对'
+          git pull --rebase origin main
+          git push origin HEAD:main
