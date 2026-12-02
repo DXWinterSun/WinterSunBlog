@@ -3,10 +3,10 @@
 ## 状态
 
 - 2026-12-02：按 Winter 本轮口述完成第一稿。
-- 状态：**待审，未上线，不进入正式连续性**。
+- 状态：**Winter 已批准，2026-12-02 已上线**。
 - 类型：Extra；默认时间为 2005 年 5 月底（Ch46《第七回》之后）。
 
-## 本轮确认的新设定（待 Winter 审定）
+## 已确认的新设定
 
 - Mara 与 Frank 年龄相仿，1992 年 12 月认识；约 1993 年交往。
 - 两人是真正意义上的旧日恋人，但关系不稳定：七个月的相处被 Frank 数次突然离开拉长到约一年。
@@ -41,15 +41,16 @@
 - 鉴定：Winter 不否定照片和过去，只把那一段 Frank 纳入自己认识的完整人。
 - 与番外八《我火的是我想得出来》轻度呼应：Winter 也会想象旧恋人的身体记忆，但不重复 Hale 的不存在情敌结构。
 
-## 如获批准后的发布建议
+## 发布记录
 
-- 标题：`Extra · 她见过二十五岁的你 — The Real Thing`
+- 标题：`📸 Extra · 她见过二十五岁的你 — The Real Thing`
 - chapter_kind：`extra`
 - story_time：`2005`
 - mood 建议：`怅惘 · 缱绻`
 - summary 建议：`她见过二十五岁的你。那时候，我才十五岁。`
-- series_order：发布时按届时线上最新顺序确定，不在待审阶段预占。
-- 建议 slug：`the-real-thing-extra-she-knew-you-at-twenty-five`
+- series_order：`55`
+- 文件：`_posts/2026-12-02-the-real-thing-extra-she-knew-you-at-twenty-five.md`
+- 上线日期：`2026-12-02 10:47:02 +0800`
 
 ## 后续可选
 
