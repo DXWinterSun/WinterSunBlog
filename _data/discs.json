@@ -800,6 +800,40 @@
    "status": "已到货 · 海报实物确认 · CD硬盒有裂痕",
    "memo": "",
    "added": "2026-12-02"
+  },
+  {
+   "id": "goo-goo-dolls-jed",
+   "album": "Jed",
+   "artist": "Goo Goo Dolls",
+   "year": 1989,
+   "cover": "goo-goo-dolls-jed.jpg",
+   "ver": "硬盒 CD · 原专辑14首 · 实物发行地区、编号待核",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "goo-goo-dolls-hold-me-up-jp",
+   "album": "Hold Me Up",
+   "artist": "Goo Goo Dolls",
+   "year": 1990,
+   "cover": "goo-goo-dolls-hold-me-up-jp.jpg",
+   "ver": "日本版 · 硬盒 CD · 卖家实拍附腰封与日文歌词册 · 14首 · 具体发行编号待核",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "jacks-mannequin-transit-cd-dvd",
+   "album": "Everything in Transit",
+   "artist": "Jack's Mannequin",
+   "year": 2005,
+   "cover": "jacks-mannequin-transit-cd-dvd.jpg",
+   "ver": "CD+DVD 双碟版 · 硬盒 · 与原有单CD版分开收藏 · DVD标识可见 · 具体发行编号、地区待核",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-02",
+   "wall": "everything-in-transit"
   }
  ]
 }
