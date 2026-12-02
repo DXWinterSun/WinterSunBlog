@@ -2834,3 +2834,13 @@ Ch38 旁白已经写着「三件事，同一年。**他一件都没有跟另外�
 - Winter 的黏不是想藏起他，而是喜欢别人也看见他的耀眼，同时享受自己仍能碰着他。
 - 若获批上线：建议标题 `🫂 Extra · 你松手干什么 — The Real Thing`，story_time `2005`，mood `炽恋 · 缱绻`，summary「他没有变得黯淡。你一松手，他就来找你。」，series_order `56`。
 
+## 2026-12-02 待审新增 · 《我们的蜜月走得慢》
+
+- **状态：待 Winter 审阅；未批准，未上线。**
+- 文件：`.claude/bibles/the-real-thing-revised/extra-road-trip.md`；创作笔记：`extra-road-trip-notes.md`。
+- 时间：2005 年 6 月初，6 月 12 日婚礼一周年前；接在两篇 2005 年 5 月番外之后。
+- 路线：Newport → Camden → Bar Harbor / Cadillac Mountain，Frank 驾驶 Winter 送他的流光银 2003 Aston Martin V12 Vanquish；Frank Jr. 固定在仪表台。
+- 核心事件：装行李与慢路北上 → Maine 超速罚单 → 旅馆里第一次自称“度蜜月” → Bar Harbor 临海餐厅被公开介绍为 Mercer 先生和 Mercer 太太、Frank 带她跳舞 → Winter 主动加入“快结婚一年仍在度蜜月”的小骗局 → 山顶合影 → 回程故意错过 Newport 出口。
+- 人物落点：Frank 的舞长在身上，不只发生于舞池；他一路用油嘴滑舌的方式公开夸太太，爱美、耀眼、风流而忠诚。Winter 说“我丈夫跳舞真好看”，他要求重说“我丈夫”。
+- 照片母题：回扣 Mara 的 1993 年单人车边照；这次车属于 Frank，他主动请陌生人掌镜，把 Winter 拉进照片。
+- 题名暂定 `🚘 Extra · 我们的蜜月走得慢`；若上线建议 order 57，story_time `2005`，mood `絮语 · 缱绻`，summary「结婚快一年，他们才把蜜月慢慢开到 Maine。」
