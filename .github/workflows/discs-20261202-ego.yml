@@ -1,0 +1,46 @@
+name: Register Japanese Ego CD with poster
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/discs-20261202-ego.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Register received Japanese CD and local artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -c 'import json,sys;sys.exit(0 if any(x["id"]=="goo-goo-dolls-ego-jp" for x in json.load(open("_data/discs.json"))["items"]) else 1)'; then exit 0; fi
+          art=$(python - <<'PY'
+          import urllib.request,json
+          req=urllib.request.Request('https://itunes.apple.com/lookup?id=374124664&country=us',headers={'User-Agent':'Mozilla/5.0'})
+          with urllib.request.urlopen(req,timeout=30) as r:d=json.load(r)
+          a=next(x for x in d['results'] if 'what i learned about ego' in x.get('collectionName','').lower() and 'goo goo dolls' in x.get('artistName','').lower())
+          print(a['artworkUrl100'].replace('100x100bb','600x600bb'))
+          PY
+          )
+          python tools/discs/add.py --id goo-goo-dolls-ego-jp --album "What I Learned About Ego, Opinion, Art & Commerce (1987–2000)" --artist "Goo Goo Dolls" --year 2001 --ver "日本首批发行 · WPCR-10960 · 23首（日本版加收 Name）· 附原装彩色三人合照折叠海报（实物印有 WPCR-10960 / not for sale）· 卖家图示附腰封" --status "已到货 · 海报实物确认 · CD硬盒有裂痕" --cover-url "$art"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('_data/discs.json');d=json.loads(p.read_text())
+          a=next(x for x in d['items'] if x['id']=='goo-goo-dolls-ego-jp')
+          a['added']='2026-12-02'
+          assert (Path('discs/covers')/a['cover']).is_file()
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n')
+          PY
+          git add _data/discs.json discs/covers/goo-goo-dolls-ego-jp.jpg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · Ego 日本首批附海报'
+          git pull --rebase origin main
+          git push origin HEAD:main
