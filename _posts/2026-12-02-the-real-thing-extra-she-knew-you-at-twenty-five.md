@@ -25,11 +25,6 @@ tags: [Frank Mercer, Sam Rockwell, AU, The Real Thing, 怅惘, 缱绻]
 
 ---
 
-<div class="c-polaroid" role="group" aria-label="1993年夏天的拍立得">
-  <div class="c-polaroid__shot">二十五岁的 Frank 靠在一辆红色敞篷车旁边。衬衫很贵，车不是他的。</div>
-  <span class="c-polaroid__caption">FRANK · SUMMER 1993</span>
-</div>
-
 五月底的一个礼拜五，Frank 给你打电话。
 
 “你今天几点结束，honey。”
@@ -635,6 +630,11 @@ Frank 没有拆。
 一张便笺。
 
 一张拍立得。
+
+<div class="c-polaroid" role="group" aria-label="1993年夏天的拍立得">
+  <div class="c-polaroid__shot">二十五岁的 Frank 靠在一辆红色敞篷车旁边。衬衫很贵，车不是他的。</div>
+  <span class="c-polaroid__caption">FRANK · SUMMER 1993</span>
+</div>
 
 ---
 
