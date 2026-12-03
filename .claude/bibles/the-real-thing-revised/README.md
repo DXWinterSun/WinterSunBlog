@@ -10,7 +10,7 @@
 | `extra-hale.md` | 番外八《我火的是我想得出来》（2004 秋） | 已上线 | Extra（order 54） |
 | `extra-polaroid.md` | 番外《她见过二十五岁的你》（2005-05） | **已上线** | Extra（order 55） |
 | `extra-clingy.md` | 番外《你松手干什么》（2005-05，拍立得次日） | **正式，未上线**（v2；v1 已归档） | Extra（若上线建议 order 56） |
-| `extra-road-trip.md` | 番外《我们的蜜月走得慢》（2005-06，Maine road trip） | **v2 待审，未上线**（v1 已归档） | Extra（若上线建议 order 57） |
+| `extra-road-trip.md` | 番外《我们的蜜月走得慢》（2005-06，Maine road trip） | **v2 已上线**（v1 已归档） | Extra（order 57） |
 | `ch44-aurora.md` | 极光《他没有在看天》（2005-01） | **未给她看过**，压着 | 圣诞之后 |
 | `ch46-march2.md` | 忌日《第七回》（2005-03-02） | 已上线（现为 Chapter 46，极光写出来后再往后挪） | 极光之后 |
 | `extra-greg.md` | 番外五《那个 Greg》（时间浮动） | 已上线 | Extra |
