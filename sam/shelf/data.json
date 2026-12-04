@@ -1570,6 +1570,19 @@
       "wish": 0,
       "added": 1796123940000,
       "quantity": 2
+    },
+    {
+      "id": "shelf-20261202-clownhouse-au-dvd",
+      "name": "《小丑屋》",
+      "type": "disc",
+      "spec": "DVD · 澳版 · 全区（封底标注） · NTSC",
+      "charId": "randy",
+      "date": "2026-12-02",
+      "note": "Rarewaves 购入，条码 9317486002543。封套有澳洲蓝色 M 分级标，封底标注 ALL / NTSC，列有院线预告。到手后已在松下 DP-UB150GK 蓝光机上实播，正片正常。",
+      "nas": 0,
+      "signed": 0,
+      "wish": 0,
+      "added": 1796399329700
     }
   ]
 }
