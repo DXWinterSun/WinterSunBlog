@@ -17,5 +17,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh api "repos/$GH_REPO/pages" --jq '{build_type,source,status,html_url}'
-          gh api "repos/$GH_REPO/actions/workflows" --jq '.workflows[] | {name,path,state}'
+          gh api "repos/$GH_REPO/pages/builds/latest" --jq '{status,error,commit,created_at,updated_at}'
+          gh api "repos/$GH_REPO/pages/builds" --jq '.[0:5] | map({status,error,commit,created_at})'
