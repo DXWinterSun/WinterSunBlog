@@ -1,18 +1,21 @@
-name: Refresh Pages after disc materials archive
+name: Inspect Pages publication configuration
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/refresh-disc-materials-pages.yml']
   workflow_dispatch:
 permissions:
-  actions: write
+  actions: read
   contents: read
+  pages: read
 jobs:
-  refresh:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Request existing site publication on main
+      - name: Read current publishing mode
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run jekyll-gh-pages.yml --ref main
+        run: |
+          gh api "repos/$GH_REPO/pages" --jq '{build_type,source,status,html_url}'
+          gh api "repos/$GH_REPO/actions/workflows" --jq '.workflows[] | {name,path,state}'
