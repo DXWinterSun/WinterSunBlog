@@ -1,0 +1,75 @@
+name: Archive John Rzeznik Australian single images
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/disc-materials-20261205.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Save and verify four source images and add archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, urllib.request, io, time, hashlib
+          from pathlib import Path
+          from PIL import Image
+          data=json.loads("{\"items\":[{\"id\":\"john-rzeznik-im-still-here-au-2002\",\"artist\":\"John Rzeznik\",\"album\":\"I'm Still Here (Jim's Theme)\",\"year\":2002,\"category\":\"单曲 CD · 包装与碟面\",\"edition\":\"澳大利亚增强型 CD 单曲（Enhanced CD）\",\"catalog\":\"TREASURE1 / 021322\",\"barcode\":\"9397600213222\",\"label\":\"Walt Disney Records / Hollywood Records\",\"status\":\"仅电子物料 · 实体尚未入藏\",\"added\":\"2026-12-05\",\"source\":\"Melbourne Bargains · eBay 商品图\",\"source_url\":\"https://www.ebay.com.au/itm/278380968255\",\"tracks\":[\"I'm Still Here\",\"I'm Still Here (Instrumental)\",\"I'm Still Here (CD-ROM Video)\"],\"images\":[{\"file\":\"01-front.webp\",\"caption\":\"正封\",\"width\":600,\"height\":520},{\"file\":\"02-front-and-spine.webp\",\"caption\":\"正封及侧边\",\"width\":644,\"height\":500},{\"file\":\"03-disc.webp\",\"caption\":\"彩印碟面\",\"width\":597,\"height\":600},{\"file\":\"04-back.webp\",\"caption\":\"背封\",\"width\":600,\"height\":542}]}]}")
+          item=data['items'][0]
+          root=Path('discs/materials/assets')/item['id']
+          root.mkdir(parents=True,exist_ok=True)
+          ids=["Sq4AAeSweGhqqq-j","EwYAAeSwWP1qqq-k","PS4AAeSwfmBqqq-l","jswAAeSw2DJqqq-m"]
+          expected=[(600,520),(644,500),(597,600),(600,542)]
+          for idx,(i,info) in enumerate(zip(ids,item['images'])):
+              url=f'https://i.ebayimg.com/images/g/{i}/s-l1600.webp'
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'image/webp,image/*,*/*','Referer':'https://www.ebay.com.au/'})
+                      with urllib.request.urlopen(req,timeout=25) as resp: raw=resp.read()
+                      im=Image.open(io.BytesIO(raw))
+                      im.load()
+                      assert im.format=='WEBP', (url,im.format)
+                      assert im.size==expected[idx], (url,im.size,expected[idx])
+                      (root/info['file']).write_bytes(raw)
+                      print(info['file'], im.size, hashlib.sha256(raw).hexdigest())
+                      info['source_url']=url
+                      break
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(2)
+          # Only publish the gallery after all four image downloads pass validation.
+          data_path=Path('_data/disc_materials.json')
+          if data_path.exists():
+              old=json.loads(data_path.read_text())
+              old['items']=[x for x in old['items'] if x['id']!=item['id']]+[item]
+              data=old
+          data_path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+          page_path=Path('discs/materials/index.html')
+          if not page_path.exists():
+              page_path.write_text("---\nlayout: home\ntitle: 冬的碟柜 · 电子物料\npermalink: /discs/materials/\nnav_active: notes\ndescription: \"唱片的封面、碟面、内页与稀有版本电子档案。\"\n---\n{% assign materials = site.data.disc_materials.items %}\n{% assign artists = materials | group_by: \"artist\" | sort: \"name\" %}\n<section class=\"c-hero c-hero--filter\">\n  <div class=\"c-hero__eyebrow\">Desk · Discs · Digital Archive</div>\n  <h1 class=\"c-hero__title\">电子<em>物料</em></h1>\n  <div class=\"c-hero__byline\"><span class=\"c-hero__byline-rule\"></span><span class=\"c-hero__byline-text\">{{ materials.size }} 套 · 独立于实体收藏</span><span class=\"c-hero__byline-rule\"></span></div>\n</section>\n<style>\n.disc-mat { margin: 0 auto; max-width: 52rem; }\n.disc-mat-card { border: 1px solid currentColor; border-color: color-mix(in srgb,currentColor 18%,transparent); border-radius: 12px; padding: clamp(.8rem,3vw,1.4rem); margin: 1rem 0 2rem; }\n.disc-mat-card h3 { font-size: 1.35rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }\n.disc-mat-meta { font-size: .88rem; line-height: 1.7; margin: .2rem 0 .8rem; }\n.disc-mat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }\n.disc-mat-grid figure { margin: 0; min-width: 0; }\n.disc-mat-grid img { display:block; width:100%; height:auto; border-radius:5px; }\n.disc-mat-grid a { display:block; }\n.disc-mat-grid figcaption { font-size:.83rem; text-align:center; padding:.4rem 0; }\n.disc-mat-src { font-size:.82rem; overflow-wrap:anywhere; }\n.disc-mat-card details { font-size:.88rem; margin:.6rem 0; }\n.disc-mat-card summary { cursor:pointer; }\n@media(max-width:480px){.disc-mat-grid{gap:.65rem}.disc-mat-card h3{font-size:1.15rem}}\n</style>\n<section class=\"c-discs disc-mat\">\n  <a class=\"c-discs__back\" href=\"{{ site.baseurl }}/discs/\">‹ 回冬的碟柜</a>\n  <p class=\"disc-mat-meta\">暂未收到的实体唱片，也可以先珍藏它的封面、碟面与相关图像。点击图片查看原图；电子档案不计入实体唱片数量。</p>\n  <nav class=\"c-discs__bands\" aria-label=\"按艺人跳转\">\n    {% for artist in artists %}<a href=\"#artist-{{ artist.name | slugify }}\">{{ artist.name | escape }}<small>{{ artist.items.size }}</small></a>{% endfor %}\n  </nav>\n  {% for artist in artists %}\n  <section class=\"c-discs__band\" id=\"artist-{{ artist.name | slugify }}\">\n    <h2 class=\"c-discs__band-h\"><span>{{ artist.name | escape }}</span><small>{{ artist.items.size }} 套</small></h2>\n    {% assign sorted = artist.items | sort: \"year\" %}\n    {% for m in sorted %}\n    <article class=\"disc-mat-card\" id=\"{{ m.id | escape }}\">\n      <h3 lang=\"en\">{{ m.album | escape }}</h3>\n      <p class=\"disc-mat-meta\">{{ m.year }} · {{ m.edition | escape }}<br>{{ m.category | escape }} · {{ m.status | escape }}<br>编号 {{ m.catalog | escape }} · 条码 {{ m.barcode | escape }}<br>{{ m.label | escape }}</p>\n      <div class=\"disc-mat-grid\">\n      {% for img in m.images %}\n      {% capture src %}{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ img.file }}{% endcapture %}\n      <figure><a href=\"{{ src }}\" target=\"_blank\" rel=\"noopener\"><img src=\"{{ src }}\" alt=\"{{ m.album | escape }} · {{ img.caption | escape }}\" width=\"{{ img.width }}\" height=\"{{ img.height }}\" loading=\"lazy\"></a><figcaption>{{ img.caption | escape }}</figcaption></figure>\n      {% endfor %}\n      </div>\n      {% if m.tracks %}<details><summary>单曲曲目</summary><ol>{% for track in m.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol></details>{% endif %}\n      <p class=\"disc-mat-src\">图源：<a href=\"{{ m.source_url | escape }}\" target=\"_blank\" rel=\"noopener\">{{ m.source | escape }}</a> · 归档 {{ m.added }}</p>\n    </article>\n    {% endfor %}\n  </section>\n  {% endfor %}\n</section>\n",encoding='utf-8')
+          index=Path('discs/index.html')
+          s=index.read_text(encoding='utf-8')
+          anchor='<a class="c-discs__back" href="{{ site.baseurl }}/collections/">‹ 回冬的收藏</a>'
+          link='<a class="c-discs__back" href="{{ site.baseurl }}/discs/materials/" style="margin-left:.8rem">▧ 电子物料 ›</a>'
+          if '/discs/materials/' not in s:
+              assert s.count(anchor)==1
+              index.write_text(s.replace(anchor,anchor+'\n  '+link),encoding='utf-8')
+          assert all((root/x['file']).is_file() for x in item['images'])
+          
+          PY
+          git add _data/disc_materials.json discs/materials/ discs/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '冬的碟柜 · 电子物料 · John Rzeznik 澳版单曲'
+          git pull --rebase origin main
+          git push origin HEAD:main
