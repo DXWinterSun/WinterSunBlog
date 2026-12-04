@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "id": "john-rzeznik-im-still-here-au-2002",
+      "artist": "John Rzeznik",
+      "album": "I'm Still Here (Jim's Theme)",
+      "year": 2002,
+      "category": "单曲 CD · 包装与碟面",
+      "edition": "澳大利亚增强型 CD 单曲（Enhanced CD）",
+      "catalog": "TREASURE1 / 021322",
+      "barcode": "9397600213222",
+      "label": "Walt Disney Records / Hollywood Records",
+      "status": "仅电子物料 · 实体尚未入藏",
+      "added": "2026-12-05",
+      "source": "Melbourne Bargains · eBay 商品图",
+      "source_url": "https://www.ebay.com.au/itm/278380968255",
+      "tracks": [
+        "I'm Still Here",
+        "I'm Still Here (Instrumental)",
+        "I'm Still Here (CD-ROM Video)"
+      ],
+      "images": [
+        {
+          "file": "01-front.webp",
+          "caption": "正封",
+          "width": 600,
+          "height": 520,
+          "source_url": "https://i.ebayimg.com/images/g/Sq4AAeSweGhqqq-j/s-l1600.webp"
+        },
+        {
+          "file": "02-front-and-spine.webp",
+          "caption": "正封及侧边",
+          "width": 644,
+          "height": 500,
+          "source_url": "https://i.ebayimg.com/images/g/EwYAAeSwWP1qqq-k/s-l1600.webp"
+        },
+        {
+          "file": "03-disc.webp",
+          "caption": "彩印碟面",
+          "width": 597,
+          "height": 600,
+          "source_url": "https://i.ebayimg.com/images/g/PS4AAeSwfmBqqq-l/s-l1600.webp"
+        },
+        {
+          "file": "04-back.webp",
+          "caption": "背封",
+          "width": 600,
+          "height": 542,
+          "source_url": "https://i.ebayimg.com/images/g/jswAAeSw2DJqqq-m/s-l1600.webp"
+        }
+      ]
+    }
+  ]
+}

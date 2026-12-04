@@ -1,0 +1,56 @@
+---
+layout: home
+title: 冬的碟柜 · 电子物料
+permalink: /discs/materials/
+nav_active: notes
+description: "唱片的封面、碟面、内页与稀有版本电子档案。"
+---
+{% assign materials = site.data.disc_materials.items %}
+{% assign artists = materials | group_by: "artist" | sort: "name" %}
+<section class="c-hero c-hero--filter">
+  <div class="c-hero__eyebrow">Desk · Discs · Digital Archive</div>
+  <h1 class="c-hero__title">电子<em>物料</em></h1>
+  <div class="c-hero__byline"><span class="c-hero__byline-rule"></span><span class="c-hero__byline-text">{{ materials.size }} 套 · 独立于实体收藏</span><span class="c-hero__byline-rule"></span></div>
+</section>
+<style>
+.disc-mat { margin: 0 auto; max-width: 52rem; }
+.disc-mat-card { border: 1px solid currentColor; border-color: color-mix(in srgb,currentColor 18%,transparent); border-radius: 12px; padding: clamp(.8rem,3vw,1.4rem); margin: 1rem 0 2rem; }
+.disc-mat-card h3 { font-size: 1.35rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.disc-mat-meta { font-size: .88rem; line-height: 1.7; margin: .2rem 0 .8rem; }
+.disc-mat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
+.disc-mat-grid figure { margin: 0; min-width: 0; }
+.disc-mat-grid img { display:block; width:100%; height:auto; border-radius:5px; }
+.disc-mat-grid a { display:block; }
+.disc-mat-grid figcaption { font-size:.83rem; text-align:center; padding:.4rem 0; }
+.disc-mat-src { font-size:.82rem; overflow-wrap:anywhere; }
+.disc-mat-card details { font-size:.88rem; margin:.6rem 0; }
+.disc-mat-card summary { cursor:pointer; }
+@media(max-width:480px){.disc-mat-grid{gap:.65rem}.disc-mat-card h3{font-size:1.15rem}}
+</style>
+<section class="c-discs disc-mat">
+  <a class="c-discs__back" href="{{ site.baseurl }}/discs/">‹ 回冬的碟柜</a>
+  <p class="disc-mat-meta">暂未收到的实体唱片，也可以先珍藏它的封面、碟面与相关图像。点击图片查看原图；电子档案不计入实体唱片数量。</p>
+  <nav class="c-discs__bands" aria-label="按艺人跳转">
+    {% for artist in artists %}<a href="#artist-{{ artist.name | slugify }}">{{ artist.name | escape }}<small>{{ artist.items.size }}</small></a>{% endfor %}
+  </nav>
+  {% for artist in artists %}
+  <section class="c-discs__band" id="artist-{{ artist.name | slugify }}">
+    <h2 class="c-discs__band-h"><span>{{ artist.name | escape }}</span><small>{{ artist.items.size }} 套</small></h2>
+    {% assign sorted = artist.items | sort: "year" %}
+    {% for m in sorted %}
+    <article class="disc-mat-card" id="{{ m.id | escape }}">
+      <h3 lang="en">{{ m.album | escape }}</h3>
+      <p class="disc-mat-meta">{{ m.year }} · {{ m.edition | escape }}<br>{{ m.category | escape }} · {{ m.status | escape }}<br>编号 {{ m.catalog | escape }} · 条码 {{ m.barcode | escape }}<br>{{ m.label | escape }}</p>
+      <div class="disc-mat-grid">
+      {% for img in m.images %}
+      {% capture src %}{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ img.file }}{% endcapture %}
+      <figure><a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ src }}" alt="{{ m.album | escape }} · {{ img.caption | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a><figcaption>{{ img.caption | escape }}</figcaption></figure>
+      {% endfor %}
+      </div>
+      {% if m.tracks %}<details><summary>单曲曲目</summary><ol>{% for track in m.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol></details>{% endif %}
+      <p class="disc-mat-src">图源：<a href="{{ m.source_url | escape }}" target="_blank" rel="noopener">{{ m.source | escape }}</a> · 归档 {{ m.added }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</section>
