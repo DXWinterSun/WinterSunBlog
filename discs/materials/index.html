@@ -13,23 +13,42 @@ description: "唱片的封面、碟面、内页与稀有版本电子档案。"
   <div class="c-hero__byline"><span class="c-hero__byline-rule"></span><span class="c-hero__byline-text">{{ materials.size }} 套 · 独立于实体收藏</span><span class="c-hero__byline-rule"></span></div>
 </section>
 <style>
-.disc-mat { margin: 0 auto; max-width: 52rem; }
-.disc-mat-card { border: 1px solid currentColor; border-color: color-mix(in srgb,currentColor 18%,transparent); border-radius: 12px; padding: clamp(.8rem,3vw,1.4rem); margin: 1rem 0 2rem; }
-.disc-mat-card h3 { font-size: 1.35rem; margin: 0 0 .3rem; overflow-wrap: anywhere; }
-.disc-mat-meta { font-size: .88rem; line-height: 1.7; margin: .2rem 0 .8rem; }
-.disc-mat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
-.disc-mat-grid figure { margin: 0; min-width: 0; }
-.disc-mat-grid img { display:block; width:100%; height:auto; border-radius:5px; }
-.disc-mat-grid a { display:block; }
-.disc-mat-grid figcaption { font-size:.83rem; text-align:center; padding:.4rem 0; }
-.disc-mat-src { font-size:.82rem; overflow-wrap:anywhere; }
-.disc-mat-card details { font-size:.88rem; margin:.6rem 0; }
-.disc-mat-card summary { cursor:pointer; }
-@media(max-width:480px){.disc-mat-grid{gap:.65rem}.disc-mat-card h3{font-size:1.15rem}}
+.disc-mat { margin:0 auto; max-width:52rem; }
+.disc-mat-card { --dm-bg: var(--paper,#fbf8f2); --dm-accent:#956e49; border:1px solid #d9cdb9; border-radius:16px; background:color-mix(in srgb,currentColor 2%,transparent); padding:clamp(.9rem,3vw,1.6rem); margin:1rem 0 2rem; min-width:0; }
+.dm-top { display:flex; align-items:center; justify-content:space-between; gap:.7rem; padding-bottom:.8rem; border-bottom:1px solid #c4ac8b; font-size:.87rem; }
+.dm-top a { color:inherit; text-decoration:none; }
+.dm-top span { opacity:.7; white-space:nowrap; }
+.dm-cover { display:block; width:min(75%,23rem); margin:1.25rem auto .8rem; }
+.dm-cover img { display:block; width:100%; height:auto; border-radius:6px; }
+.dm-kicker { color:var(--dm-accent); text-transform:uppercase; letter-spacing:.15em; font-size:.76rem; font-weight:600; margin:1rem 0 .4rem; }
+.disc-mat-card h3 { font-family:'EB Garamond','Noto Serif SC',Georgia,serif; font-size:clamp(1.65rem,5vw,2.6rem); line-height:1.12; margin:.3rem 0; overflow-wrap:anywhere; }
+.dm-byline { font-size:.94rem; opacity:.8; margin:.5rem 0 .75rem; }
+.dm-status { display:inline-block; border:1px solid #bca78c; border-radius:999px; padding:.22rem .62rem; font-size:.78rem; }
+.disc-mat-meta { font-size:.88rem; line-height:1.7; margin:.6rem 0; }
+.dm-gallery { position:relative; min-width:0; border-radius:11px; background:color-mix(in srgb,#b69a70 19%,transparent); padding:clamp(.55rem,2.5vw,1rem); margin:1.45rem 0 .9rem; }
+.dm-stage { position:relative; min-width:0; }
+.dm-radio { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+.dm-slide { display:none; margin:0; text-align:center; }
+.dm-radio:checked + .dm-slide { display:block; }
+.dm-slide a { display:flex; align-items:center; justify-content:center; min-width:0; height:clamp(15rem,58vw,27rem); }
+.dm-slide img { display:block; width:100%; height:100%; object-fit:contain; }
+.dm-slide figcaption { font-size:.85rem; padding:.4rem 0; opacity:.85; }
+.dm-thumbs { display:grid; grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); gap:.45rem; margin-top:.7rem; }
+.dm-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; min-width:0; padding:.35rem .25rem; border:2px solid transparent; border-radius:7px; background:color-mix(in srgb,#bca78c 12%,transparent); cursor:pointer; font-size:.75rem; line-height:1.3; text-align:center; }
+.dm-thumb img { display:block; width:100%; height:clamp(2.3rem,11vw,4.8rem); object-fit:contain; }
+.dm-thumb span { overflow-wrap:anywhere; }
+.dm-thumb:hover { border-color:#bca78c; }
+.dm-gallery:focus-within { outline:1px solid #bca78c; outline-offset:3px; }
+.dm-foot { border-top:1px solid #c4ac8b; padding-top:.8rem; font-size:.82rem; line-height:1.7; overflow-wrap:anywhere; }
+.dm-foot p { margin:.2rem 0; }
+.dm-foot details { margin:.5rem 0; }
+.dm-foot summary { cursor:pointer; }
+.dm-foot ol { margin:.4rem 0 .4rem 1.2rem; padding:0; }
+@media(max-width:480px){ .dm-thumbs {grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;} .dm-thumb {font-size:.68rem;padding:.3rem .1rem;} .dm-cover {width:78%;} }
 </style>
 <section class="c-discs disc-mat">
   <a class="c-discs__back" href="{{ site.baseurl }}/discs/">‹ 回冬的碟柜</a>
-  <p class="disc-mat-meta">暂未收到的实体唱片，也可以先珍藏它的封面、碟面与相关图像。点击图片查看原图；电子档案不计入实体唱片数量。</p>
+  <p class="disc-mat-meta">暂未收到的实体唱片，也可以先珍藏它的封面、碟面与相关图像。点击缩略图切换展品，点击大图查看原图；电子档案不计入实体唱片数量。</p>
   <nav class="c-discs__bands" aria-label="按艺人跳转">
     {% for artist in artists %}<a href="#artist-{{ artist.name | slugify }}">{{ artist.name | escape }}<small>{{ artist.items.size }}</small></a>{% endfor %}
   </nav>
@@ -39,16 +58,46 @@ description: "唱片的封面、碟面、内页与稀有版本电子档案。"
     {% assign sorted = artist.items | sort: "year" %}
     {% for m in sorted %}
     <article class="disc-mat-card" id="{{ m.id | escape }}">
+      {% assign cover = m.images | first %}
+      <div class="dm-top"><a href="#artist-{{ artist.name | slugify }}">‹ {{ artist.name | escape }}</a><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ sorted.size | prepend: '0' | slice: -2, 2 }} 档案</span></div>
+      {% if cover %}
+      <a class="dm-cover" href="{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ cover.file }}" target="_blank" rel="noopener"><img src="{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ cover.file }}" width="{{ cover.width }}" height="{{ cover.height }}" alt="{{ m.album | escape }} · 正封" loading="lazy"></a>
+      {% endif %}
+      <p class="dm-kicker">{% if m.edition contains '澳大利亚' %}Australia{% else %}{{ m.edition | escape }}{% endif %} / {{ m.year }}</p>
       <h3 lang="en">{{ m.album | escape }}</h3>
-      <p class="disc-mat-meta">{{ m.year }} · {{ m.edition | escape }}<br>{{ m.category | escape }} · {{ m.status | escape }}<br>编号 {{ m.catalog | escape }} · 条码 {{ m.barcode | escape }}<br>{{ m.label | escape }}</p>
-      <div class="disc-mat-grid">
-      {% for img in m.images %}
-      {% capture src %}{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ img.file }}{% endcapture %}
-      <figure><a href="{{ src }}" target="_blank" rel="noopener"><img src="{{ src }}" alt="{{ m.album | escape }} · {{ img.caption | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a><figcaption>{{ img.caption | escape }}</figcaption></figure>
-      {% endfor %}
+      <p class="dm-byline">{{ m.artist | escape }} · {% if m.edition contains 'Enhanced CD' %}Enhanced CD{% else %}{{ m.category | escape }}{% endif %}</p>
+      <span class="dm-status">{{ m.status | escape }}</span>
+      <p class="disc-mat-meta">{% for img in m.images %}{{ img.caption | escape }}{% unless forloop.last %}、{% endunless %}{% endfor %}。</p>
+      {% if m.images.size > 0 %}
+      <div class="dm-gallery" role="group" aria-label="{{ m.album | escape }} 物料画廊">
+        <div class="dm-stage">
+          {% for img in m.images %}
+          {% capture rid %}dm-{{ m.id }}-{{ forloop.index }}{% endcapture %}
+          {% capture src %}{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ img.file }}{% endcapture %}
+          <input class="dm-radio" type="radio" id="{{ rid }}" name="dm-{{ m.id }}" aria-label="{{ img.caption | escape }}"{% if forloop.first %} checked{% endif %}>
+          <figure class="dm-slide"><a href="{{ src }}" target="_blank" rel="noopener" aria-label="查看{{ img.caption | escape }}原图"><img src="{{ src }}" alt="{{ m.album | escape }} · {{ img.caption | escape }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"></a><figcaption>{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ m.images.size | prepend: '0' | slice: -2, 2 }} · {{ img.caption | escape }}</figcaption></figure>
+          {% endfor %}
+        </div>
+        <div class="dm-thumbs">
+          {% for img in m.images %}
+          {% capture rid %}dm-{{ m.id }}-{{ forloop.index }}{% endcapture %}
+          <label class="dm-thumb" for="{{ rid }}"><img src="{{ site.baseurl }}/discs/materials/assets/{{ m.id }}/{{ img.file }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy"><span>{{ img.caption | escape }}</span></label>
+          {% endfor %}
+        </div>
+        <style>
+        {% for img in m.images %}
+        {% capture rid %}dm-{{ m.id }}-{{ forloop.index }}{% endcapture %}
+        .dm-gallery:has(#{{ rid }}:checked) label[for="{{ rid }}"] { border-color:#956e49; background:color-mix(in srgb,#b69a70 24%,transparent); }
+        .dm-gallery:has(#{{ rid }}:focus-visible) label[for="{{ rid }}"] { outline:2px solid currentColor; outline-offset:2px; }
+        {% endfor %}
+        </style>
       </div>
-      {% if m.tracks %}<details><summary>单曲曲目</summary><ol>{% for track in m.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol></details>{% endif %}
-      <p class="disc-mat-src">图源：<a href="{{ m.source_url | escape }}" target="_blank" rel="noopener">{{ m.source | escape }}</a> · 归档 {{ m.added }}</p>
+      {% endif %}
+      <div class="dm-foot">
+        <p>条码 {{ m.barcode | escape }} · {{ m.year }} · {{ m.edition | escape }}</p>
+        <p>图源：<a href="{{ m.source_url | escape }}" target="_blank" rel="noopener">{{ m.source | escape }}</a> · 归档 {{ m.added }}</p>
+        <details><summary>发行资料与曲目</summary><p>编号 {{ m.catalog | escape }} · {{ m.label | escape }}</p>{% if m.tracks %}<ol>{% for track in m.tracks %}<li>{{ track | escape }}</li>{% endfor %}</ol>{% endif %}</details>
+      </div>
     </article>
     {% endfor %}
   </section>
