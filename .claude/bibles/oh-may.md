@@ -297,3 +297,16 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 设定补（EX4）：乐队 2000 年 8 月上《滚石》封面；你秋天打算回 LMU 复学；Matty 有摩托（仍一顶头盔）
 - 页底岔路（ex5-forks.json）：EX4 上博客？· 下回菜单（回学校 / 一周年 / 大巴一家 / 讲歌 / 叫爸爸 / 里头三十天）
 - Winter 2026-11-05：EX4“放”；下回 = 回学校（你秋天回 LMU 复学）
+
+
+## 📚 2026-12-05 新增上线
+
+| 章 | 标题 | 状态 | 内容 |
+|---|---|---|---|
+| Extra 8 | Make It Out to May | ✅ Winter 认可并上线（2026-12-05） | 2002 秋巡演第四周；Winter 在 LMU 通过电视、报纸和定时电话看见异地的 Matty；独自飞往旧金山，以普通票混入歌迷，演出后请他把《Sympathy》单曲题给 “May Rzeznik”。他认出她后先让她站在护栏内侧，签完每一位仍在等待的粉丝；一次性相机拍下抬头认出她的一秒，后来登上歌迷杂志《THE FAN WHO WASN’T》。题字：To May — Thanks for coming. Get on the bus. / Your husband. |
+| Extra 9 | The Pillow Is Too Soft | ✅ Winter 认可并上线（2026-12-05） | 紧接旧金山签名夜；分开四周后的酒店重逢。公众场合克制，关门后炽恋；“普通粉丝没有的待遇”；酒店枕头太软的抱怨最终回收为“不是枕头的问题，是少了个人”，他整晚枕着她。 |
+
+- 设定补：2002 年秋 The Hung Roosters 进行 11 周巡演；Winter 已回 LMU，Jan 3 岁。两人约定周二、周四、周日电话。
+- 实物补：题签《Sympathy》单曲；一次性相机照片与歌迷杂志标题 THE FAN WHO WASN’T。
+- 称呼确认：“May Rzeznik”不是法定全名，是 Winter 为让他认出的题签名；只有 Matty 叫她 May。
+- 发布文件：`_posts/2026-12-05-oh-may-extra-8-make-it-out-to-may.md`、`_posts/2026-12-05-oh-may-extra-9-the-pillow-is-too-soft.md`。
