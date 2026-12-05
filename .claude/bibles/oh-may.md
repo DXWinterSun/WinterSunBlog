@@ -310,3 +310,15 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 实物补：题签《Sympathy》单曲；一次性相机照片与歌迷杂志标题 THE FAN WHO WASN’T。
 - 称呼确认：“May Rzeznik”不是法定全名，是 Winter 为让他认出的题签名；只有 Matty 叫她 May。
 - 发布文件：`_posts/2026-12-05-oh-may-extra-8-make-it-out-to-may.md`、`_posts/2026-12-05-oh-may-extra-9-the-pillow-is-too-soft.md`。
+
+
+## 📝 2026-12-05 待审草稿
+
+| 章 | 标题 | 状态 | 内容 |
+|---|---|---|---|
+| Extra 10 | Just Outside the Frame | 📝 草稿待 Winter 过目（未上线） | 2002 初夏；Matty 为动画电影创作歌曲。公开场合仍是嘴欠潇洒的主唱，私下却在写到童年与“是否真的存在”时卡住；他不让 Jan 看见自己失控，回到 Winter 怀里才哭。Winter 抚摸他的浅金色头发、亲吻他并叫他 “babe”；他嘴上不肯承认喜欢，身体却紧紧依恋她。最终由他亲手将草稿中的 `not` 划掉、改成 `still`。封面只拍到窗边的他，Jan 和 Winter 留在镜头外；快门落下时，他看向的是妻子。 |
+
+- 时间：2002 年初夏，早于 Extra 8–9 的秋季巡演；Jan 已满 3 岁，Winter 已返校。
+- 待审母题：`not → still` 的铅笔改字；镜头内的孤独与镜头外的家。
+- 待审称呼：Winter 在他脆弱时叫他 `babe`；Matty 口头否认，行动上依恋她的拥抱、抚摸与亲吻。
+- 待审稿归档：`/角色故事/Matty/Oh-May-Extra-10-Just-Outside-the-Frame-Draft.md`。
