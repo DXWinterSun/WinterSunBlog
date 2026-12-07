@@ -322,3 +322,16 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 待审母题：`not → still` 的铅笔改字；镜头内的孤独与镜头外的家。
 - 待审称呼：Winter 在他脆弱时叫他 `babe`；Matty 口头否认，行动上依恋她的拥抱、抚摸与亲吻。
 - 待审稿归档：`/角色故事/Matty/Oh-May-Extra-10-Just-Outside-the-Frame-Draft.md`。
+
+
+## 📝 2026-12-07 待审补丁番外
+
+| 章 | 标题 | 插入位置 | 状态 | 内容 |
+|---|---|---|---|---|
+| Patch Extra 1 | There You Were | Chapter 5《Song of Songs》之后、Chapter 6《Draw It Straight》之前 | 📝 草稿待 Winter 过目（未上线） | 6 月 27 日第一次看完演出后，Winter 与 Dana 跑了三家唱片店，找到地方音乐节目 VHS《LOCAL NOISE · VOL. 2》，迷上早期录像中长发、红色高帮帆布鞋、赤脚跑过空球场的 Matty。八月初初吻之后，Matty 偶然得知她把录像看了三遍，穿回旧红鞋，叫上 Leon 与 Dutch，在废弃市立棒球场为她重演那段青春；后来把鞋套到她脚上，赤脚带她跑过湿草地。录像里的少年总跑出画面，这一夜却每次都跑回她身边。 |
+
+- 时间钉死：录像段发生在 Chapter 1 之后；重演段发生在 Chapter 5 之后、Chapter 6 之前。
+- 关系边界：允许亲吻、深夜约会与亲密肢体接触；不提前使用 Chapter 6 的第一次炽恋。
+- 连续性保护：Dana 不与 Matty 正面碰面；Roxy 与黑指甲线不动；红指甲仍在 Chapter 7 才出现。
+- 新信物：`LOCAL NOISE · VOL. 2` VHS；Matty 的旧红色高帮帆布鞋。
+- 待审稿归档：`/角色故事/Matty/Oh-May-Patch-Extra-There-You-Were-Draft.md`。
