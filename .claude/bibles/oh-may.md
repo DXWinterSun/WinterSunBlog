@@ -354,3 +354,9 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 新增小节“🎥 七｜There You Are, Take Two”：球场重演结束后，Matty 拿出提前借来的旧摄像机，为两人录制不公开的第二版 MV。
 - 歌名双关落地：十六岁的第一版面对空球场；二十四岁的 Matty 透过取景框找到 Winter，轻声说 “There you are.”
 - 新私藏录像标签：`THERE YOU ARE · TAKE TWO / DON'T ERASE`，下方小字 `M + M`（Matty + May）。录像只属于两人，不送地方台。
+
+
+### Patch Extra 1 · 2026-12-07 草稿修订 v4
+
+- Winter 认可 `M + M` 的糖果双关：May 将标签联想到 M&M’s，Matty 回答“这个更甜”。
+- 保留 `M + M = Matty + May` 的本义，让这个只有两人知道的录像标签同时成为自然的甜味玩笑。
