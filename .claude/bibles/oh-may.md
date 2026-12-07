@@ -347,3 +347,10 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - Winter 正式确认年龄：1998 年夏天 Matty 24 岁、Winter 18 岁；旧录像中的 Matty 16 岁。
 - 早期录像性质：十六岁的 Matty 与 Leon、Dutch 尚未成名，自己凑钱、找场地拍摄歌曲录像，再送往地方电视台争取夜间播出。
 - 歌名正式确认为《There You Are》；补丁番外仍名《There You Were》，以 Winter 回望录像里的少年 Matty，与歌名形成时态呼应。
+
+
+### Patch Extra 1 · 2026-12-07 草稿修订 v3
+
+- 新增小节“🎥 七｜There You Are, Take Two”：球场重演结束后，Matty 拿出提前借来的旧摄像机，为两人录制不公开的第二版 MV。
+- 歌名双关落地：十六岁的第一版面对空球场；二十四岁的 Matty 透过取景框找到 Winter，轻声说 “There you are.”
+- 新私藏录像标签：`THERE YOU ARE · TAKE TWO / DON'T ERASE`，下方小字 `M + M`（Matty + May）。录像只属于两人，不送地方台。
