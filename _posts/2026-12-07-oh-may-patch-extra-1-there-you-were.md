@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Patch Extra 1 · There You Were — Oh, May"
-date: 2026-12-07 23:40:00 +0800
+date: 2026-12-07 23:00:00 +0800
 image: oh-may.jpg
 tags: [Matty Rzeznik, Sam Rockwell, AU, "Oh, May", 悸动, 青春]
 categories: ["AU Story"]
@@ -11,7 +11,7 @@ series_order: 5.5
 series_status: complete
 series_type: "Series"
 chapter_type: "Patch Extra 1"
-chapter_kind: extra
+chapter_kind: chapter
 story_time: "1998"
 summary: "你喜欢录像里那个赤脚跑过空球场的少年；他便穿回红匡威，把那一晚重新演给你看。"
 ---
