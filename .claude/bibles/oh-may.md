@@ -366,5 +366,5 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 
 - Winter 明确认可并要求上线；《There You Were》由待审转为正式公开版本。
 - 博客文件：`_posts/2026-12-07-oh-may-patch-extra-1-there-you-were.md`。
-- 发布排序：`series_order: 5.5`，位于 Chapter 5《Song of Songs》与 Chapter 6《Draw It Straight》之间；`chapter_type: Patch Extra 1`。
+- 发布排序：`series_order: 5.5`，位于 Chapter 5《Song of Songs》与 Chapter 6《Draw It Straight》之间；`chapter_type: Patch Extra 1`，`chapter_kind: chapter`，因此显示在正篇时间线而非篇末番外区。
 - 公开正文不含连续性备注与后续方向；Library 全文档案保留创作备注，当前版本 v5。
