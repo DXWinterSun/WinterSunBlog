@@ -368,3 +368,24 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 博客文件：`_posts/2026-12-07-oh-may-patch-extra-1-there-you-were.md`。
 - 发布排序：`series_order: 5.5`，位于 Chapter 5《Song of Songs》与 Chapter 6《Draw It Straight》之间；`chapter_type: Patch Extra 1`，`chapter_kind: chapter`，因此显示在正篇时间线而非篇末番外区。
 - 公开正文不含连续性备注与后续方向；Library 全文档案保留创作备注，当前版本 v5。
+
+
+---
+
+## 📝 2026-12-07 待审草稿 · Extra 11
+
+| 章节 | 标题 | 状态 | 核心 |
+|---|---|---|---|
+| Extra 11 | **Become** | 📝 草稿待 Winter 过目（未上线） | 全世界记得十八岁的 May；Matty 陪二十六岁的 Winter 看见自己仍然漂亮，而且仍在成为自己 |
+
+- **故事时间**：2006 年春末至初夏；Winter 26 岁，Matty 32 岁，Jan 7 岁。
+- **时间线承接**：Winter 于 2000 年秋季返回 LMU，因育儿、巡演与家庭安排延长学业，在 2006 年正式毕业。
+- **动摇的性质**：她并不怀疑自己爱 Matty，也不想离开婚姻；真正令她动摇的是——当年选择他以后，她是否失去了成为其他自己的空间。
+- **公开身份冲突**：杂志以《Slide》MV 旧照将她概括为 “THE GIRL FROM ‘SLIDE’ BECAME MRS. RZEZNIK”，学校与歌迷认得 May，却很少有人问 Winter 正在做什么。
+- **beautiful 双层含义**：Jan 认为现在的妈妈比十八岁时更漂亮；Matty 明确爱她此刻的脸、身体与产后纹路，绝不以“内在美”回避她依然好看、依然令他着迷这一层。
+- **核心对话**：她问“如果当年没有滑下消防梯，我会成为谁”；Matty 回应她不是在后悔他，而是在害怕“选择他等于没有选择别的”。他不要她只拥有他，也不要她用一辈子证明十八岁时选对了。
+- **毕业典礼**：Jan 举着 `MY MOM DID IT`；Matty 在她入场前郑重叫她 **Winter**，并在观众认出自己时说“今天别看我，看她”。
+- **《Become》创作线**：Matty 在这段经历中完成歌曲；保留 `Let love become the mirror` 作为锚点。歌名是 **Become** 而非 **Became**，因为她尚未结束成为自己。
+- **消防梯母题回收**：不是他把她“带进光里”；是她自己滑下来，而他一直站在下面。
+- **新信物**：带金色星星的手工毕业证书框；demo 磁带标签 `BECOME / FOR WINTER / SHE DID IT HERSELF`。
+- **草稿文件**：`/角色故事/Matty/Oh-May-Extra-11-Become-Draft.md`
