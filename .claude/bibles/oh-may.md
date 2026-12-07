@@ -335,3 +335,9 @@ slug: **oh-may**（待建）｜ 画册 id: **matty**（已在画册，卡片文�
 - 连续性保护：Dana 不与 Matty 正面碰面；Roxy 与黑指甲线不动；红指甲仍在 Chapter 7 才出现。
 - 新信物：`LOCAL NOISE · VOL. 2` VHS；Matty 的旧红色高帮帆布鞋。
 - 待审稿归档：`/角色故事/Matty/Oh-May-Patch-Extra-There-You-Were-Draft.md`。
+
+
+### Patch Extra 1 · 2026-12-07 草稿修订 v1
+
+- 补入“她还不是我老婆”的后知后觉：Winter 回到房间后才意识到 Matty 没有否认婚姻，只是否认“现在”；并由 Leon 没说完的“那你下午为什么说——”猜到 Matty 可能早已在兄弟面前顺口把她叫作老婆。
+- 年龄核对：Winter 为 18 岁，1998 年 11 月 6 日满 19 岁，属于已确认设定；Matty 年龄仍未正式拍板，旧建议为 24 岁。Patch Extra 1 的“八年前”暂按 24／16 岁方案书写，即早期录像里的 Matty 为 16 岁；在 Winter 明确确认前保持待审，不写入已拍板年龄。
