@@ -495,16 +495,16 @@
   year: 2010
   name: "Kenny Waters"
   anchor: kenny
-  cn: 铁窗微蓝
-  en: Barred Blue
-  bg_cn: 囚室灰墙
-  bg_en: Cell Concrete
+  cn: 饼干晨金
+  en: Cookie Morning
+  bg_cn: 酒吧木夜
+  bg_en: Tavern Night
   text_cn: 案卷泛黄
   text_en: Yellowed Files
   muted_cn: 会客室青
   muted_en: Visiting-Room Blue
-  accent: "#7a8fa3"
-  bg: "#1c1e1f"
+  accent: "#c18a4b"
+  bg: "#211914"
   text: "#f0e0d4"
   muted: "#627f8d"
 

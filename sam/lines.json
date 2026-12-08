@@ -1293,41 +1293,41 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
       "quotes": [
         {
-          "label": "NEVER TO YOU",
-          "line": "I'll lie to a judge, a jury, the whole damn town — never to you.",
-          "lineCN": "法官、陪审团、整个镇子我都能骗——唯独不骗你。",
+          "label": "SAVE THE LAUGH",
+          "line": "Everybody thinks you saved my life. You saved the part of me that still knew how to laugh.",
+          "lineCN": "所有人都以为你救的是我的命。其实你救下的，是我身上那个还知道怎么笑的人。",
           "kind": "锚"
         },
         {
-          "label": "YOU DIDN'T LET GO",
-          "line": "The whole world signed off on 'guilty' and walked away. You looked at all of it and just… wouldn't let go of my hand.",
-          "lineCN": "全世界都在「有罪」上签了字，然后转身走了。你看着这一切，却……就是不肯松开我的手。",
-          "kind": "暗告白"
+          "label": "COOKIE MORNING",
+          "line": "C'mon, little sister. I've got a cookie in my teeth, a bruise on my face, and you waiting outside. That's a beautiful morning.",
+          "lineCN": "来吧，little sister。嘴里有饼干，脸上有淤青，门外还有你等着——这早晨多漂亮。",
+          "kind": "痞话 · 饼干"
         },
         {
-          "label": "KID'S LAUGH",
-          "line": "They only ever saw the temper, the fists, the mugshot. You're the one who got the laugh — the real one, the kid one.",
-          "lineCN": "他们只看见我的火气、拳头、入案照。你是那个，看见我笑的人——真的笑，孩子那种笑。",
-          "kind": "情话"
+          "label": "TWICE AS HARD",
+          "line": "If they're cheering, I'm dancing. If you're pretending not to smile, I'm dancing twice as hard.",
+          "lineCN": "他们起哄，我就跳。你要是装作不想笑，我就跳得再疯一倍。",
+          "kind": "不正经 · 跳舞"
         },
         {
-          "label": "WORTH THE YEARS",
-          "line": "You gave up years of your life fighting for mine. I'll spend every year I've got left proving it was worth it.",
-          "lineCN": "你搭上了自己好些年，去争我的清白。我会用剩下的每一年，证明这值得。",
-          "kind": "暗告白"
+          "label": "EVERY HOUSE",
+          "line": "Let them move us again. New house, new town, new rules — I'll still find my way back to you.",
+          "lineCN": "让他们再把我们送走吧。换房子、换小镇、换规矩——我还是会找到回你身边的路。",
+          "kind": "暗告白 · 归返"
         },
         {
-          "label": "FIRST AIR OUTSIDE",
-          "line": "First taste of free air in forever, and the only thing I wanted to do with it was to find you.",
-          "lineCN": "好久没呼吸过自由的空气了——而我唯一想做的事，就是去找你。",
-          "kind": "情话"
+          "label": "GET IN LINE",
+          "line": "You'd fight the whole damn world for me? Sweetie, get in line. I'm fighting it for you first.",
+          "lineCN": "你要为了我跟全世界拼命？Sweetie，排队去——我得先为了你跟它拼。",
+          "kind": "情话 · 护短"
         }
       ]
     },
@@ -2903,14 +2903,14 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
-      "label": "NEVER TO YOU",
-      "line": "I'll lie to a judge, a jury, the whole damn town — never to you.",
-      "lineCN": "法官、陪审团、整个镇子我都能骗——唯独不骗你。",
+      "label": "SAVE THE LAUGH",
+      "line": "Everybody thinks you saved my life. You saved the part of me that still knew how to laugh.",
+      "lineCN": "所有人都以为你救的是我的命。其实你救下的，是我身上那个还知道怎么笑的人。",
       "kind": "锚"
     },
     {
@@ -3783,15 +3783,15 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
-      "label": "YOU DIDN'T LET GO",
-      "line": "The whole world signed off on 'guilty' and walked away. You looked at all of it and just… wouldn't let go of my hand.",
-      "lineCN": "全世界都在「有罪」上签了字，然后转身走了。你看着这一切，却……就是不肯松开我的手。",
-      "kind": "暗告白"
+      "label": "COOKIE MORNING",
+      "line": "C'mon, little sister. I've got a cookie in my teeth, a bruise on my face, and you waiting outside. That's a beautiful morning.",
+      "lineCN": "来吧，little sister。嘴里有饼干，脸上有淤青，门外还有你等着——这早晨多漂亮。",
+      "kind": "痞话 · 饼干"
     },
     {
       "charId": "karl",
@@ -4663,15 +4663,15 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
-      "label": "KID'S LAUGH",
-      "line": "They only ever saw the temper, the fists, the mugshot. You're the one who got the laugh — the real one, the kid one.",
-      "lineCN": "他们只看见我的火气、拳头、入案照。你是那个，看见我笑的人——真的笑，孩子那种笑。",
-      "kind": "情话"
+      "label": "TWICE AS HARD",
+      "line": "If they're cheering, I'm dancing. If you're pretending not to smile, I'm dancing twice as hard.",
+      "lineCN": "他们起哄，我就跳。你要是装作不想笑，我就跳得再疯一倍。",
+      "kind": "不正经 · 跳舞"
     },
     {
       "charId": "karl",
@@ -5543,15 +5543,15 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
-      "label": "WORTH THE YEARS",
-      "line": "You gave up years of your life fighting for mine. I'll spend every year I've got left proving it was worth it.",
-      "lineCN": "你搭上了自己好些年，去争我的清白。我会用剩下的每一年，证明这值得。",
-      "kind": "暗告白"
+      "label": "EVERY HOUSE",
+      "line": "Let them move us again. New house, new town, new rules — I'll still find my way back to you.",
+      "lineCN": "让他们再把我们送走吧。换房子、换小镇、换规矩——我还是会找到回你身边的路。",
+      "kind": "暗告白 · 归返"
     },
     {
       "charId": "karl",
@@ -6423,15 +6423,15 @@
       "film": "Conviction",
       "filmCN": "《定罪》",
       "year": "2010",
-      "accent": "#7a8fa3",
-      "bg": "#1c1e1f",
+      "accent": "#c18a4b",
+      "bg": "#211914",
       "text": "#f0e0d4",
       "muted": "#627f8d",
       "auLink": "/WinterSunBlog/series/little-sister/",
-      "label": "FIRST AIR OUTSIDE",
-      "line": "First taste of free air in forever, and the only thing I wanted to do with it was to find you.",
-      "lineCN": "好久没呼吸过自由的空气了——而我唯一想做的事，就是去找你。",
-      "kind": "情话"
+      "label": "GET IN LINE",
+      "line": "You'd fight the whole damn world for me? Sweetie, get in line. I'm fighting it for you first.",
+      "lineCN": "你要为了我跟全世界拼命？Sweetie，排队去——我得先为了你跟它拼。",
+      "kind": "情话 · 护短"
     },
     {
       "charId": "karl",
