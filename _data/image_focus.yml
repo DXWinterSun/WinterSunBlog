@@ -371,6 +371,17 @@
   card: "24% 50%"
   banner: "0% 50%"
   banner_m: "27% 50%"
+"kenny-little-sister.jpeg":
+  x: 50.2
+  y: 41.3
+  w: 810
+  h: 810
+  fs: 58.0
+  sq: "50% 40%"
+  card: "50% 36%"
+  banner: "50% 34%"
+  banner_m: "50% 39%"
+  manual: true
 "knox-au.jpg":
   x: 50.4
   y: 35.7
@@ -756,14 +767,3 @@
   card: "100% 50%"
   banner: "50% 0%"
   banner_m: "100% 50%"
-"kenny-little-sister.jpeg":
-  x: 50.2
-  y: 41.3
-  w: 810
-  h: 810
-  fs: 58.0
-  sq: "50% 40%"
-  card: "50% 36%"
-  banner: "50% 34%"
-  banner_m: "50% 39%"
-  manual: true
