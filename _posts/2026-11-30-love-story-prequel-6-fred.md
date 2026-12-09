@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 6"
 chapter_kind: extra
-summary: "你第一次陪 Victor 去 St. Anthony’s，看见他在骗局与照护之间那份笨拙却真实的责任。"
+summary: "你陪 Victor 去 St. Anthony’s，看见他真实的责任。"
 ---
 
 去 St. Anthony’s 的路上，Victor 一直在说话。

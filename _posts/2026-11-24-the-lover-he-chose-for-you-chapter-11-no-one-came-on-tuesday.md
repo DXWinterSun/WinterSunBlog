@@ -11,7 +11,7 @@ series_order: 11
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 11"
-summary: "你让星期二的咖啡冷掉，亲手放弃剩下的二十四格；独自在旅馆过夜以后，你回到门前告诉John：我选你。"
+summary: "你放弃剩下的二十四格，回到门前告诉 John：我选你。"
 ---
 
 ## ☎️ 第一节｜我今天不来了

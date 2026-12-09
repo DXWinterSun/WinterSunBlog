@@ -11,7 +11,7 @@ series_order: 9
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 9"
-summary: "在你不知道的夜晚，John以丈夫的身份请Luca喝酒；一张没有金额的支票，终于逼他们承认彼此是真正的对手。"
+summary: "John 以丈夫身份请 Luca 喝酒，一张空白支票逼出真话。"
 ---
 ## 🥃 第一节｜今晚八点，只请Moretti先生
 

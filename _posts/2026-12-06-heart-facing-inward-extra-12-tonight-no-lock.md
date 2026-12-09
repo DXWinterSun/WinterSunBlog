@@ -11,7 +11,7 @@ series_status: complete
 series_type: "Series"
 chapter_type: "Extra 12"
 chapter_kind: extra
-summary: "钥匙始终触手可及。没有束带，没有眼罩；他只凭声音让你一次次停在边缘，直到亲口准许你彻底满足。"
+summary: "没有束缚，他只凭声音让你停在边缘，再亲口准许。"
 tags: [Declan Byrne, Colin Farrell, AU, Heart Facing Inward, 炽恋, 暗涌]
 ---
 

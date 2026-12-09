@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 12"
 chapter_kind: extra
-summary: "Victor 想认真做你的男朋友，于是从一份洗盘子的工作开始，笨拙地证明自己也可以留下来。"
+summary: "Victor 从洗盘子开始，笨拙地证明自己也可以留下。"
 ---
 
 Victor 找工作的第一天，就被三家店拒绝了。

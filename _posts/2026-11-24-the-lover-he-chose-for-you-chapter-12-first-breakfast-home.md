@@ -11,7 +11,7 @@ series_order: 12
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 12"
-summary: "你们睡到下午三点十七分；Stoppard探长迟到六小时，又在七点以前回家，重新学习怎样过普通的夫妻生活。"
+summary: "Stoppard 探长迟到六小时，又在七点前回家。"
 ---
 
 ## 🍳 第一节｜下午三点十七分

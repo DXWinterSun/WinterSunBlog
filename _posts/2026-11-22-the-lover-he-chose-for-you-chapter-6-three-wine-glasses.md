@@ -11,7 +11,7 @@ series_order: 6
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 6"
-summary: "John第一次请Luca坐上同一张餐桌。三只酒杯、两首情歌和一张被退回的支票，让被默许的陪伴正式变成两个男人之间的较量。"
+summary: "三只酒杯与一张支票，让陪伴变成两个男人的较量。"
 ---
 ## 🕰️ 第一节｜你不再等钟声
 

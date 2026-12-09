@@ -11,7 +11,7 @@ series_order: 3
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 3"
-summary: "John在暗房门外第一次看清Luca的目光，也第一次选择让那枝玫瑰留在家里。"
+summary: "John 在暗房门外看清 Luca 的目光，也让玫瑰留了下来。"
 ---
 ## ☕ 第一节｜浴袍里的验收人
 

@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 13"
 chapter_kind: extra
-summary: "你只是心疼他太累，说自己从没逼他娶你；他却第一次认真想象起 Mrs. Mancini。"
+summary: "你没逼他结婚；他却第一次想象起 Mrs. Mancini。"
 ---
 
 那天晚上，你是去给 Victor 送晚餐的。

@@ -11,7 +11,7 @@ series_order: 23
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 9"
-summary: "Victor 学会把事实与恐惧编出的故事分开：昨晚真实而美好，但一件好事并不欠他明天。"
+summary: "Victor 分清事实与恐惧：好事并不欠他明天。"
 ---
 
 Victor 第二次去治疗的那天早晨，在玄关换了三次鞋。

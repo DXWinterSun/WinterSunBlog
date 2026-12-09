@@ -11,7 +11,7 @@ series_order: 3
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 3"
-summary: "九次背叛被摆上早餐桌；最疼的不是他做过什么，而是他从未给妻子选择真实他的机会。"
+summary: "九次背叛摆上餐桌；最疼的是他从未给你选择。"
 ---
 
 Victor 烤焦了第一片吐司。

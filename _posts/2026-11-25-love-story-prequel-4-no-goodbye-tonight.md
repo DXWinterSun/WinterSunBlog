@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 4"
 chapter_kind: extra
-summary: "从沙发到浴室再到床上，他让你看见性爱有多快乐；你让他第一次知道，满足以后不必离开。"
+summary: "从沙发到床上，他第一次知道满足以后不必离开。"
 ---
 
 Victor 一直把你送到公寓楼下。

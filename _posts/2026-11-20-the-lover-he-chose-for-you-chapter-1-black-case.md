@@ -11,7 +11,7 @@ series_order: 1
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 1"
-summary: "他迟到两小时十二分钟，带回一只黑色皮箱；三十五张灾难以后，唯一成功的照片仍然是他。"
+summary: "他迟到两小时，带回黑色皮箱；唯一成功的照片仍然是他。"
 ---
 
 ## 🕰️ 第一节｜九点十二分

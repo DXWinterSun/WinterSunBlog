@@ -11,7 +11,7 @@ series_order: 10
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 10"
-summary: "你答应带够一星期的衣服，却空手回到Luca面前；当他愿意永远只做情人，真正的选择才第一次变得无法拖延。"
+summary: "你空手回到 Luca 面前，真正的选择终于无法再拖延。"
 ---
 ## ☕ 第一节｜回家拿衣服
 

@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 5"
 chapter_kind: extra
-summary: "你只是自然地说了一句“我男朋友”，他却像第一次得到一个能够认真做好的身份。"
+summary: "一句“我男朋友”，让他第一次得到想认真做好的身份。"
 ---
 
 Victor 第一次在你家过夜以后，表现得像一个努力假装什么都没有改变的人。

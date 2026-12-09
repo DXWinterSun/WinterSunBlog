@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 9"
 chapter_kind: extra
-summary: "这一次他追上你，把你带回自己的家，也把账单、谎言、羞耻和生活的每一个抽屉全部打开。"
+summary: "他追上你，也把账单、谎言和生活的每个抽屉全打开。"
 ---
 
 第二天下午，你独自去了 St. Anthony’s。

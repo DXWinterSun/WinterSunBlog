@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 3"
 chapter_kind: extra
-summary: "你去 Dunsboro 看他穿马裤的笑话，却跟着这个十八世纪契约劳工走进了谷仓。"
+summary: "你去看他穿马裤，却跟着他走进了谷仓。"
 ---
 
 Dunsboro 的门票比 Victor 描述得更贵。

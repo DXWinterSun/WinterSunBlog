@@ -13,7 +13,7 @@ series_type: "Series"
 chapter_type: "Patch Extra 1"
 chapter_kind: chapter
 story_time: "1998"
-summary: "你喜欢录像里那个赤脚跑过空球场的少年；他便穿回红匡威，把那一晚重新演给你看。"
+summary: "你爱录像里赤脚奔跑的少年，他便把那一夜重演给你。"
 ---
 
 > “你喜欢的是那双鞋，还是穿鞋的人？”  

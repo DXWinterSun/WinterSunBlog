@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra"
 chapter_kind: extra
-summary: "七百朵白玫瑰、两个人的誓言与一扇终于关上的卧室门：你成为Mrs. Stoppard的那一天。"
+summary: "七百朵白玫瑰与一扇关上的门：你成为 Mrs. Stoppard。"
 ---
 
 ## 💍 前传番外｜婚礼篇

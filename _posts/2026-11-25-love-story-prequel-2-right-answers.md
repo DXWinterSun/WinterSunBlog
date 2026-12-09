@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 2"
 chapter_kind: extra
-summary: "他提前踩点、准备笑话，也准备好第一次吻你——唯独没准备好你会主动吻回来。"
+summary: "他准备好第一次吻你，却没准备好你会主动吻回来。"
 ---
 
 Victor 比约定时间早到了二十七分钟。

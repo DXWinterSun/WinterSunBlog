@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 10"
 chapter_kind: extra
-summary: "你在睡梦里靠进他的怀里；清晨醒来很安心，过了几秒才想起自己明明还在生气。"
+summary: "清晨在他怀里醒来，你才想起自己明明还在生气。"
 ---
 
 Victor 是在凌晨四点多醒来的。

@@ -11,7 +11,7 @@ series_order: 10.5
 series_status: ongoing
 series_type: Series
 chapter_type: "Extra"
-summary: "当你亲口说出“我爱他”，John第一次失去所有确定；他唯一知道的，只剩你确实爱着另一个人，也仍然躺在自己怀里。"
+summary: "你说“我爱他”；John 第一次失去所有确定。"
 ---
 
 ## 🎵 他唯一知道的事

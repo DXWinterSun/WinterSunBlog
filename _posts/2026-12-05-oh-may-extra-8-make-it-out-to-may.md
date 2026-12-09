@@ -13,7 +13,7 @@ series_type: "Series"
 chapter_type: "Extra 8"
 chapter_kind: extra
 story_time: "2002"
-summary: "你拿着一张普通门票排进签名队伍，请他把唱片题给 May Rzeznik。"
+summary: "你排进签名队伍，请他把唱片题给 May Rzeznik。"
 ---
 
 ### 📺 一｜他住进电视里

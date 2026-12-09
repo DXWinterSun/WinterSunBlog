@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 11"
 chapter_kind: extra
-summary: "Victor 第一次带你走进互助会，让你听见他亲口承认那个一直被笑话和欲望遮住的名字。"
+summary: "Victor 第一次带你走进互助会，承认被欲望遮住的名字。"
 ---
 
 互助会开在一座教堂的地下室。

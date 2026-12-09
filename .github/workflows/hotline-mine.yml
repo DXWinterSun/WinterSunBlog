@@ -45,6 +45,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Check three-line post summaries
+        run: python3 tools/check_post_summaries.py
+
       - name: Mine dialogue from AU chapters
         run: python3 tools/hotline_mine.py | tail -3
 

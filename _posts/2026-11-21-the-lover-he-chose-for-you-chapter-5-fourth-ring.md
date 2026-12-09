@@ -11,7 +11,7 @@ series_order: 5
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 5"
-summary: "电话在第一次亲吻前响起，却没能阻止你再次走进Luca的工作室；John猜到了，仍选择用最稳妥的方式把你抱回怀里。"
+summary: "电话没能阻止那个吻；John 猜到以后，仍把你抱回怀里。"
 ---
 ## 🌧️ 第一节｜电话在亲吻以前响了
 

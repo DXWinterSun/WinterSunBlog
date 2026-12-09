@@ -11,7 +11,7 @@ series_order: 7
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 7"
-summary: "John替你的第一场摄影展安排好鲜花、灯光与所有细节，却唯独没能让自己在六点半准时出现。"
+summary: "John 安排好摄影展的一切，唯独没有准时出现。"
 ---
 ## 📸 第一节｜请柬上只印你的名字
 

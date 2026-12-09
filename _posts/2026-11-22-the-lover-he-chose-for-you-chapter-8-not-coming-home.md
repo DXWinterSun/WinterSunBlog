@@ -11,7 +11,7 @@ series_order: 8
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 8"
-summary: "空车回到苏格兰场以后，John终于看懂照片里那个总在离开的自己；而你第一次醒在另一个男人身边。"
+summary: "John 看懂照片里总在离开的自己；你醒在另一个人身边。"
 ---
 ## 🚘 第一节｜汽车空着停在苏格兰场门前
 

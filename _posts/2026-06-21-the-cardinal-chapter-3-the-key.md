@@ -11,7 +11,7 @@ series_order: 3
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 3"
-summary: "醒来时他已经走了，房间里却多出一把钥匙和一封写着地址的账单；你循着它找到 Echo Park。"
+summary: "他留下钥匙和地址；你循着它一路找到 Echo Park。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-3-the-key/
 ---

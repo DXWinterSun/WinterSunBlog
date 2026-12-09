@@ -12,7 +12,7 @@ series_status: ongoing
 series_type: Series
 chapter_type: "Extra · 婚前篇 8"
 chapter_kind: extra
-summary: "餐厅里的骗局被撞破以后，Victor 第一次站在你的门外，却不能再靠一句漂亮话进去。"
+summary: "骗局被撞破后，Victor 第一次站在门外，却再也进不去。"
 ---
 
 Victor 从餐厅里追出来的时候，你已经走过了半条街。
