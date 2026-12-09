@@ -834,6 +834,151 @@
    "memo": "",
    "added": "2026-12-02",
    "wall": "everything-in-transit"
+  },
+  {
+   "id": "goo-goo-dolls-something-for-the-rest-of-us",
+   "album": "Something for the Rest of Us",
+   "artist": "Goo Goo Dolls",
+   "year": 2010,
+   "cover": "goo-goo-dolls-something-for-the-rest-of-us.jpg",
+   "ver": "硬盒 CD",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "waking-ashland-composure-us",
+   "album": "Composure",
+   "artist": "Waking Ashland",
+   "year": 2005,
+   "cover": "waking-ashland-composure-us.jpg",
+   "ver": "美版 · Tooth & Nail · 红色购物车封面 · CD",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-06",
+   "wall": "composure"
+  },
+  {
+   "id": "fall-out-boy-believers-never-die-cd-dvd",
+   "album": "Believers Never Die: Greatest Hits",
+   "artist": "Fall Out Boy",
+   "year": 2009,
+   "cover": "fall-out-boy-believers-never-die-cd-dvd.jpg",
+   "ver": "CD+DVD 双碟 · 两碟齐全 · 发行编号待核",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "nickelback-all-the-right-reasons",
+   "album": "All the Right Reasons",
+   "artist": "Nickelback",
+   "year": 2005,
+   "cover": "nickelback-all-the-right-reasons.jpg",
+   "ver": "硬盒 CD",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "goo-goo-dolls-let-love-in-red-cd",
+   "album": "Let Love In",
+   "artist": "Goo Goo Dolls",
+   "year": 2006,
+   "cover": "goo-goo-dolls-let-love-in-red-cd.jpg",
+   "ver": "Warner Bros. · 红字封面 · CD · 原宣传贴标有 9362-49748-2",
+   "status": "已到货",
+   "memo": "迫不及待听let love in🥺",
+   "added": "2026-12-06"
+  },
+  {
+   "id": "nickelback-dark-horse",
+   "album": "Dark Horse",
+   "artist": "Nickelback",
+   "year": 2008,
+   "cover": "nickelback-dark-horse.jpg",
+   "ver": "硬盒 CD · 原盒保留分级贴及旧价签",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "nickelback-no-fixed-address",
+   "album": "No Fixed Address",
+   "artist": "Nickelback",
+   "year": 2014,
+   "cover": "nickelback-no-fixed-address.jpg",
+   "ver": "硬盒 CD · 原盒保留分级贴及旧价签",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "nickelback-get-rollin",
+   "album": "Get Rollin'",
+   "artist": "Nickelback",
+   "year": 2022,
+   "cover": "nickelback-get-rollin.jpg",
+   "ver": "硬盒 CD · 黄橙色封面",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07",
+   "wall": "get-rollin"
+  },
+  {
+   "id": "keane-hopes-and-fears",
+   "album": "Hopes and Fears",
+   "artist": "Keane",
+   "year": 2004,
+   "cover": "keane-hopes-and-fears.jpg",
+   "ver": "深色封面 · 硬盒 CD · 发行编号待核",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "marc-streitenfeld-poltergeist-2015-ost",
+   "album": "Poltergeist (Original Motion Picture Soundtrack)",
+   "artist": "Marc Streitenfeld",
+   "year": 2015,
+   "cover": "marc-streitenfeld-poltergeist-2015-ost.jpg",
+   "ver": "Sony Classical · 2015 年电影原声 CD",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "sherwood-qu",
+   "album": "QU",
+   "artist": "Sherwood",
+   "year": 2009,
+   "cover": "sherwood-qu.jpg",
+   "ver": "硬盒 CD",
+   "status": "已到货",
+   "memo": "",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "goo-goo-dolls-vol-2-cd-dvd",
+   "album": "Vol. 2",
+   "artist": "Goo Goo Dolls",
+   "year": 2008,
+   "cover": "goo-goo-dolls-vol-2-cd-dvd.jpg",
+   "ver": "红橙封面 · CD+DVD · 有 PG 分级贴 · DVD 已实播，菜单有 Live at Red Rocks",
+   "status": "已到货",
+   "memo": "视频已经看上了🥺",
+   "added": "2026-12-07"
+  },
+  {
+   "id": "we-shot-the-moon-love-and-fear-signed",
+   "album": "Love and Fear",
+   "artist": "We Shot the Moon",
+   "year": 2012,
+   "cover": "we-shot-the-moon-love-and-fear-signed.jpg",
+   "ver": "CD · 内页有黑笔签名",
+   "status": "签名",
+   "memo": "这个真的好新呀。然后这个签名也很清晰。",
+   "added": "2026-12-08"
   }
  ]
 }
