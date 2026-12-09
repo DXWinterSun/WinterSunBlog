@@ -251,7 +251,6 @@ def main():
         "Sanguis Benedicta",   # Wild Bill 血族哥特，有意独立配色，不跟画册同源
         "Good Behavior",       # Wild Bill 监狱长 AU，监狱红，有意独立配色，不跟画册同源
         "Wholly Known",        # Eddie Carbone（舞台剧），画册里没有这个角色
-        "Little Sister",       # Kenny 生命力保全 AU，有意避开原作囚室色卡
     }
     import glob as _glob
     for f in sorted(_glob.glob(os.path.join(ROOT, "series/*/index.html"))):
