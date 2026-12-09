@@ -7,7 +7,7 @@ Kenny 和 Winter 从小被当作同母异父的兄妹，一起辗转于寄养家
 ## 正式时间线
 
 - 故事开篇：1981 年 8 月，马萨诸塞州 Ayer；原作命案与长期冤狱在本 AU 中不发生。
-- 开篇年龄：Kenny 27 岁，Winter 25 岁，相差两岁。
+- 开篇年龄：Kenny 27 岁，Winter 25 岁，相差两岁。\n- 正式姓名：**Winter Waters**。她从进入寄养系统前起就与 Kenny 共用 Waters 这个姓；寄养档案、学校记录和成年后的法律文件都以 Winter Waters 登记，这也进一步巩固了所有人对“亲兄妹”身份的默认。
 - 进入寄养系统：Kenny 八岁，Winter 六岁。
 - 寄养经历：先后经历四个 foster home；Kenny 十四岁、Winter 十二岁时曾被强制分开六周。
 - 1968 年秋的六周分离：Doyle 家因无法继续应付 Kenny 的打架、抽烟与顶撞，提出留下较易安置的 Winter、单独转走 Kenny。Kenny 被临时送往 Fitchburg，六周后骑自行车返回 Ayer；社工随后将两人共同安置到 Shirley 的 Harris 家。
