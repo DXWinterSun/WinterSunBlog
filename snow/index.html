@@ -3,23 +3,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Noto+Serif+SC:wght@400;500;600&family=Volkhov:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/WinterSunBlog/css/theme-picker.css"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<link rel="stylesheet" href="/WinterSunBlog/css/theme-picker.css"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
-:root{
-  --bg:#eef4fa; --paper:#ffffff; --ink:#1d2b44; --muted:#5d6f88; --line:#d3dfec;
-  --ice:#3f7fb8; --ice-soft:#dbe9f6; --gold:#c8962e; --gold-soft:#fbf1dc;
-  --good:#2f8a64; --shadow:rgba(29,43,68,.08);
-  --num:"Volkhov",Georgia,"Songti SC",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1826; --paper:#172335; --ink:#e7eef7; --muted:#9aabc2; --line:#2a3a52;
-  --ice:#8cc0ec; --ice-soft:#1f3350; --gold:#e6bb5c; --gold-soft:#3a2f18;
-  --good:#6fcf9f; --shadow:rgba(0,0,0,.3); color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0f1826; --paper:#172335; --ink:#e7eef7; --muted:#9aabc2; --line:#2a3a52;
-  --ice:#8cc0ec; --ice-soft:#1f3350; --gold:#e6bb5c; --gold-soft:#3a2f18;
-  --good:#6fcf9f; --shadow:rgba(0,0,0,.3); color-scheme:dark;}
+:root{--shadow:rgba(var(--rgb-shadow),.14)}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;padding:24px 16px 48px}
 .wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -127,7 +113,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-of
 [hidden]{display:none!important}.log .note{white-space:normal;overflow:visible;overflow-wrap:anywhere}.del{display:none}.lockbox{max-width:480px;margin:24px auto;padding:24px}#lock-form{display:flex;gap:8px;flex-wrap:wrap}#lock-form input{flex:1;min-width:120px}body{margin:0}#meal-date{max-width:160px}.log .k{white-space:normal}
 
 /* Shared notebook typography, tokens and spacing; snow journal retains its chart and snow trail. */
-:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+:root {
  --bg:var(--c-bg);--paper:var(--c-paper);--ink:var(--c-ink);--muted:var(--c-muted);
  --line:var(--c-line);--ice:var(--c-accent);--ice-soft:var(--c-bg-soft);
  --gold:var(--c-gold);--gold-soft:color-mix(in srgb,var(--c-gold) 12%,var(--c-paper));

@@ -1,51 +1,44 @@
 /* Page-local layout. Keep modern grid and subgrid syntax out of the shared Sass build. */
 .disc-shelf,
 .disc-shelf-detail {
-  --shelf-paper: #f8f7f4;
-  --shelf-ink: #272722;
-  --shelf-muted: #5b5950;
-  --shelf-line: #d9d6cd;
-  --shelf-wood: #977558;
-  color: var(--shelf-ink);
-  color-scheme: light;
-  background: var(--shelf-paper);
+  color: var(--c-ink);
   font: 400 1rem/1.4 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 .disc-shelf { max-width: 76rem; margin: 0 auto; padding: clamp(12px, 2.7vw, 38px); }
 .disc-shelf [hidden], .disc-shelf-detail [hidden] { display: none !important; }
-.disc-shelf a, .disc-shelf-detail a { color: #64452e; }
+.disc-shelf a, .disc-shelf-detail a { color: var(--c-accent-dark); }
 .disc-shelf a:focus-visible, .disc-shelf button:focus-visible,
 .disc-shelf input:focus-visible, .disc-shelf select:focus-visible,
 .disc-shelf-detail a:focus-visible, .disc-shelf-detail button:focus-visible {
-  outline: 2px solid #52684f;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 .disc-shelf__links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; font-size: 13px; }
 .disc-shelf__header { margin-bottom: 14px; }
 .disc-shelf__header h1 {
   margin: 0 0 6px;
-  color: var(--shelf-ink);
+  color: var(--c-ink);
   font: 700 clamp(2rem, 4.2vw, 3.125rem)/1.16 "Noto Serif SC", "Songti SC", serif;
   letter-spacing: -.015em;
 }
-.disc-shelf__header p { margin: 0; color: var(--shelf-muted); font-size: 13px; }
+.disc-shelf__header p { margin: 0; color: var(--c-ink-soft); font-size: 13px; }
 .disc-shelf__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .disc-shelf__search { flex: 1 1 230px; min-width: 0; margin: 0; }
 .disc-shelf__search input,
 .disc-shelf__filters select {
   box-sizing: border-box;
   min-height: 37px;
-  border: 1px solid var(--shelf-line);
+  border: 1px solid var(--c-line-strong);
   border-radius: 7px;
-  background: #fdfcf9;
-  color: var(--shelf-ink);
+  background: var(--c-bg-soft);
+  color: var(--c-ink);
   padding: 6px 10px;
   font: inherit;
   font-size: 14px;
 }
 .disc-shelf__search input { width: 100%; }
-.disc-shelf__search input::placeholder { color: var(--shelf-muted); }
+.disc-shelf__search input::placeholder { color: var(--c-ink-soft); }
 .disc-shelf__filters { display: flex; gap: 6px; }
 .disc-shelf__filters select { max-width: 11rem; }
 .disc-shelf__sr-only {
@@ -68,7 +61,7 @@
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: 17px;
   padding: 15px 0 10px;
-  border-bottom: 4px solid var(--shelf-wood);
+  border-bottom: 4px solid color-mix(in srgb, var(--c-accent) 56%, var(--c-line));
 }
 .disc-shelf__record { min-width: 0; scroll-margin-top: 5rem; }
 .disc-shelf__open {
@@ -92,14 +85,14 @@
   box-sizing: border-box;
   aspect-ratio: 1;
   width: 100%;
-  background: #eeece6;
-  border: 1px solid #dad8d0;
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-line);
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 2px 5px #27272216;
+  box-shadow: 0 2px 5px rgba(var(--rgb-shadow), .09);
 }
 .disc-shelf__cover img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
-.disc-shelf__open:hover .disc-shelf__cover { border-color: var(--shelf-wood); }
+.disc-shelf__open:hover .disc-shelf__cover { border-color: var(--c-accent-soft); }
 .disc-shelf__missing-art { padding: 8px; overflow-wrap: anywhere; text-align: center; }
 .disc-shelf__label {
   display: grid;
@@ -118,18 +111,18 @@
   font: 600 1em/1.2 "EB Garamond", "Noto Serif SC", Georgia, serif;
 }
 .disc-shelf__artist {
-  color: var(--shelf-muted);
+  color: var(--c-ink-soft);
   font-size: clamp(.5625rem, 3vw, .75rem);
   line-height: 1.2;
 }
 .disc-shelf__edition {
-  color: #77533c;
+  color: var(--c-accent-dark);
   font-size: clamp(.5625rem, 2.85vw, .7rem);
   font-weight: 650;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.disc-shelf__empty, .disc-shelf__foot { color: var(--shelf-muted); font-size: 14px; margin: 16px 0 0; }
+.disc-shelf__empty, .disc-shelf__foot { color: var(--c-ink-soft); font-size: 14px; margin: 16px 0 0; }
 
 @supports (grid-template-rows: subgrid) {
   .disc-shelf__row { grid-template-rows: repeat(3, auto); row-gap: 0; }
@@ -159,23 +152,24 @@
   width: min(620px, calc(100% - 28px));
   max-height: min(80vh, 650px);
   overflow: auto;
-  border: 1px solid var(--shelf-line);
+  border: 1px solid var(--c-line-strong);
   border-radius: 10px;
-  box-shadow: 0 18px 50px #27272238;
+  background: var(--c-paper);
+  box-shadow: 0 18px 50px rgba(var(--rgb-shadow), .25);
 }
-.disc-shelf-detail::backdrop { background: #27272275; }
+.disc-shelf-detail::backdrop { background: rgba(var(--rgb-shadow), .52); }
 .disc-shelf-detail__panel { position: relative; display: grid; grid-template-columns: 160px 1fr; gap: 18px; align-items: start; padding: 22px; }
 .disc-shelf-detail__panel:has(> img[hidden]) { grid-template-columns: 1fr; }
-.disc-shelf-detail__panel > img { display: block; width: 100%; border-radius: 4px; border: 1px solid var(--shelf-line); }
+.disc-shelf-detail__panel > img { display: block; width: 100%; border-radius: 4px; border: 1px solid var(--c-line); }
 .disc-shelf-detail form { position: absolute; top: 5px; right: 7px; margin: 0; }
-.disc-shelf-detail__close { width: 38px; height: 38px; border: 0; background: transparent; color: var(--shelf-muted); font: 400 28px/1 system-ui, sans-serif; cursor: pointer; }
+.disc-shelf-detail__close { width: 38px; height: 38px; border: 0; background: transparent; color: var(--c-ink-soft); font: 400 28px/1 system-ui, sans-serif; cursor: pointer; }
 .disc-shelf-detail__body { min-width: 0; overflow-wrap: anywhere; }
-.disc-shelf-detail__body h2 { margin: 0 25px 5px 0; color: var(--shelf-ink); font: 600 1.55rem/1.12 "EB Garamond", "Noto Serif SC", Georgia, serif; }
+.disc-shelf-detail__body h2 { margin: 0 25px 5px 0; color: var(--c-ink); font: 600 1.55rem/1.12 "EB Garamond", "Noto Serif SC", Georgia, serif; }
 .disc-shelf-detail__body p { margin: 7px 0; font-size: 14px; }
 .disc-shelf-detail__body dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 10px 0; font-size: 14px; }
-.disc-shelf-detail__body dt { font-weight: 650; color: var(--shelf-muted); }
+.disc-shelf-detail__body dt { font-weight: 650; color: var(--c-ink-soft); }
 .disc-shelf-detail__body dd { margin: 0; }
-.disc-shelf-detail__memo { padding: 9px 0 1px 10px; border-left: 2px solid var(--shelf-wood); white-space: pre-wrap; }
+.disc-shelf-detail__memo { padding: 9px 0 1px 10px; border-left: 2px solid var(--c-accent-soft); white-space: pre-wrap; }
 
 @media (max-width: 1000px) {
   .disc-shelf__grid { --cols: 5; }

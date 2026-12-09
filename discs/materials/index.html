@@ -14,18 +14,18 @@ description: "唱片的封面、碟面、内页与稀有版本电子档案。"
 </section>
 <style>
 .disc-mat { margin:0 auto; max-width:52rem; }
-.disc-mat-card { --dm-bg: var(--paper,#fbf8f2); --dm-accent:#956e49; border:1px solid #d9cdb9; border-radius:16px; background:color-mix(in srgb,currentColor 2%,transparent); padding:clamp(.9rem,3vw,1.6rem); margin:1rem 0 2rem; min-width:0; }
-.dm-top { display:flex; align-items:center; justify-content:space-between; gap:.7rem; padding-bottom:.8rem; border-bottom:1px solid #c4ac8b; font-size:.87rem; }
+.disc-mat-card { border:1px solid var(--c-line); border-radius:16px; background:var(--c-paper); padding:clamp(.9rem,3vw,1.6rem); margin:1rem 0 2rem; min-width:0; }
+.dm-top { display:flex; align-items:center; justify-content:space-between; gap:.7rem; padding-bottom:.8rem; border-bottom:1px solid var(--c-line); font-size:.87rem; }
 .dm-top a { color:inherit; text-decoration:none; }
 .dm-top span { opacity:.7; white-space:nowrap; }
 .dm-cover { display:block; width:min(75%,23rem); margin:1.25rem auto .8rem; }
 .dm-cover img { display:block; width:100%; height:auto; border-radius:6px; }
-.dm-kicker { color:var(--dm-accent); text-transform:uppercase; letter-spacing:.15em; font-size:.76rem; font-weight:600; margin:1rem 0 .4rem; }
+.dm-kicker { color:var(--c-accent-dark); text-transform:uppercase; letter-spacing:.15em; font-size:.76rem; font-weight:600; margin:1rem 0 .4rem; }
 .disc-mat-card h3 { font-family:'EB Garamond','Noto Serif SC',Georgia,serif; font-size:clamp(1.65rem,5vw,2.6rem); line-height:1.12; margin:.3rem 0; overflow-wrap:anywhere; }
 .dm-byline { font-size:.94rem; opacity:.8; margin:.5rem 0 .75rem; }
-.dm-status { display:inline-block; border:1px solid #bca78c; border-radius:999px; padding:.22rem .62rem; font-size:.78rem; }
+.dm-status { display:inline-block; border:1px solid var(--c-line-strong); border-radius:999px; padding:.22rem .62rem; font-size:.78rem; }
 .disc-mat-meta { font-size:.88rem; line-height:1.7; margin:.6rem 0; }
-.dm-gallery { position:relative; min-width:0; border-radius:11px; background:color-mix(in srgb,#b69a70 19%,transparent); padding:clamp(.55rem,2.5vw,1rem); margin:1.45rem 0 .9rem; }
+.dm-gallery { position:relative; min-width:0; border-radius:11px; background:var(--c-bg-soft); padding:clamp(.55rem,2.5vw,1rem); margin:1.45rem 0 .9rem; }
 .dm-stage { position:relative; min-width:0; }
 .dm-radio { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
 .dm-slide { display:none; margin:0; text-align:center; }
@@ -34,12 +34,12 @@ description: "唱片的封面、碟面、内页与稀有版本电子档案。"
 .dm-slide img { display:block; width:100%; height:100%; object-fit:contain; }
 .dm-slide figcaption { font-size:.85rem; padding:.4rem 0; opacity:.85; }
 .dm-thumbs { display:grid; grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); gap:.45rem; margin-top:.7rem; }
-.dm-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; min-width:0; padding:.35rem .25rem; border:2px solid transparent; border-radius:7px; background:color-mix(in srgb,#bca78c 12%,transparent); cursor:pointer; font-size:.75rem; line-height:1.3; text-align:center; }
+.dm-thumb { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2rem; min-width:0; padding:.35rem .25rem; border:2px solid transparent; border-radius:7px; background:color-mix(in srgb,var(--c-accent) 7%,var(--c-paper)); cursor:pointer; font-size:.75rem; line-height:1.3; text-align:center; }
 .dm-thumb img { display:block; width:100%; height:clamp(2.3rem,11vw,4.8rem); object-fit:contain; }
 .dm-thumb span { overflow-wrap:anywhere; }
-.dm-thumb:hover { border-color:#bca78c; }
-.dm-gallery:focus-within { outline:1px solid #bca78c; outline-offset:3px; }
-.dm-foot { border-top:1px solid #c4ac8b; padding-top:.8rem; font-size:.82rem; line-height:1.7; overflow-wrap:anywhere; }
+.dm-thumb:hover { border-color:var(--c-accent-soft); }
+.dm-gallery:focus-within { outline:1px solid var(--c-accent); outline-offset:3px; }
+.dm-foot { border-top:1px solid var(--c-line); padding-top:.8rem; font-size:.82rem; line-height:1.7; overflow-wrap:anywhere; }
 .dm-foot p { margin:.2rem 0; }
 .dm-foot details { margin:.5rem 0; }
 .dm-foot summary { cursor:pointer; }
@@ -87,7 +87,7 @@ description: "唱片的封面、碟面、内页与稀有版本电子档案。"
         <style>
         {% for img in m.images %}
         {% capture rid %}dm-{{ m.id }}-{{ forloop.index }}{% endcapture %}
-        .dm-gallery:has(#{{ rid }}:checked) label[for="{{ rid }}"] { border-color:#956e49; background:color-mix(in srgb,#b69a70 24%,transparent); }
+        .dm-gallery:has(#{{ rid }}:checked) label[for="{{ rid }}"] { border-color:var(--c-accent); background:color-mix(in srgb,var(--c-accent) 16%,var(--c-paper)); }
         .dm-gallery:has(#{{ rid }}:focus-visible) label[for="{{ rid }}"] { outline:2px solid currentColor; outline-offset:2px; }
         {% endfor %}
         </style>

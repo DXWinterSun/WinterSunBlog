@@ -40,12 +40,12 @@ title: Sam
     </div>
     <div class="c-streak__scene" aria-hidden="true">
       <svg viewBox="0 0 320 84" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="c-streak__hills">
-        <path d="M0 30 C60 14 110 36 160 24 C210 12 260 32 320 18 V84 H0 Z" fill="#eaf3fa"/>
-        <path d="M0 46 C70 36 130 54 190 42 C240 32 280 48 320 40 V84 H0 Z" fill="#ffffff"/>
+        <path class="c-streak__hill-back" d="M0 30 C60 14 110 36 160 24 C210 12 260 32 320 18 V84 H0 Z"/>
+        <path class="c-streak__hill-front" d="M0 46 C70 36 130 54 190 42 C240 32 280 48 320 40 V84 H0 Z"/>
       </svg>
       <span class="c-streak__path"></span>
       <span class="c-streak__start"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M5 2v26" stroke="#14212e" stroke-width="2" stroke-linecap="round"/><path d="M6 3h13l-4 5 4 5H6z" fill="#d4637a"/><path d="M11.5 10.5 C9.5 9.2 9.3 8.2 9.8 7.5 C10.3 6.9 11.1 7 11.5 7.6 C11.9 7 12.7 6.9 13.2 7.5 C13.7 8.2 13.5 9.2 11.5 10.5Z" fill="#fff4f2"/></svg></span>
-      <span class="c-streak__mark"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#ffffff" stroke="#2c80a9" stroke-width="2"/><g stroke="#2c80a9" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M13 6v14M7 9.5l12 7M19 9.5l-12 7"/></g></svg></span>
+      <span class="c-streak__mark"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke-width="2"/><g stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M13 6v14M7 9.5l12 7M19 9.5l-12 7"/></g></svg></span>
       <span class="c-streak__end"><svg viewBox="0 0 30 36" aria-hidden="true"><circle cx="15" cy="25" r="9" fill="#ffffff" stroke="#bccfdd" stroke-width="1.2"/><circle cx="15" cy="12" r="7" fill="#ffffff" stroke="#bccfdd" stroke-width="1.2"/><rect x="9" y="2" width="12" height="4" rx="1" fill="#14212e"/><rect x="11" y="0" width="8" height="4" fill="#14212e"/><circle cx="12.5" cy="11" r="1" fill="#14212e"/><circle cx="17.5" cy="11" r="1" fill="#14212e"/><path d="M15 12.5l4 1.2-4 1.2z" fill="#e9b451"/><circle cx="15" cy="22" r="1" fill="#14212e"/><circle cx="15" cy="26" r="1" fill="#14212e"/><path d="M6 21l-5-3M24 21l5-3" stroke="#8a5f38" stroke-width="1.4" stroke-linecap="round"/></svg></span>
     </div>
     <div class="c-streak__goal" id="streak-goal">距离日更满一周年的那天……</div>
@@ -388,8 +388,8 @@ title: Sam
     /* ── 计数卡 = 雪地小路（2026-10-14 Winter 从「撕页日历 / 雪地小路 / 票根」三版里挑的；另两版已拆，别做回去）── */
     /* 整张卡是一幅画：天空渐变在上、雪坡铺满卡底，一条从 2 月 13 日那面小旗走到雪人那儿的小路，雪花标记走到今天（--pct 由下面的脚本写）。
        她第一眼看了说「字体和形状我还是觉得不太满意，尤其是上下感觉空太多了」——所以字都收紧、数字换成 Garamond 的斜体、雪坡抬高。 */
-    .c-streak.is-snow { position: relative; overflow: hidden; padding: 20px 22px 0; border-radius: 22px; border-color: #d9e7f0;
-      background: linear-gradient(180deg, #e9f2fa 0, #f7fbfe 60%, #ffffff 100%); box-shadow: 0 18px 40px -28px rgba(20, 33, 46, .35); }
+    .c-streak.is-snow { position: relative; overflow: hidden; padding: 20px 22px 0; border-radius: 22px; border-color: var(--c-line);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c-accent) 8%, var(--c-bg)) 0, var(--c-bg-soft) 60%, var(--c-paper) 100%); box-shadow: 0 18px 40px -28px rgba(var(--rgb-shadow), .35); }
     .c-streak.is-snow::before { content: ""; position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(1.6px 1.6px at 12% 18%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 30% 9%, #fff 99%, transparent),
         radial-gradient(1.8px 1.8px at 68% 14%, #fff 99%, transparent), radial-gradient(1.3px 1.3px at 86% 26%, #fff 99%, transparent),
@@ -397,22 +397,26 @@ title: Sam
     .c-streak.is-snow .c-streak__eyebrow { margin-bottom: 6px; font-size: 12.5px; letter-spacing: 1.2px; }
     .c-streak.is-snow .c-streak__count { font-size: clamp(14px, 3.8vw, 16px); line-height: 1.3; }
     .c-streak.is-snow .c-streak__num { font-family: 'EB Garamond', 'Noto Serif SC', serif; font-style: italic; font-weight: 500;
-      font-size: clamp(58px, 17vw, 80px); color: #2c80a9; text-shadow: none; margin: 0 6px; vertical-align: -10px; letter-spacing: -1px; }
+      font-size: clamp(58px, 17vw, 80px); color: var(--c-accent-dark); text-shadow: none; margin: 0 6px; vertical-align: -10px; letter-spacing: -1px; }
     .c-streak.is-snow .c-streak__sub { margin-top: 4px; font-size: clamp(13px, 3.4vw, 14.5px); }
     .c-streak.is-snow .c-streak__track { display: none; }
     .c-streak.is-snow .c-streak__scene { display: block; position: relative; height: 96px; margin: 0 -22px 0; }
     .c-streak.is-snow .c-streak__hills { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .c-streak.is-snow .c-streak__path { position: absolute; left: 13%; right: 13%; bottom: 32px; border-top: 2px dashed #7cb4d4; }
+    .c-streak.is-snow .c-streak__hill-back { fill: color-mix(in srgb, var(--c-accent) 12%, var(--c-paper)); }
+    .c-streak.is-snow .c-streak__hill-front { fill: var(--c-paper); }
+    .c-streak.is-snow .c-streak__path { position: absolute; left: 13%; right: 13%; bottom: 32px; border-top: 2px dashed var(--c-accent-soft); }
     .c-streak.is-snow .c-streak__start { position: absolute; left: calc(13% - 6px); bottom: 32px; width: 22px; height: 28px; }
     .c-streak.is-snow .c-streak__end { position: absolute; right: calc(13% - 15px); bottom: 25px; width: 30px; height: 36px; }
     .c-streak.is-snow .c-streak__mark { position: absolute; left: calc(13% + 74% * var(--pct, 0) / 100); bottom: 22px; width: 24px; height: 24px; transform: translateX(-50%);
-      filter: drop-shadow(0 3px 4px rgba(20, 33, 46, .18)); transition: left 1.2s cubic-bezier(.2,.8,.2,1); }
+      filter: drop-shadow(0 3px 4px rgba(var(--rgb-shadow), .18)); transition: left 1.2s cubic-bezier(.2,.8,.2,1); }
+    .c-streak.is-snow .c-streak__mark circle { fill: var(--c-paper); }
+    .c-streak.is-snow .c-streak__mark svg { stroke: var(--c-accent); }
     .c-streak.is-snow .c-streak__scene svg { display: block; width: 100%; height: 100%; }
     .c-streak.is-snow .c-streak__scene::after { content: "2 · 13"; position: absolute; left: 13%; bottom: 12px; transform: translateX(-30%);
-      font-family: 'EB Garamond', serif; font-style: italic; font-size: 11.5px; color: #7c8fa2; }
-    .c-streak.is-snow .c-streak__goal { position: relative; z-index: 1; margin: -4px -22px 0; padding: 0 22px 16px; text-align: center; background: #ffffff;
-      font-size: clamp(12px, 3.2vw, 13.5px); color: #3a4c60; }
-    .c-streak.is-snow .c-streak__goal strong { color: #2c80a9; }
+      font-family: 'EB Garamond', serif; font-style: italic; font-size: 11.5px; color: var(--c-muted); }
+    .c-streak.is-snow .c-streak__goal { position: relative; z-index: 1; margin: -4px -22px 0; padding: 0 22px 16px; text-align: center; background: var(--c-paper);
+      font-size: clamp(12px, 3.2vw, 13.5px); color: var(--c-ink-soft); }
+    .c-streak.is-snow .c-streak__goal strong { color: var(--c-accent-dark); }
 
   </style>
   <script>

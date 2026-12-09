@@ -3,6 +3,7 @@
 =============== */
 
 :root {
+  color-scheme: light dark;
   /* ===== Light theme (default) — 晴雪 Sunlit Snow ===== */
   --c-bg:            #eff6fb;       // page background (snow under a clear sky)
   --c-bg-soft:       #f6fafd;       // alt surface
@@ -28,6 +29,10 @@
   --rgb-line-warm:   198, 216, 230;
   --rgb-paper:       255, 255, 255;
   --rgb-bg:          239, 246, 251;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -59,6 +64,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --c-bg:            #0d161f;
   --c-bg-soft:       #111c26;
   --c-paper:         #15202b;
