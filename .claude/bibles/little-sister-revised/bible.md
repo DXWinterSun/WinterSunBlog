@@ -172,6 +172,6 @@ Kenny 可以叫酒吧服务生 `sweetie`，叫陌生姑娘 `cutie pie`，也会�
 
 - 2026-12-09 经 Winter 审阅确认，系列名正式定为 **Little Sister**，slug 为 `little-sister`。
 - 第一章《来领 Kenny Waters 的人》、第二章《今晚跟谁回家》、第三章《他从 Fitchburg 骑回来》均为正式正文并已上线。
-- 正式配色为“饼干晨金／酒吧木夜／旧衬衫米／公路尘褐”，封面使用警局饼干近景原图 `kenny-little-sister.jpeg`。
-- 2026-12-09 完成画册联动：`mf_id: kenny` 已接通“穿上他的颜色”；画册用“饼干晨金／酒吧木夜”承接 AU 的生命力，以“案卷泛黄／会客室青”保留《Conviction》的旧底色；画册锚句更新为 `SAVE THE LAUGH`，五句台词围绕饼干、跳舞、寄养家庭归返与彼此护短重写。
+- 正式配色为“警局饼干／酒吧木夜／榛眼笑光／门外晨雾”（Cookie Morning／Tavern Night／Hazel Gleam／Waiting Dawn），封面使用警局饼干近景原图 `kenny-little-sister.jpeg`。
+- 2026-12-09 完成画册联动：`mf_id: kenny` 已接通“穿上他的颜色”；画册与 AU 统一使用“警局饼干／酒吧木夜／榛眼笑光／门外晨雾”四色，画册锚句更新为 `SAVE THE LAUGH`，五句台词围绕饼干、跳舞、寄养家庭归返与彼此护短重写。
 - 后续续写继续遵守：读者看得出、双方彼此看不出；童年只写纯粹兄妹依恋；不重演长期冤狱；Kenny 的生命力不可被永久磨灭。
