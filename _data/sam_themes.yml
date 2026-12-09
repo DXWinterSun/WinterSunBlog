@@ -495,18 +495,18 @@
   year: 2010
   name: "Kenny Waters"
   anchor: kenny
-  cn: 饼干晨金
+  cn: 警局饼干
   en: Cookie Morning
   bg_cn: 酒吧木夜
   bg_en: Tavern Night
-  text_cn: 案卷泛黄
-  text_en: Yellowed Files
-  muted_cn: 会客室青
-  muted_en: Visiting-Room Blue
-  accent: "#c18a4b"
-  bg: "#211914"
-  text: "#f0e0d4"
-  muted: "#627f8d"
+  text_cn: 门外晨雾
+  text_en: Waiting Dawn
+  muted_cn: 榛眼笑光
+  muted_en: Hazel Gleam
+  accent: "#bd8b4f"
+  bg: "#201b17"
+  text: "#e4e5df"
+  muted: "#888a67"
 
 - id: karl
   year: 2011
