@@ -11,7 +11,7 @@ series_status: ongoing
 series_type: "Series"
 chapter_type: "Chapter 1"
 story_time: "1981 年 8 月"
-summary: "警局关了 Kenny Waters 一整夜；天亮以后，它还是没能留住他。"
+summary: "警局关了 Kenny 一整夜，天亮后仍没能留住他。"
 tags: ["Kenny Waters", Sam Rockwell, AU, "Little Sister", 悸动, 守护]
 ---
 

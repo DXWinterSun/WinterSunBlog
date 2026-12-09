@@ -11,7 +11,7 @@ series_status: ongoing
 series_type: "Series"
 chapter_type: "Chapter 3"
 story_time: "1968 年秋"
-summary: "他们把他送去 Fitchburg；六周以后，十四岁的 Kenny 骑着自行车回来了。"
+summary: "他们送走 Kenny；六周后，他骑着自行车回来了。"
 tags: ["Kenny Waters", Sam Rockwell, AU, "Little Sister", 守护, 归返]
 ---
 
