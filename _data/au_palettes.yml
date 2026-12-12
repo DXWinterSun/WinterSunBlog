@@ -467,19 +467,19 @@
 
 "This House Is Clean":      # Eric Bowen · 色卡同源 sam_themes.yml id: bowen
   mf_id: bowen                # → Many Faces 画册锚点 /sam/many-faces/#bowen
-  accent: "#9fb8c9"
-  accent_ink: "#5e6d78"        # 画册 accent 偏浅，ink 手动加深至 ~4.7:1 保证浅色主题链接对比度
-  bg: "#1b1917"
-  text: "#ece6dd"
-  muted: "#807a71"
-  accent_cn: "荧屏冷光"
-  accent_en: "Static Glow"
-  bg_cn: "空房暮灰"
-  bg_en: "Empty-Room Grey"
-  text_cn: "雪花屏白"
-  text_en: "Static White"
-  muted_cn: "地基尘烟"
-  muted_en: "Foundation Dust"
+  accent: "#c28b55"
+  accent_ink: "#7b5130"
+  bg: "#18211e"
+  text: "#f1e8dc"
+  muted: "#7c8e96"
+  accent_cn: "旧手套焦糖"
+  accent_en: "Worn-Glove Caramel"
+  bg_cn: "河岸暮场"
+  bg_en: "Riverside Dusk"
+  text_cn: "清晨厨房灯"
+  text_en: "Morning Kitchen Light"
+  muted_cn: "工装衬衫蓝灰"
+  muted_en: "Workshirt Blue-Grey"
 
 "What He Owed":             # Colonel Silas Groves · 色卡同源 sam_themes.yml id: silas
   mf_id: silas                # → Many Faces 画册锚点 /sam/many-faces/#silas

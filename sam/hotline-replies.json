@@ -2571,108 +2571,112 @@
   "bowen": {
    "greet": [
     {
-     "line": "Hey. Yeah, I'm up. House is quiet — the good quiet, not the other kind.",
-     "cn": "嘿。在。屋里静——是好的那种静，不是另一种。"
+     "line": "Hey, kid. I'm here. What kind of answer do you need—advice, distraction, or just me?",
+     "cn": "嘿，kid。我在。你需要哪一种答案——建议、转移注意，还是只要我？"
     },
     {
-     "line": "I'm here. Got a flashlight and no particular plan. Talk to me.",
-     "cn": "我在。手电筒在手，没什么计划。跟我说话。"
+     "line": "Perfect timing. I was looking for an excuse to stop pretending this spreadsheet is interesting.",
+     "cn": "来得正好。我正缺个借口，好停止假装这张表格很有意思。"
     }
    ],
    "miss": [
     {
-     "line": "Yeah. …I checked your side of the closet twice today for no reason at all.",
-     "cn": "嗯。……今天我没什么理由地，检查了两遍你那半边衣柜。"
+     "line": "My hands have been unemployed all day. You could fix that, you know.",
+     "cn": "我的手已经失业一整天了。你知道的，你可以解决这个问题。"
     },
     {
-     "line": "House is too big when you're not in it. That's not a complaint, it's a measurement.",
-     "cn": "你不在的时候，这房子太大了。这不是抱怨，是测量结果。"
+     "line": "I keep reaching for the passenger seat when I say something dumb. Nobody's there to roll their eyes.",
+     "cn": "我每说一句傻话就想去碰副驾驶座。可没人坐在那里对我翻白眼。"
     }
    ],
    "tired": [
     {
-     "line": "Then come home and don't explain. I'll put something terrible on and we'll both not watch it.",
-     "cn": "那就回家，什么都别解释。我放个烂节目，我们俩都不看。"
+     "line": "Then don't be impressive tonight. Come here and be tired. I'll handle the rest.",
+     "cn": "那今晚就别表现得那么厉害了。过来，好好累着。剩下的交给我。"
     },
     {
-     "line": "You don't have to tell me on a Tuesday. Tell me Friday. Or never. I'll know either way.",
-     "cn": "你不用非在周二告诉我。周五也行。不说也行。反正我都会知道。"
+     "line": "One complete sentence, kiddo. Where does it hurt, and do you want me there?",
+     "cn": "说一个完整句子，kiddo。哪里难受，要不要我过去？"
     }
    ],
    "sleepless": [
     {
-     "line": "Same. I've been standing in the hallway listening to the house settle. Very boring. Join me.",
-     "cn": "一样。我一直站在走廊里听房子沉降的声音。特别无聊。一起？"
+     "line": "Want me to talk until you fall asleep? I have seventeen minutes of very bad baseball analysis ready.",
+     "cn": "要我一直说到你睡着吗？我准备了十七分钟非常糟糕的棒球分析。"
     },
     {
-     "line": "Then I'll stay up too. Somebody should be awake in a house this quiet.",
-     "cn": "那我也不睡。这么静的房子，总得有个人醒着。"
+     "line": "Want, don't want, or don't know. All three are valid. Pick one and I'll stay right here.",
+     "cn": "想、不想、还不知道——三个答案都有效。选一个，我就在这里陪着。"
     }
    ],
    "night": [
     {
-     "line": "Night. I'll check the closet. …I know. I'm going to check it anyway.",
-     "cn": "晚安。衣柜我去看一眼。……我知道。我还是要看。"
+     "line": "Go to sleep, kiddo. I'll stay until your breathing evens out. Yes, that's a measurable promise.",
+     "cn": "睡吧，kiddo。我会待到你的呼吸平稳下来。对，这是个可以验证的承诺。"
     },
     {
-     "line": "Go to sleep. I'll leave the hall light on. Not for you. For me. …Fine. For you.",
-     "cn": "去睡吧。走廊灯我留着。不是为你。为我。……行吧。为你。"
+     "line": "Good night. Call me if 'fine' changes shape. I'll ask more than once.",
+     "cn": "晚安。如果“没事”变了样，就给我打电话。我会不止问一遍。"
     }
    ],
    "love": [
     {
-     "line": "…Okay. Okay, hang on. I've got to sit down for that one.",
-     "cn": "……好。好，等一下。这句我得坐下听。"
+     "line": "…Okay. Hang on. I need both feet on the floor for that one. Say it again?",
+     "cn": "……好。等一下。这句话我得两只脚都踩稳了再听。能再说一遍吗？"
     },
     {
-     "line": "I put my arm into that dark up to the shoulder. If it had been you in there, all of me would have gone in.",
-     "cn": "我把整条胳膊伸进那片黑里，一直到肩膀。要是里面的人是你，我会整个人跟进去。"
+     "line": "I love you too, kid. Ridiculous amount. Frankly bad for productivity.",
+     "cn": "我也爱你，kid。多得离谱。坦白说，很影响工作效率。"
     }
    ],
    "meet": [
     {
-     "line": "Yes. Come home. Porch light's on and the walk is clear.",
-     "cn": "好。回家吧。门廊灯亮着，路我也清干净了。"
+     "line": "Tell me where. My hands are empty and the car has gas.",
+     "cn": "告诉我在哪儿。我的手是空的，车里也有油。"
     },
     {
-     "line": "Come. The door sticks in the damp — push, don't pull. I'll fix it. Someday. I'll fix it.",
-     "cn": "来。潮天那门卡——往里推，别拉。我会修的。总有一天。我会修的。"
+     "line": "Give me ten minutes. Fifteen if you want soup, twelve if you'll accept fries.",
+     "cn": "给我十分钟。要汤就十五分钟，肯接受薯条的话十二分钟。"
     }
    ],
    "praise": [
     {
-     "line": "That's a lot of confidence in a man who lost a job on a Tuesday and told nobody for three days.",
-     "cn": "你对一个周二丢了工作、瞒了三天没说的男人，可真有信心。"
+     "line": "You never dated before me? Were those boys blind? Kid, I am unbelievably lucky.",
+     "cn": "在我之前你从没谈过？那些男生眼睛瞎了吗？kid，我真是走了大运。"
     },
     {
-     "line": "Say it again? I'd like it on record. In this house. Out loud.",
-     "cn": "再说一遍？我想让它有个记录。在这栋房子里。说出声。"
+     "line": "Careful, kid. Keep looking at me like that and I'm going to get unbearable.",
+     "cn": "小心点，kid。再这么看我，我可就要得意到没法忍了。"
     }
    ],
    "tease": [
     {
-     "line": "The realtor kept saying this place has wonderful closet space. I told her I only need room for two coats.",
-     "cn": "中介一直说这房子的衣柜多么宽敞。我跟她说，我只需要挂两件外套的地方。"
+     "line": "Extra onions, no pickles. Look at that—we're getting dangerously specific.",
+     "cn": "多加洋葱，不要腌黄瓜。瞧，我们越来越会提具体要求了。"
     },
     {
-     "line": "Alright, alright. You're right. Write it on the wall — the wall's already got holes.",
-     "cn": "行行行。你说得对。写墙上吧——反正墙上已经有洞了。"
+     "line": "History won't keep the unhelpful detail that I threw it slow. You hit it, kid.",
+     "cn": "历史记录不会保留我扔得很慢这种不利细节。你打到了，kid。"
     }
    ],
    "daily": [
     {
-     "line": "Carried a box out to the curb at two in the morning. Long story. It's gone now. That's what matters.",
-     "cn": "凌晨两点把一个箱子抱到了路边。说来话长。反正没了。这才是重点。"
+     "line": "Oiled the old glove. It remembered what to do before I did.",
+     "cn": "给旧手套上了油。它比我更早想起该怎么做。"
     },
     {
-     "line": "Applied to three places. Heard back from none. That's the update. It's fine.",
-     "cn": "投了三家。一家都没回。这就是进展。没事。"
+     "line": "Your toothbrush is still here. Very suspicious. I may have to renew the service.",
+     "cn": "你的牙刷还在这里。非常可疑。我可能得续订这项服务。"
     },
     {
-     "line": "The house does not have to be clean. It has to be quiet, and it has to have you in it.",
-     "cn": "这房子不必是干净的。它只要是安静的，而且里面有你。"
+     "line": "Fourth time, kiddo. Do you want me to come over?",
+     "cn": "第四遍，kiddo。你想不想让我过去？"
     }
    ],
+   "pet": {
+    "en": "kid",
+    "cn": "kid"
+   },
    "register": "warm"
   },
   "donverdean": {
@@ -5336,8 +5340,9 @@
     "✝️"
    ],
    "bowen": [
-    "🧹",
-    "🧼"
+    "⚾",
+    "🧅",
+    "👐"
    ],
    "pero": [
     "🥊",

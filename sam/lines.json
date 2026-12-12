@@ -1777,41 +1777,41 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
       "quotes": [
         {
-          "label": "CLEAN IS NOT THE WORD",
-          "line": "The house does not have to be clean. It has to be quiet, and it has to have you in it.",
-          "lineCN": "这房子不必是干净的。它只要是安静的，而且里面有你。",
+          "label": "PUT THEM TO WORK",
+          "line": "My hands are empty. You really want to put them out of work?",
+          "lineCN": "我的手是空的。你非要让它们失业吗？",
           "kind": "锚"
         },
         {
-          "label": "LAID OFF ON A TUESDAY",
-          "line": "I lost the job on a Tuesday and told nobody for three days. You knew on Tuesday.",
-          "lineCN": "我是周二丢的工作，瞒了三天没说。你周二就知道了。",
-          "kind": "暗告白"
+          "label": "THREE VALID ANSWERS",
+          "line": "Want, don't want, or don't know. All three are valid.",
+          "lineCN": "想、不想、还不知道——三个答案都有效。",
+          "kind": "安放 · 亲密"
         },
         {
-          "label": "THE BOX OF CLOWNS",
-          "line": "I carried that box of clowns out to the curb at two in the morning. I did not want them in the room where you wake up.",
-          "lineCN": "凌晨两点，我把那箱小丑抱到了路边。我不想让它们待在你醒来的房间里。",
-          "kind": "暗告白 · 孩子气"
+          "label": "EXTRA ONIONS",
+          "line": "Extra onions, no pickles. Look at that—we're getting dangerously specific.",
+          "lineCN": "多加洋葱，不要腌黄瓜。瞧，我们越来越会提具体要求了。",
+          "kind": "日常 · 宠溺"
         },
         {
-          "label": "UP TO THE SHOULDER",
-          "line": "I put my arm into that dark up to the shoulder. If it had been you in there, I would have gone in after you, all of me.",
-          "lineCN": "我把整条胳膊伸进那片黑里，一直到肩膀。如果里面的人是你，我会整个人跟进去。",
-          "kind": "情话"
+          "label": "FIRST HIT",
+          "line": "History won't keep the unhelpful detail that I threw it slow. You hit it, kid.",
+          "lineCN": "历史记录不会保留我扔得很慢这种不利细节。你打到了，kid。",
+          "kind": "孩子气 · 骄傲"
         },
         {
-          "label": "ROOM FOR TWO COATS",
-          "line": "The realtor kept saying this place has wonderful closet space. I told her I only need room for two coats.",
-          "lineCN": "中介一直在说这房子的衣柜多么宽敞。我跟她说，我只需要挂两件外套的地方。",
-          "kind": "情话 · 不正经"
+          "label": "THE FOURTH TIME",
+          "line": "Fourth time, kiddo. Do you want me to come over?",
+          "lineCN": "第四遍，kiddo。你想不想让我过去？",
+          "kind": "照顾 · 坚持"
         }
       ]
     },
@@ -3079,14 +3079,14 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
-      "label": "CLEAN IS NOT THE WORD",
-      "line": "The house does not have to be clean. It has to be quiet, and it has to have you in it.",
-      "lineCN": "这房子不必是干净的。它只要是安静的，而且里面有你。",
+      "label": "PUT THEM TO WORK",
+      "line": "My hands are empty. You really want to put them out of work?",
+      "lineCN": "我的手是空的。你非要让它们失业吗？",
       "kind": "锚"
     },
     {
@@ -3959,15 +3959,15 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
-      "label": "LAID OFF ON A TUESDAY",
-      "line": "I lost the job on a Tuesday and told nobody for three days. You knew on Tuesday.",
-      "lineCN": "我是周二丢的工作，瞒了三天没说。你周二就知道了。",
-      "kind": "暗告白"
+      "label": "THREE VALID ANSWERS",
+      "line": "Want, don't want, or don't know. All three are valid.",
+      "lineCN": "想、不想、还不知道——三个答案都有效。",
+      "kind": "安放 · 亲密"
     },
     {
       "charId": "francis",
@@ -4839,15 +4839,15 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
-      "label": "THE BOX OF CLOWNS",
-      "line": "I carried that box of clowns out to the curb at two in the morning. I did not want them in the room where you wake up.",
-      "lineCN": "凌晨两点，我把那箱小丑抱到了路边。我不想让它们待在你醒来的房间里。",
-      "kind": "暗告白 · 孩子气"
+      "label": "EXTRA ONIONS",
+      "line": "Extra onions, no pickles. Look at that—we're getting dangerously specific.",
+      "lineCN": "多加洋葱，不要腌黄瓜。瞧，我们越来越会提具体要求了。",
+      "kind": "日常 · 宠溺"
     },
     {
       "charId": "francis",
@@ -5719,15 +5719,15 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
-      "label": "UP TO THE SHOULDER",
-      "line": "I put my arm into that dark up to the shoulder. If it had been you in there, I would have gone in after you, all of me.",
-      "lineCN": "我把整条胳膊伸进那片黑里，一直到肩膀。如果里面的人是你，我会整个人跟进去。",
-      "kind": "情话"
+      "label": "FIRST HIT",
+      "line": "History won't keep the unhelpful detail that I threw it slow. You hit it, kid.",
+      "lineCN": "历史记录不会保留我扔得很慢这种不利细节。你打到了，kid。",
+      "kind": "孩子气 · 骄傲"
     },
     {
       "charId": "francis",
@@ -6599,15 +6599,15 @@
       "film": "Poltergeist",
       "filmCN": "《鬼驱人》",
       "year": "2015",
-      "accent": "#9fb8c9",
-      "bg": "#1b1917",
-      "text": "#ece6dd",
-      "muted": "#807a71",
+      "accent": "#c28b55",
+      "bg": "#18211e",
+      "text": "#f1e8dc",
+      "muted": "#7c8e96",
       "auLink": "/WinterSunBlog/series/this-house-is-clean/",
-      "label": "ROOM FOR TWO COATS",
-      "line": "The realtor kept saying this place has wonderful closet space. I told her I only need room for two coats.",
-      "lineCN": "中介一直在说这房子的衣柜多么宽敞。我跟她说，我只需要挂两件外套的地方。",
-      "kind": "情话 · 不正经"
+      "label": "THE FOURTH TIME",
+      "line": "Fourth time, kiddo. Do you want me to come over?",
+      "lineCN": "第四遍，kiddo。你想不想让我过去？",
+      "kind": "照顾 · 坚持"
     },
     {
       "charId": "francis",

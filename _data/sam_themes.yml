@@ -665,18 +665,18 @@
   year: 2015
   name: "Eric Bowen"
   anchor: bowen
-  cn: 荧屏冷光
-  en: Static Glow
-  bg_cn: 空房暮灰
-  bg_en: Empty-Room Grey
-  text_cn: 雪花屏白
-  text_en: Static White
-  muted_cn: 地基尘烟
-  muted_en: Foundation Dust
-  accent: "#9fb8c9"
-  bg: "#1b1917"
-  text: "#ece6dd"
-  muted: "#807a71"
+  cn: 旧手套焦糖
+  en: Worn-Glove Caramel
+  bg_cn: 河岸暮场
+  bg_en: Riverside Dusk
+  text_cn: 清晨厨房灯
+  text_en: Morning Kitchen Light
+  muted_cn: 工装衬衫蓝灰
+  muted_en: Workshirt Blue-Grey
+  accent: "#c28b55"
+  bg: "#18211e"
+  text: "#f1e8dc"
+  muted: "#7c8e96"
 
 - id: munch
   year: 2015
