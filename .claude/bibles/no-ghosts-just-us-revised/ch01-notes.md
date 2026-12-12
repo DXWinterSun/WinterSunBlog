@@ -4,7 +4,7 @@
 
 - 章节：👐 01 · 你非要让它们失业吗
 - 状态：正式稿；已按Winter意见修正三明治口味；已上线
-- 系列：This House Is Clean · Eric Bowen AU（重构）
+- 系列：No Ghosts, Just Us · Eric Bowen AU（重构）
 - 叙述：中文第二人称，Winter视角
 - 旧版：原公开第01章《第一夜》已退出正式连续性并撤下公开页面；原文保存在旧版档案中，可恢复但不再沿用。
 

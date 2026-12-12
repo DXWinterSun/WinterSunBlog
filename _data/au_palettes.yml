@@ -465,21 +465,21 @@
   muted_cn: "考古沙驼"
   muted_en: "Dig-Site Khaki"
 
-"This House Is Clean":      # Eric Bowen · 色卡同源 sam_themes.yml id: bowen
+"No Ghosts, Just Us":       # Eric Bowen · 色卡同源 sam_themes.yml id: bowen
   mf_id: bowen                # → Many Faces 画册锚点 /sam/many-faces/#bowen
-  accent: "#c28b55"
-  accent_ink: "#7b5130"
-  bg: "#18211e"
-  text: "#f1e8dc"
-  muted: "#7c8e96"
-  accent_cn: "旧手套焦糖"
-  accent_en: "Worn-Glove Caramel"
-  bg_cn: "河岸暮场"
-  bg_en: "Riverside Dusk"
-  text_cn: "清晨厨房灯"
-  text_en: "Morning Kitchen Light"
-  muted_cn: "工装衬衫蓝灰"
-  muted_en: "Workshirt Blue-Grey"
+  accent: "#d09557"
+  accent_ink: "#2a1a10"
+  bg: "#20382b"
+  text: "#f3e6cd"
+  muted: "#9aa49d"
+  accent_cn: "旧手套余温"
+  accent_en: "Baseball-Glove Glow"
+  bg_cn: "割草机新绿"
+  bg_en: "John Deere Green"
+  text_cn: "旧屋奶油墙"
+  text_en: "Willow Point Cream"
+  muted_cn: "连帽衫笑影"
+  muted_en: "Hoodie Grin"
 
 "What He Owed":             # Colonel Silas Groves · 色卡同源 sam_themes.yml id: silas
   mf_id: silas                # → Many Faces 画册锚点 /sam/many-faces/#silas

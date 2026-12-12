@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 5 · ☀️ 这项服务可以续订 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 5 · ☀️ 这项服务可以续订 — No Ghosts, Just Us"
+date: 2026-12-13 00:05:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 缱绻, 安放]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 缱绻, 安放]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 5
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 5"
 summary: "一支牙刷留下来，他答应六点一定回来。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-5-renew-the-service/
 ---
 
 你第二天醒来时，身边是空的。

@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 3 · 👔 这是Winter Hale，我的女朋友 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 3 · 👔 这是Winter Hale，我的女朋友 — No Ghosts, Just Us"
+date: 2026-12-13 00:03:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 悸动, 缱绻]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 悸动, 缱绻]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 3
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 3"
 summary: "他第一次在所有人面前，郑重地说出你的名字。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-3-my-girlfriend/
 ---
 
 Eric第一次邀请你参加公司活动，是在你们交往三个星期以后。

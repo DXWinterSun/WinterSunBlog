@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 2 · 🧅 多加洋葱，不要腌黄瓜 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 2 · 🧅 多加洋葱，不要腌黄瓜 — No Ghosts, Just Us"
+date: 2026-12-13 00:02:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 悸动, 絮语]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 悸动, 絮语]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 2
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 2"
 summary: "第一次约会，他偏要问到你说出真正想要的。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-2-extra-onions-no-pickles/
 ---
 
 Eric牵着你走到停车场，走了不到十步，忽然停下来。

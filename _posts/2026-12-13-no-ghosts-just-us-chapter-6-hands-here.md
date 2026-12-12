@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 6 · ⚾ 手要放在这里 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 6 · ⚾ 手要放在这里 — No Ghosts, Just Us"
+date: 2026-12-13 00:06:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 悸动, 怀旧]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 悸动, 怀旧]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 6
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 6"
 summary: "他把旧球员人生重新拿出来，只为教你挥棒。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-6-hands-here/
 ---
 
 你第一次看见那块棒球牌匾，是在Eric的衣柜最上层。

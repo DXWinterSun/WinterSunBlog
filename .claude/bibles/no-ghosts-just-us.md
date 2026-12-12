@@ -1,8 +1,9 @@
-# This House Is Clean · Eric Bowen AU 重构设定草案
+# No Ghosts, Just Us · Eric Bowen AU 设定
 
 ## 状态
 
 - 当前：重构版第01—07章已上线；系列连载中
+- 正式系列名：`No Ghosts, Just Us`；旧名`This House Is Clean`仅属于已归档旧版，不再用于当前连续性
 - 公开系列：原第01章《第一夜》已退出正式连续性，并已从公开文章目录撤下；原文保存在旧版档案中，可恢复但不再沿用
 - 新重构第01章：👐《你非要让它们失业吗》，正式稿，已上线
 - 新重构第02章：🧅《多加洋葱，不要腌黄瓜》，正式稿，已上线
@@ -108,20 +109,20 @@
 
 ## 公开归档
 
-- 系列页：`/series/this-house-is-clean/`
+- 系列页：`/series/no-ghosts-just-us/`
 - 封面：`images/eric-bowen.JPG`
 - 已上线：第01—07章
 - 旧公开第01章仅保留在`.claude/bibles/this-house-is-clean-v1-archived-chapters/`，不属于当前连续性。
 
 ## 系列色卡
 
-- 旧手套焦糖 / Worn-Glove Caramel：`#c28b55`（强调色）
-- 河岸暮场 / Riverside Dusk：`#18211e`（背景色）
-- 清晨厨房灯 / Morning Kitchen Light：`#f1e8dc`（正文色）
-- 工装衬衫蓝灰 / Workshirt Blue-Grey：`#7c8e96`（次要色）
-- 浅色主题链接墨色：`#7b5130`
+- 旧手套余温 / Baseball-Glove Glow：`#d09557`（强调色）
+- 割草机新绿 / John Deere Green：`#20382b`（背景色）
+- 旧屋奶油墙 / Willow Point Cream：`#f3e6cd`（正文色）
+- 连帽衫笑影 / Hoodie Grin：`#9aa49d`（次要色）
+- 浅色主题链接墨色：`#2a1a10`
 
-色卡从旧版的“空房 / 雪花屏 / 地基尘烟”完全撤出，改以第01—07章已经成立的生活意象组织：Eric的旧手套、河岸球场、清晨厨房和John Deere工装衬衫。
+色卡保留原片的John Deere、郊区旧屋、棒球与Eric日常连帽衫质感，同时与AU的无鬼旧屋和亲密生活兼容。四个中文名等长，但不套用固定四字结构。
 
 ## 下一阶段节奏
 

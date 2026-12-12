@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 1 · 👐 你非要让它们失业吗 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 1 · 👐 你非要让它们失业吗 — No Ghosts, Just Us"
+date: 2026-12-13 00:01:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 悸动, 安放]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 悸动, 安放]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 1
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 1"
 summary: "他把所有帮助，都说成是你在帮他。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-1-put-them-to-work/
 ---
 
 你第一次见到 Eric Bowen，是在 Moline 总部一间冷得过分的会议室里。

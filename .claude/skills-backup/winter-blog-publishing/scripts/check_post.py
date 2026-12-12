@@ -113,7 +113,7 @@ def _simple_parse(fm_text):
 
 
 def to_date_str(v):
-    """把 date 值统一成 'YYYY-MM-DD' 字符串。pyyaml 会把它解析成 date 对象。"""
+    """把 date 值统一成字符串。pyyaml 可能把纯日期解析成 date 对象。"""
     if isinstance(v, (datetime.date, datetime.datetime)):
         return v.strftime("%Y-%m-%d")
     return str(v).strip()
@@ -254,19 +254,24 @@ def check(path):
     raw_date = data.get("date")
     if raw_date is not None:
         ds = to_date_str(raw_date)
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", ds):
+        dm = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:\s+\d{2}:\d{2}:\d{2}\s+[+-]\d{4})?", ds)
+        if dm:
+            day = dm.group(1)
             ok(f"date 格式正确：{ds}")
+            if ds == day:
+                warn("date 没带具体时间；同一天多章时建议写成 YYYY-MM-DD HH:MM:SS +0800")
         else:
-            bad(f"date 应为 YYYY-MM-DD，当前为「{ds}」")
+            day = ds[:10]
+            bad(f"date 应为 YYYY-MM-DD HH:MM:SS +0800（或纯日期），当前为「{ds}」")
 
         # 从文件名提取日期比对
         base = os.path.basename(path)
         m = re.match(r"(\d{4}-\d{2}-\d{2})-", base)
         if m:
-            if m.group(1) == ds:
+            if m.group(1) == day:
                 ok("文件名日期与 date 字段一致")
             else:
-                warn(f"文件名日期（{m.group(1)}）与 date 字段（{ds}）不一致")
+                warn(f"文件名日期（{m.group(1)}）与 date 字段（{day}）不一致")
         else:
             warn(f"文件名建议以日期开头：YYYY-MM-DD-series-slug-chapter-N-title.md（当前：{base}）")
 

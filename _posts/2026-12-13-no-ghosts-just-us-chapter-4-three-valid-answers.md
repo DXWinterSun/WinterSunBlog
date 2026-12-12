@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 4 · 🛏️ 三个答案都有效 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 4 · 🛏️ 三个答案都有效 — No Ghosts, Just Us"
+date: 2026-12-13 00:04:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 炽恋, 安放]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 炽恋, 安放]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 4
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 4"
 summary: "想、不想、还不知道——三个答案都有效。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-4-three-valid-answers/
 ---
 
 那场公司招待会过去一个星期以后，Eric又来你家吃晚饭。

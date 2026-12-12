@@ -1,17 +1,19 @@
 ---
 layout: post
-title: "Chapter 7 · ☎️ 问到第四遍 — This House Is Clean"
-date: 2026-12-13
+title: "Chapter 7 · ☎️ 问到第四遍 — No Ghosts, Just Us"
+date: 2026-12-13 00:07:00 +0800
 image: eric-bowen.JPG
-tags: [Eric Bowen, Sam Rockwell, AU, This House Is Clean, 安放, 絮语]
+tags: [Eric Bowen, Sam Rockwell, AU, "No Ghosts, Just Us", 安放, 絮语]
 categories: ["AU Story"]
-series: "This House Is Clean"
-series_title: "This House Is Clean · Eric Bowen AU"
+series: "No Ghosts, Just Us"
+series_title: "No Ghosts, Just Us · Eric Bowen AU"
 series_order: 7
 series_status: ongoing
 series_type: Series
 chapter_type: "Chapter 7"
 summary: "第四遍，你终于承认自己有一点需要他。"
+redirect_from:
+  - /2026/12/13/this-house-is-clean-chapter-7-fourth-time/
 ---
 
 第二天早上，你是被嗓子里的疼弄醒的。
