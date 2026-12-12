@@ -304,6 +304,23 @@
   text: "#f0e3dc"
   muted: "#8d6278"
 
+- id: jeremy
+  year: 2005
+  name: "Jeremy"
+  anchor: jeremy
+  cn: 梦游过曝绿
+  en: Overexposed Dreamwalk
+  bg_cn: 夜航摩天轮
+  bg_en: Night-Sailing Ferris Wheel
+  text_cn: 囫囵葡萄柚
+  text_en: Grapefruit Swallowed Whole
+  muted_cn: 认路红气球
+  muted_en: Wayfinding Red Balloon
+  accent: "#9FEA58"
+  bg: "#101B18"
+  text: "#FFD0B8"
+  muted: "#D95C57"
+
 - id: zaphod
   year: 2005
   name: "Zaphod Beeblebrox"

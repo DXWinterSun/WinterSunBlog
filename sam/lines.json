@@ -2,8 +2,8 @@
   "meta": {
     "start": "2026-02-13",
     "note": "「今日一句」唯一数据源。今日页/小组件/台词墙的每日轮换只读 characters（严格轮转：按 N=角色数 洗一次牌定顺序，一天一个，任意连续 N 天每人正好一次；台词序号 = 第几轮 % 5）。pool 只剩「全部 N 句」的计数与列举用途，不再参与每日选句。mf_alias：charId → 画册(many-faces)锚点 id，仅在两者 id 不一致时列出（其余默认相同）。",
-    "characters_count": 55,
-    "pool_count": 275,
+    "characters_count": 56,
+    "pool_count": 280,
     "mf_alias": {
       "johnmoon": "john",
       "sambell": "sam",
@@ -843,6 +843,50 @@
           "label": "CURTAIN DOWN",
           "line": "The act ends when the door closes. What's left standing there in the quiet — that's the man who's yours.",
           "lineCN": "门一关，表演就落幕了。安静里还站着的那个人——才是属于你的那个。",
+          "kind": "情话"
+        }
+      ]
+    },
+    {
+      "id": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "quotes": [
+        {
+          "label": "THE RED BALLOON",
+          "line": "Have you ever seen The Red Balloon? It followed the boy because red is very loyal. I'm wearing blue, but I think it still counts.",
+          "lineCN": "你看过《红气球》吗？它跟着那个男孩，因为红色很忠诚。我穿的是蓝色，不过我觉得也算。",
+          "kind": "锚"
+        },
+        {
+          "label": "THIS WAY",
+          "line": "Are we going this way? Good. I went the other way in my head, but you weren't there, so I don't think it counts as a direction.",
+          "lineCN": "我们往这边走吗？好。我刚才已经在脑子里走过另一边了，可你不在那里，所以我觉得那不算一个方向。",
+          "kind": "暗告白"
+        },
+        {
+          "label": "FERRIS WHEEL",
+          "line": "I love Ferris wheels. Everything serious gets small up there, except you. You stay the same size. I think that means you're important.",
+          "lineCN": "我喜欢摩天轮。到了上面，所有严肃的事情都会变小，只有你还是原来的大小。我觉得这说明你很重要。",
+          "kind": "情话"
+        },
+        {
+          "label": "ONE THING NEW",
+          "line": "I like cotton candy. I like popcorn. I like walking with you. One of those is new, but I don't think it's the popcorn.",
+          "lineCN": "我喜欢棉花糖，喜欢爆米花，也喜欢和你一起走路。这里面有一样是刚喜欢上的，但我觉得不是爆米花。",
+          "kind": "暗告白"
+        },
+        {
+          "label": "THE GRAPEFRUIT",
+          "line": "Have you ever swallowed a grapefruit whole? I haven't. I think you'd have to laugh first, so it knows which way to go.",
+          "lineCN": "你有没有一口吞过整个葡萄柚？我没有。我想你得先笑一下，这样它才知道该往哪边走。",
           "kind": "情话"
         }
       ]
@@ -2738,6 +2782,22 @@
       "kind": "锚"
     },
     {
+      "charId": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "label": "THE RED BALLOON",
+      "line": "Have you ever seen The Red Balloon? It followed the boy because red is very loyal. I'm wearing blue, but I think it still counts.",
+      "lineCN": "你看过《红气球》吗？它跟着那个男孩，因为红色很忠诚。我穿的是蓝色，不过我觉得也算。",
+      "kind": "锚"
+    },
+    {
       "charId": "zaphod",
       "name": "Zaphod Beeblebrox",
       "film": "The Hitchhiker's Guide to the Galaxy",
@@ -3615,6 +3675,22 @@
       "label": "NO DISGUISE",
       "line": "I've worn a hundred names to get close to people. With you I took them all off — and hoped you'd still stay.",
       "lineCN": "为了靠近别人，我披过上百个名字。到了你这儿我全脱了下来——只盼你还愿意留下。",
+      "kind": "暗告白"
+    },
+    {
+      "charId": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "label": "THIS WAY",
+      "line": "Are we going this way? Good. I went the other way in my head, but you weren't there, so I don't think it counts as a direction.",
+      "lineCN": "我们往这边走吗？好。我刚才已经在脑子里走过另一边了，可你不在那里，所以我觉得那不算一个方向。",
       "kind": "暗告白"
     },
     {
@@ -4498,6 +4574,22 @@
       "kind": "情话"
     },
     {
+      "charId": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "label": "FERRIS WHEEL",
+      "line": "I love Ferris wheels. Everything serious gets small up there, except you. You stay the same size. I think that means you're important.",
+      "lineCN": "我喜欢摩天轮。到了上面，所有严肃的事情都会变小，只有你还是原来的大小。我觉得这说明你很重要。",
+      "kind": "情话"
+    },
+    {
       "charId": "zaphod",
       "name": "Zaphod Beeblebrox",
       "film": "The Hitchhiker's Guide to the Galaxy",
@@ -5378,6 +5470,22 @@
       "kind": "暗告白"
     },
     {
+      "charId": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "label": "ONE THING NEW",
+      "line": "I like cotton candy. I like popcorn. I like walking with you. One of those is new, but I don't think it's the popcorn.",
+      "lineCN": "我喜欢棉花糖，喜欢爆米花，也喜欢和你一起走路。这里面有一样是刚喜欢上的，但我觉得不是爆米花。",
+      "kind": "暗告白"
+    },
+    {
       "charId": "zaphod",
       "name": "Zaphod Beeblebrox",
       "film": "The Hitchhiker's Guide to the Galaxy",
@@ -6255,6 +6363,22 @@
       "label": "CURTAIN DOWN",
       "line": "The act ends when the door closes. What's left standing there in the quiet — that's the man who's yours.",
       "lineCN": "门一关，表演就落幕了。安静里还站着的那个人——才是属于你的那个。",
+      "kind": "情话"
+    },
+    {
+      "charId": "jeremy",
+      "name": "Jeremy",
+      "film": "The F Word",
+      "filmCN": "《脏话连篇》",
+      "year": "2005",
+      "accent": "#9FEA58",
+      "bg": "#101B18",
+      "text": "#FFD0B8",
+      "muted": "#D95C57",
+      "auLink": null,
+      "label": "THE GRAPEFRUIT",
+      "line": "Have you ever swallowed a grapefruit whole? I haven't. I think you'd have to laugh first, so it knows which way to go.",
+      "lineCN": "你有没有一口吞过整个葡萄柚？我没有。我想你得先笑一下，这样它才知道该往哪边走。",
       "kind": "情话"
     },
     {
