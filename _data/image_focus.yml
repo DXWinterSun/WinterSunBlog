@@ -349,6 +349,17 @@
   card: "100% 50%"
   banner: "50% 0%"
   banner_m: "100% 50%"
+"jeremy-au-rooftop-48-blue-lights.webp":
+  x: 87.9
+  y: 79.6
+  w: 1448
+  h: 1086
+  score: 0.68
+  fs: 42.2
+  sq: "100% 50%"
+  card: "50% 100%"
+  banner: "50% 100%"
+  banner_m: "50% 100%"
 "jerry-and-tom-au.jpg":
   x: 51.0
   y: 36.8
