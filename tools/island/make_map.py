@@ -73,7 +73,7 @@ HOUSES = [(r["x"] * W / 100, r["y"] * H / 100) for r in _ISLE["residents"]] + [
 HOUSE_AVOID = [(x, y - 14, 40) for x, y in HOUSES]
 # Jeremy 的游乐场不是一栋房子的占地：摩天轮、旋转木马和摊位要留出完整的一圈空地。
 # 旧住户坐标不动，只让后来自动撒下的树绕开这片场地。
-AMUSEMENT_AVOID = [(830, 397, 132)]
+AMUSEMENT_AVOID = [(830, 390, 170)]
 
 
 def build():
@@ -130,6 +130,9 @@ def build():
     a('<ellipse cx="290" cy="620" rx="200" ry="150" fill="#f0d6b4" opacity=".85"/>')           # 荒原
     a('<ellipse cx="200" cy="700" rx="90" ry="60" fill="#ecc9a0" opacity=".6"/>')
     a('<ellipse cx="860" cy="565" rx="250" ry="130" fill="#f2ede3" opacity=".8"/>')            # 小镇
+    # 山脚下先铺一层很大的过曝绿光；山与河会盖回它的一部分，让游乐场像一直往看不见的地方延伸。
+    a('<ellipse cx="830" cy="390" rx="178" ry="118" fill="#e7ffa5" opacity=".52"/>')
+    a('<ellipse cx="814" cy="366" rx="142" ry="88" fill="#fffbd8" opacity=".58"/>')
     a('<ellipse cx="760" cy="860" rx="320" ry="130" fill="#c9e0b4" opacity=".65"/>')           # 南边的夏天
     a('<ellipse cx="540" cy="800" rx="130" ry="80" fill="#cfe4ba" opacity=".55"/>')
     a('<ellipse cx="1260" cy="860" rx="210" ry="120" fill="#efe9da" opacity=".9"/>')           # 地中海
@@ -148,9 +151,9 @@ def build():
     a('<path d="M903 228 L920 200 L938 230 L929 225 L920 237 L911 225 Z" fill="#ffffff"/>')
     a('<path d="M584 284 L596 270 L609 287 L602 283 L596 291 L590 283 Z" fill="#ffffff"/>')
     a('<path d="M1012 276 L1024 262 L1037 279 L1030 275 L1024 283 L1018 275 Z" fill="#ffffff"/>')
-    a('<ellipse cx="970" cy="374" rx="52" ry="17" fill="#d3e9f4" stroke="#ffffff" stroke-width="3"/>')
+    a('<ellipse cx="1000" cy="395" rx="46" ry="16" fill="#d3e9f4" stroke="#ffffff" stroke-width="3"/>')
     a("</g>")
-    a('<g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M938 373 l20 -4 M970 380 l18 -4 M990 370 l12 -2"/></g>')
+    a('<g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M970 394 l18 -4 M998 401 l16 -4 M1016 391 l12 -2"/></g>')
     # 雪原上的小雪人
     a('<g transform="translate(700 470)"><circle cy="-6" r="7" fill="#ffffff" stroke="#b9cbd8"/><circle cy="-17" r="5" fill="#ffffff" stroke="#b9cbd8"/><path d="M0 -17 l5 1.4 l-5 1" fill="#e3954a"/><rect x="-4.5" y="-26" width="9" height="4" fill="#34495e"/><rect x="-3" y="-30" width="6" height="5" fill="#34495e"/></g>')
 
@@ -159,7 +162,7 @@ def build():
     a('<path d="M300 298 l22 -4 M336 306 l18 -3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>')
     pines = scatter(7, (150, 150, 560, 470), 58, avoid=[(330, 300, 80)] + HOUSE_AVOID, gap=24)
     a("<g>" + uses("isle-fir", pines[::2], 17, 25, seed=7) + uses("isle-pine", pines[1::2], 16, 22, seed=8) + "</g>")
-    snowpines = scatter(17, (540, 190, 1100, 470), 26, avoid=[(800, 280, 230), (970, 374, 66)] + HOUSE_AVOID + AMUSEMENT_AVOID, gap=30)
+    snowpines = scatter(17, (540, 190, 1100, 470), 26, avoid=[(800, 280, 230), (1000, 395, 60)] + HOUSE_AVOID + AMUSEMENT_AVOID, gap=30)
     a("<g>" + uses("isle-pine", snowpines, 15, 21, seed=18) + "</g>")
 
     # ── 东北：英格兰高地（缓坡、石头矮墙、羊、一条小跑道停着一架双翼机）
@@ -219,10 +222,10 @@ def build():
     # ── Jeremy 的游乐场：小镇北边一整块过曝的绿地，摩天轮脚下就是他的售票亭。
     # 房子按钮由页面另行叠上来，所以这里只画场地、设施和通往售票亭的小路。
     a('<g aria-label="游乐场" filter="url(#isle-wc-soft)">'
-      '<path d="M730 375 C745 335 785 314 835 315 C885 316 925 340 937 382 C950 425 920 462 870 470 C818 478 762 466 738 435 C725 418 723 393 730 375 Z" fill="#f9f6d8" opacity=".93"/>'
-      '<path d="M746 379 C762 344 796 331 837 332 C882 333 914 351 923 384 C933 417 907 445 868 452 C825 459 781 449 759 425 C746 411 741 394 746 379 Z" fill="#d9f294" opacity=".82"/>'
-      '<ellipse cx="835" cy="397" rx="78" ry="52" fill="#efffba" opacity=".62"/>'
-      '<ellipse cx="798" cy="350" rx="50" ry="18" fill="#ffffff" opacity=".48"/>'
+      '<path d="M700 356 C720 316 770 296 829 298 C893 300 944 326 959 363 C971 392 958 411 936 424 C949 445 928 468 887 479 C838 492 779 484 738 461 C714 448 703 430 709 409 C686 397 684 376 700 356 Z" fill="#f9f6d8" opacity=".94"/>'
+      '<path d="M716 360 C737 326 779 313 829 314 C883 316 928 337 943 368 C953 390 941 407 921 418 C933 437 912 454 878 463 C834 474 787 466 752 448 C731 437 723 421 728 405 C706 394 704 377 716 360 Z" fill="#d9f294" opacity=".84"/>'
+      '<ellipse cx="826" cy="389" rx="106" ry="67" fill="#efffba" opacity=".64"/>'
+      '<ellipse cx="792" cy="330" rx="68" ry="22" fill="#ffffff" opacity=".5"/>'
       '</g>')
 
     # ── 路：小镇往四面八方
@@ -235,35 +238,36 @@ def build():
       '<path d="M760 470 C700 420 600 380 480 340"/>'
       '<path d="M830 450 C820 420 810 400 806 380"/></g>')
 
-    # 游乐场内部：主摩天轮、旋转木马、游戏摊、彩旗、红气球和环形步道。
+    # 游乐场内部故意不排成规整的一排：路会绕圈又改主意，设施散在各自的空地里。
     a('<g aria-label="Jeremy 的游乐场" stroke-linecap="round" stroke-linejoin="round">'
-      '<path d="M744 414 C770 370 815 345 865 350 C908 354 929 382 917 416 C904 447 856 460 807 449 C775 442 750 430 744 414 Z" fill="none" stroke="#fffdf0" stroke-width="8" opacity=".88"/>'
-      '<path d="M744 414 C770 370 815 345 865 350 C908 354 929 382 917 416" fill="none" stroke="#d4c69f" stroke-width="1.3" stroke-dasharray="2 6" opacity=".9"/>'
-      # 彩旗从旋转木马一路牵到摊位，完整圈出游乐场的上缘。
-      '<path d="M752 343 Q835 320 918 345" fill="none" stroke="#7c8f92" stroke-width="1" opacity=".8"/>'
+      '<path d="M704 417 C728 352 785 323 840 337 C894 351 895 424 840 443 C786 461 745 430 765 386 C786 342 873 330 928 369 C964 395 946 444 895 462" fill="none" stroke="#fffdf0" stroke-width="9" opacity=".9"/>'
+      '<path d="M704 417 C728 352 785 323 840 337 C894 351 895 424 840 443 C786 461 745 430 765 386 C786 342 873 330 928 369 C964 395 946 444 895 462" fill="none" stroke="#d4c69f" stroke-width="1.3" stroke-dasharray="2 7" opacity=".92"/>'
+      # 彩旗横跨很远，中间留白，让游乐场看起来还会继续往山脚里长。
+      '<path d="M704 318 Q825 282 948 316" fill="none" stroke="#7c8f92" stroke-width="1" opacity=".82"/>'
       '<g stroke="#7c8f92" stroke-width=".6">'
-      '<path d="M768 340 l7 1 l-4 7 Z" fill="#e85f4f"/><path d="M792 334 l7 1 l-3 7 Z" fill="#ffd36b"/>'
-      '<path d="M816 330 l7 0 l-3 7 Z" fill="#67b8d0"/><path d="M840 327 l7 0 l-3 7 Z" fill="#f29d76"/>'
-      '<path d="M876 331 l7 1 l-4 7 Z" fill="#ffd36b"/><path d="M900 338 l7 1 l-4 7 Z" fill="#e85f4f"/></g>'
+      '<path d="M722 313 l8 1 l-4 8 Z" fill="#e85f4f"/><path d="M756 304 l8 1 l-4 8 Z" fill="#ffd36b"/>'
+      '<path d="M792 296 l8 0 l-4 8 Z" fill="#67b8d0"/><path d="M832 291 l8 0 l-4 8 Z" fill="#f29d76"/>'
+      '<path d="M874 294 l8 1 l-4 8 Z" fill="#ffd36b"/><path d="M916 303 l8 1 l-4 8 Z" fill="#e85f4f"/></g>'
       # 摩天轮：尺寸足够从小镇的房顶后面露出来，售票亭正落在左侧支架脚边。
       '<g aria-label="摩天轮">'
-      '<circle cx="840" cy="385" r="47" fill="#fffdf2" fill-opacity=".72" stroke="#69b7cc" stroke-width="3"/>'
-      '<circle cx="840" cy="385" r="39" fill="none" stroke="#a7dbe5" stroke-width="1.2"/>'
+      '<circle cx="820" cy="360" r="60" fill="#fffdf2" fill-opacity=".72" stroke="#69b7cc" stroke-width="3.4"/>'
+      '<circle cx="820" cy="360" r="50" fill="none" stroke="#a7dbe5" stroke-width="1.3"/>'
       '<g stroke="#8abfca" stroke-width="1.25">'
-      '<path d="M840 338 V432 M793 385 H887 M807 352 L873 418 M873 352 L807 418"/>'
-      '</g><circle cx="840" cy="385" r="5" fill="#f06b5d" stroke="#6d8790" stroke-width="1"/>'
-      '<path d="M840 385 L815 446 M840 385 L865 446 M806 446 H874" fill="none" stroke="#71898d" stroke-width="3"/>'
+      '<path d="M820 300 V420 M760 360 H880 M778 318 L862 402 M862 318 L778 402"/>'
+      '</g><circle cx="820" cy="360" r="5.5" fill="#f06b5d" stroke="#6d8790" stroke-width="1"/>'
+      '<path d="M820 360 L788 451 M820 360 L852 451 M776 451 H864" fill="none" stroke="#71898d" stroke-width="3.2"/>'
       '<g stroke="#607b80" stroke-width=".7">'
-      '<path d="M840 335 v5"/><rect x="834" y="333" width="12" height="8" rx="2" fill="#e85f4f"/>'
-      '<path d="M873 350 v5"/><rect x="867" y="353" width="12" height="8" rx="2" fill="#ffd36b"/>'
-      '<path d="M889 385 v5"/><rect x="883" y="388" width="12" height="8" rx="2" fill="#67b8d0"/>'
-      '<path d="M873 419 v5"/><rect x="867" y="422" width="12" height="8" rx="2" fill="#e85f4f"/>'
-      '<path d="M807 419 v5"/><rect x="801" y="422" width="12" height="8" rx="2" fill="#ffd36b"/>'
-      '<path d="M791 385 v5"/><rect x="785" y="388" width="12" height="8" rx="2" fill="#67b8d0"/>'
-      '<path d="M807 350 v5"/><rect x="801" y="353" width="12" height="8" rx="2" fill="#f29d76"/>'
+      '<path d="M820 297 v5"/><rect x="813" y="294" width="14" height="9" rx="2" fill="#e85f4f"/>'
+      '<path d="M862 315 v5"/><rect x="855" y="318" width="14" height="9" rx="2" fill="#ffd36b"/>'
+      '<path d="M882 360 v5"/><rect x="875" y="363" width="14" height="9" rx="2" fill="#67b8d0"/>'
+      '<path d="M862 405 v5"/><rect x="855" y="408" width="14" height="9" rx="2" fill="#e85f4f"/>'
+      '<path d="M820 423 v5"/><rect x="813" y="426" width="14" height="9" rx="2" fill="#ffd36b"/>'
+      '<path d="M778 405 v5"/><rect x="771" y="408" width="14" height="9" rx="2" fill="#67b8d0"/>'
+      '<path d="M758 360 v5"/><rect x="751" y="363" width="14" height="9" rx="2" fill="#f29d76"/>'
+      '<path d="M778 315 v5"/><rect x="771" y="318" width="14" height="9" rx="2" fill="#e85f4f"/>'
       '</g></g>'
       # 左边的旋转木马。
-      '<g aria-label="旋转木马" transform="translate(770 407)">'
+      '<g aria-label="旋转木马" transform="translate(735 410)">'
       '<ellipse cy="28" rx="31" ry="7" fill="#dfc78d" stroke="#927d65" stroke-width="1"/>'
       '<path d="M-30 2 Q0 -24 30 2 Z" fill="#fff8df" stroke="#7e8581" stroke-width="1.2"/>'
       '<path d="M-30 2 Q-18 -18 -8 2 M-8 2 Q0 -24 8 2 M8 2 Q18 -18 30 2" fill="#e96d5d" opacity=".82"/>'
@@ -271,18 +275,26 @@ def build():
       '<path d="M-19 2 v25 M0 2 v27 M19 2 v25" stroke="#8f846e" stroke-width="1"/>'
       '<path d="M-24 18 q6 -7 12 0 q-4 6 -12 0 M-5 19 q6 -7 12 0 q-4 6 -12 0 M13 17 q6 -7 12 0 q-4 6 -12 0" fill="#f5f1e7" stroke="#7c8584" stroke-width=".8"/>'
       '</g>'
-      # 右边的条纹游戏摊和奖品架。
-      '<g aria-label="游戏摊位" transform="translate(895 403)">'
+      # 右上角的条纹游戏摊和奖品架，不按常规与其他设施排成一列。
+      '<g aria-label="游戏摊位" transform="translate(905 330)">'
       '<rect x="-25" y="0" width="50" height="38" rx="3" fill="#fff9e8" stroke="#7b8582" stroke-width="1.1"/>'
       '<path d="M-29 0 h58 l-5 -12 h-48 Z" fill="#fff5d5" stroke="#7b8582" stroke-width="1"/>'
       '<path d="M-24 -12 h10 l-3 12 h-12 Z M-4 -12 h10 l3 12 h-13 Z M16 -12 h8 l5 12 h-10 Z" fill="#e85f4f" opacity=".88"/>'
       '<g fill="#ffd36b" stroke="#8f7652" stroke-width=".5"><circle cx="-14" cy="14" r="3"/><circle cx="0" cy="14" r="3"/><circle cx="14" cy="14" r="3"/></g>'
       '<path d="M-18 26 h36" stroke="#67b8d0" stroke-width="3"/>'
       '</g>'
+      # 一只葡萄柚切面单独占着圆台，像一颗不肯解释用途的小行星。
+      '<g aria-label="葡萄柚圆台" transform="translate(714 328)">'
+      '<ellipse cy="14" rx="19" ry="6" fill="#d8c18a" opacity=".75"/>'
+      '<circle r="16" fill="#f39a78" stroke="#9d6f62" stroke-width="1"/>'
+      '<circle r="12" fill="#ffd3a3" stroke="#fff0cf" stroke-width="2"/>'
+      '<path d="M0 0 L0 -12 M0 0 L10 -7 M0 0 L10 7 M0 0 L0 12 M0 0 L-10 7 M0 0 L-10 -7" stroke="#f28b72" stroke-width="1"/>'
+      '<circle r="2.4" fill="#fff5d4"/>'
+      '</g>'
       # 两只红气球；一只还拴在摊位边，另一只已经往过曝的天空里漂。
       '<g fill="#e8554d" stroke="#9d4c49" stroke-width=".7">'
-      '<ellipse cx="744" cy="378" rx="7" ry="9"/><path d="M744 387 C741 398 749 404 744 416" fill="none"/>'
-      '<ellipse cx="924" cy="362" rx="8" ry="10"/><path d="M924 372 C920 383 929 389 923 400" fill="none"/>'
+      '<ellipse cx="696" cy="370" rx="8" ry="11"/><path d="M696 381 C692 394 702 402 696 417" fill="none"/>'
+      '<ellipse cx="947" cy="304" rx="9" ry="12"/><path d="M947 316 C942 329 953 338 946 350" fill="none"/>'
       '</g>'
       '</g>')
     # 小镇的石板广场
