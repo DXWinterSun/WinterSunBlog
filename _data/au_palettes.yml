@@ -1036,3 +1036,19 @@
   text_en: "Waiting Dawn"
   muted_cn: "榛眼笑光"
   muted_en: "Hazel Gleam"
+
+"This Makes Perfect Sense": # Jeremy · The F Word · 色卡同源画册 id: jeremy
+  mf_id: jeremy
+  accent: "#9FEA58"
+  accent_ink: "#4f752c"
+  bg: "#101B18"
+  text: "#FFD0B8"
+  muted: "#D95C57"
+  accent_cn: "梦游过曝绿"
+  accent_en: "Overexposed Dreamwalk"
+  bg_cn: "夜航摩天轮"
+  bg_en: "Night-Sailing Ferris Wheel"
+  text_cn: "囫囵葡萄柚"
+  text_en: "Grapefruit Swallowed Whole"
+  muted_cn: "认路红气球"
+  muted_en: "Wayfinding Red Balloon"
