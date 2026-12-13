@@ -338,6 +338,17 @@
   card: "50% 27%"
   banner: "50% 28%"
   banner_m: "50% 25%"
+"jeremy-au-cover.png":
+  x: 62.5
+  y: 17.8
+  w: 720
+  h: 404
+  score: 0.9
+  fs: 19.9
+  sq: "79% 50%"
+  card: "100% 50%"
+  banner: "50% 0%"
+  banner_m: "100% 50%"
 "jerry-and-tom-au.jpg":
   x: 51.0
   y: 36.8
