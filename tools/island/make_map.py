@@ -73,7 +73,7 @@ HOUSES = [(r["x"] * W / 100, r["y"] * H / 100) for r in _ISLE["residents"]] + [
 HOUSE_AVOID = [(x, y - 14, 40) for x, y in HOUSES]
 # Jeremy 的游乐场不是一栋房子的占地：摩天轮、旋转木马和摊位要留出完整的一圈空地。
 # 旧住户坐标不动，只让后来自动撒下的树绕开这片场地。
-AMUSEMENT_AVOID = [(988, 468, 142)]
+AMUSEMENT_AVOID = [(830, 397, 132)]
 
 
 def build():
@@ -148,18 +148,18 @@ def build():
     a('<path d="M903 228 L920 200 L938 230 L929 225 L920 237 L911 225 Z" fill="#ffffff"/>')
     a('<path d="M584 284 L596 270 L609 287 L602 283 L596 291 L590 283 Z" fill="#ffffff"/>')
     a('<path d="M1012 276 L1024 262 L1037 279 L1030 275 L1024 283 L1018 275 Z" fill="#ffffff"/>')
-    a('<ellipse cx="820" cy="396" rx="78" ry="22" fill="#d3e9f4" stroke="#ffffff" stroke-width="3"/>')
+    a('<ellipse cx="970" cy="374" rx="52" ry="17" fill="#d3e9f4" stroke="#ffffff" stroke-width="3"/>')
     a("</g>")
-    a('<g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M770 392 l30 -6 M818 402 l26 -5 M846 390 l18 -3"/></g>')
+    a('<g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M938 373 l20 -4 M970 380 l18 -4 M990 370 l12 -2"/></g>')
     # 雪原上的小雪人
-    a('<g transform="translate(760 458)"><circle cy="-6" r="7" fill="#ffffff" stroke="#b9cbd8"/><circle cy="-17" r="5" fill="#ffffff" stroke="#b9cbd8"/><path d="M0 -17 l5 1.4 l-5 1" fill="#e3954a"/><rect x="-4.5" y="-26" width="9" height="4" fill="#34495e"/><rect x="-3" y="-30" width="6" height="5" fill="#34495e"/></g>')
+    a('<g transform="translate(700 470)"><circle cy="-6" r="7" fill="#ffffff" stroke="#b9cbd8"/><circle cy="-17" r="5" fill="#ffffff" stroke="#b9cbd8"/><path d="M0 -17 l5 1.4 l-5 1" fill="#e3954a"/><rect x="-4.5" y="-26" width="9" height="4" fill="#34495e"/><rect x="-3" y="-30" width="6" height="5" fill="#34495e"/></g>')
 
     # ── 西北：松林和林中的湖
     a('<g filter="url(#isle-wc)"><ellipse cx="330" cy="300" rx="64" ry="30" fill="#bcdcec" stroke="#ffffff" stroke-width="3"/></g>')
     a('<path d="M300 298 l22 -4 M336 306 l18 -3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>')
     pines = scatter(7, (150, 150, 560, 470), 58, avoid=[(330, 300, 80)] + HOUSE_AVOID, gap=24)
     a("<g>" + uses("isle-fir", pines[::2], 17, 25, seed=7) + uses("isle-pine", pines[1::2], 16, 22, seed=8) + "</g>")
-    snowpines = scatter(17, (540, 190, 1100, 470), 26, avoid=[(800, 280, 230), (820, 396, 90)] + HOUSE_AVOID + AMUSEMENT_AVOID, gap=30)
+    snowpines = scatter(17, (540, 190, 1100, 470), 26, avoid=[(800, 280, 230), (970, 374, 66)] + HOUSE_AVOID + AMUSEMENT_AVOID, gap=30)
     a("<g>" + uses("isle-pine", snowpines, 15, 21, seed=18) + "</g>")
 
     # ── 东北：英格兰高地（缓坡、石头矮墙、羊、一条小跑道停着一架双翼机）
@@ -219,10 +219,10 @@ def build():
     # ── Jeremy 的游乐场：小镇北边一整块过曝的绿地，摩天轮脚下就是他的售票亭。
     # 房子按钮由页面另行叠上来，所以这里只画场地、设施和通往售票亭的小路。
     a('<g aria-label="游乐场" filter="url(#isle-wc-soft)">'
-      '<path d="M868 444 C884 397 934 374 1000 378 C1062 380 1114 408 1122 456 C1130 505 1090 542 1022 550 C952 558 888 538 868 496 C860 480 860 461 868 444 Z" fill="#f9f6d8" opacity=".93"/>'
-      '<path d="M884 448 C904 406 946 394 995 397 C1052 399 1098 420 1106 458 C1114 496 1079 526 1024 532 C966 539 912 523 892 495 C879 477 877 462 884 448 Z" fill="#d9f294" opacity=".82"/>'
-      '<ellipse cx="1004" cy="455" rx="92" ry="57" fill="#efffba" opacity=".62"/>'
-      '<ellipse cx="965" cy="421" rx="60" ry="22" fill="#ffffff" opacity=".48"/>'
+      '<path d="M730 375 C745 335 785 314 835 315 C885 316 925 340 937 382 C950 425 920 462 870 470 C818 478 762 466 738 435 C725 418 723 393 730 375 Z" fill="#f9f6d8" opacity=".93"/>'
+      '<path d="M746 379 C762 344 796 331 837 332 C882 333 914 351 923 384 C933 417 907 445 868 452 C825 459 781 449 759 425 C746 411 741 394 746 379 Z" fill="#d9f294" opacity=".82"/>'
+      '<ellipse cx="835" cy="397" rx="78" ry="52" fill="#efffba" opacity=".62"/>'
+      '<ellipse cx="798" cy="350" rx="50" ry="18" fill="#ffffff" opacity=".48"/>'
       '</g>')
 
     # ── 路：小镇往四面八方
@@ -237,33 +237,33 @@ def build():
 
     # 游乐场内部：主摩天轮、旋转木马、游戏摊、彩旗、红气球和环形步道。
     a('<g aria-label="Jeremy 的游乐场" stroke-linecap="round" stroke-linejoin="round">'
-      '<path d="M882 480 C910 432 970 410 1030 417 C1084 423 1104 458 1082 496 C1056 533 986 541 930 520 C902 510 884 497 882 480 Z" fill="none" stroke="#fffdf0" stroke-width="8" opacity=".88"/>'
-      '<path d="M882 480 C910 432 970 410 1030 417 C1084 423 1104 458 1082 496" fill="none" stroke="#d4c69f" stroke-width="1.3" stroke-dasharray="2 6" opacity=".9"/>'
+      '<path d="M744 414 C770 370 815 345 865 350 C908 354 929 382 917 416 C904 447 856 460 807 449 C775 442 750 430 744 414 Z" fill="none" stroke="#fffdf0" stroke-width="8" opacity=".88"/>'
+      '<path d="M744 414 C770 370 815 345 865 350 C908 354 929 382 917 416" fill="none" stroke="#d4c69f" stroke-width="1.3" stroke-dasharray="2 6" opacity=".9"/>'
       # 彩旗从旋转木马一路牵到摊位，完整圈出游乐场的上缘。
-      '<path d="M886 416 Q988 392 1092 418" fill="none" stroke="#7c8f92" stroke-width="1" opacity=".8"/>'
+      '<path d="M752 343 Q835 320 918 345" fill="none" stroke="#7c8f92" stroke-width="1" opacity=".8"/>'
       '<g stroke="#7c8f92" stroke-width=".6">'
-      '<path d="M902 413 l7 1 l-4 7 Z" fill="#e85f4f"/><path d="M926 407 l7 1 l-3 7 Z" fill="#ffd36b"/>'
-      '<path d="M950 403 l7 0 l-3 7 Z" fill="#67b8d0"/><path d="M974 400 l7 0 l-3 7 Z" fill="#f29d76"/>'
-      '<path d="M1050 404 l7 1 l-4 7 Z" fill="#ffd36b"/><path d="M1074 410 l7 1 l-4 7 Z" fill="#e85f4f"/></g>'
+      '<path d="M768 340 l7 1 l-4 7 Z" fill="#e85f4f"/><path d="M792 334 l7 1 l-3 7 Z" fill="#ffd36b"/>'
+      '<path d="M816 330 l7 0 l-3 7 Z" fill="#67b8d0"/><path d="M840 327 l7 0 l-3 7 Z" fill="#f29d76"/>'
+      '<path d="M876 331 l7 1 l-4 7 Z" fill="#ffd36b"/><path d="M900 338 l7 1 l-4 7 Z" fill="#e85f4f"/></g>'
       # 摩天轮：尺寸足够从小镇的房顶后面露出来，售票亭正落在左侧支架脚边。
       '<g aria-label="摩天轮">'
-      '<circle cx="1004" cy="451" r="47" fill="#fffdf2" fill-opacity=".72" stroke="#69b7cc" stroke-width="3"/>'
-      '<circle cx="1004" cy="451" r="39" fill="none" stroke="#a7dbe5" stroke-width="1.2"/>'
+      '<circle cx="840" cy="385" r="47" fill="#fffdf2" fill-opacity=".72" stroke="#69b7cc" stroke-width="3"/>'
+      '<circle cx="840" cy="385" r="39" fill="none" stroke="#a7dbe5" stroke-width="1.2"/>'
       '<g stroke="#8abfca" stroke-width="1.25">'
-      '<path d="M1004 404 V498 M957 451 H1051 M971 418 L1037 484 M1037 418 L971 484"/>'
-      '</g><circle cx="1004" cy="451" r="5" fill="#f06b5d" stroke="#6d8790" stroke-width="1"/>'
-      '<path d="M1004 451 L979 512 M1004 451 L1029 512 M970 512 H1038" fill="none" stroke="#71898d" stroke-width="3"/>'
+      '<path d="M840 338 V432 M793 385 H887 M807 352 L873 418 M873 352 L807 418"/>'
+      '</g><circle cx="840" cy="385" r="5" fill="#f06b5d" stroke="#6d8790" stroke-width="1"/>'
+      '<path d="M840 385 L815 446 M840 385 L865 446 M806 446 H874" fill="none" stroke="#71898d" stroke-width="3"/>'
       '<g stroke="#607b80" stroke-width=".7">'
-      '<path d="M1004 401 v5"/><rect x="998" y="399" width="12" height="8" rx="2" fill="#e85f4f"/>'
-      '<path d="M1037 416 v5"/><rect x="1031" y="419" width="12" height="8" rx="2" fill="#ffd36b"/>'
-      '<path d="M1053 451 v5"/><rect x="1047" y="454" width="12" height="8" rx="2" fill="#67b8d0"/>'
-      '<path d="M1037 485 v5"/><rect x="1031" y="488" width="12" height="8" rx="2" fill="#e85f4f"/>'
-      '<path d="M971 485 v5"/><rect x="965" y="488" width="12" height="8" rx="2" fill="#ffd36b"/>'
-      '<path d="M955 451 v5"/><rect x="949" y="454" width="12" height="8" rx="2" fill="#67b8d0"/>'
-      '<path d="M971 416 v5"/><rect x="965" y="419" width="12" height="8" rx="2" fill="#f29d76"/>'
+      '<path d="M840 335 v5"/><rect x="834" y="333" width="12" height="8" rx="2" fill="#e85f4f"/>'
+      '<path d="M873 350 v5"/><rect x="867" y="353" width="12" height="8" rx="2" fill="#ffd36b"/>'
+      '<path d="M889 385 v5"/><rect x="883" y="388" width="12" height="8" rx="2" fill="#67b8d0"/>'
+      '<path d="M873 419 v5"/><rect x="867" y="422" width="12" height="8" rx="2" fill="#e85f4f"/>'
+      '<path d="M807 419 v5"/><rect x="801" y="422" width="12" height="8" rx="2" fill="#ffd36b"/>'
+      '<path d="M791 385 v5"/><rect x="785" y="388" width="12" height="8" rx="2" fill="#67b8d0"/>'
+      '<path d="M807 350 v5"/><rect x="801" y="353" width="12" height="8" rx="2" fill="#f29d76"/>'
       '</g></g>'
       # 左边的旋转木马。
-      '<g aria-label="旋转木马" transform="translate(908 475)">'
+      '<g aria-label="旋转木马" transform="translate(770 407)">'
       '<ellipse cy="28" rx="31" ry="7" fill="#dfc78d" stroke="#927d65" stroke-width="1"/>'
       '<path d="M-30 2 Q0 -24 30 2 Z" fill="#fff8df" stroke="#7e8581" stroke-width="1.2"/>'
       '<path d="M-30 2 Q-18 -18 -8 2 M-8 2 Q0 -24 8 2 M8 2 Q18 -18 30 2" fill="#e96d5d" opacity=".82"/>'
@@ -272,7 +272,7 @@ def build():
       '<path d="M-24 18 q6 -7 12 0 q-4 6 -12 0 M-5 19 q6 -7 12 0 q-4 6 -12 0 M13 17 q6 -7 12 0 q-4 6 -12 0" fill="#f5f1e7" stroke="#7c8584" stroke-width=".8"/>'
       '</g>'
       # 右边的条纹游戏摊和奖品架。
-      '<g aria-label="游戏摊位" transform="translate(1080 472)">'
+      '<g aria-label="游戏摊位" transform="translate(895 403)">'
       '<rect x="-25" y="0" width="50" height="38" rx="3" fill="#fff9e8" stroke="#7b8582" stroke-width="1.1"/>'
       '<path d="M-29 0 h58 l-5 -12 h-48 Z" fill="#fff5d5" stroke="#7b8582" stroke-width="1"/>'
       '<path d="M-24 -12 h10 l-3 12 h-12 Z M-4 -12 h10 l3 12 h-13 Z M16 -12 h8 l5 12 h-10 Z" fill="#e85f4f" opacity=".88"/>'
@@ -281,10 +281,9 @@ def build():
       '</g>'
       # 两只红气球；一只还拴在摊位边，另一只已经往过曝的天空里漂。
       '<g fill="#e8554d" stroke="#9d4c49" stroke-width=".7">'
-      '<ellipse cx="881" cy="442" rx="7" ry="9"/><path d="M881 451 C878 462 886 468 881 480" fill="none"/>'
-      '<ellipse cx="1102" cy="434" rx="8" ry="10"/><path d="M1102 444 C1098 455 1107 461 1101 472" fill="none"/>'
+      '<ellipse cx="744" cy="378" rx="7" ry="9"/><path d="M744 387 C741 398 749 404 744 416" fill="none"/>'
+      '<ellipse cx="924" cy="362" rx="8" ry="10"/><path d="M924 372 C920 383 929 389 923 400" fill="none"/>'
       '</g>'
-      '<text x="902" y="405" text-anchor="middle" class="c-isle__lbl" fill="#677f78">游乐场</text>'
       '</g>')
     # 小镇的石板广场
     a('<g fill="#ece2cf" stroke="#d6c8ae" stroke-width="1.2" opacity=".9"><rect x="792" y="518" width="116" height="78" rx="10"/></g>')
