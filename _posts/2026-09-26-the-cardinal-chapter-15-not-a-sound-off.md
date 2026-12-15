@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 15 · 一个音都不差 — The Cardinal"
+title: "Chapter 20 · 一个音都不差 — The Cardinal"
 categories: ["AU Story"]
 date: 2026-09-26 13:20:00 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 炽恋, 缱绻]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 15
+series_order: 20
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 15"
+chapter_type: "Chapter 20"
 summary: "你拖了那个音一个冬天，他早看穿了——今天教到你会为止。"
 ---
 

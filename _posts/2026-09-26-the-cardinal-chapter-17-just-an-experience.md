@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 17 · 权当一段经历 — The Cardinal"
+title: "Chapter 22 · 权当一段经历 — The Cardinal"
 categories: ["AU Story"]
 date: 2026-09-26 13:22:00 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 暗涌, 安放]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 17
+series_order: 22
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 17"
+chapter_type: "Chapter 22"
 summary: "学姐回来了，劝你别钉死——她算漏了一样东西。"
 ---
 

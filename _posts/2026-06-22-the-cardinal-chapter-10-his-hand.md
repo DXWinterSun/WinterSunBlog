@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 10 · 他的手 — The Cardinal"
+title: "Chapter 15 · 他的手 — The Cardinal"
 date: 2026-06-22 01:28:40 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 炽恋, 缱绻]
 categories: ["AU Story"]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 10
+series_order: 15
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 10"
+chapter_type: "Chapter 15"
 summary: "拆下纱布那天，他想把弯掉的两根手指藏起来——你却握住，吻了吻指尖。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-10-his-hand/

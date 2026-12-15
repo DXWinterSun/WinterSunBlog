@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 16 · 这张我买了 — The Cardinal"
+title: "Chapter 21 · 这张我买了 — The Cardinal"
 categories: ["AU Story"]
 date: 2026-09-26 13:21:00 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 安放, 悸动]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 16
+series_order: 21
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 16"
+chapter_type: "Chapter 21"
 summary: "有人递给你一张舞票——他放下杯子，绕出了吧台。"
 ---
 

@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 11 · Kotku — The Cardinal"
+title: "Chapter 16 · Kotku — The Cardinal"
 date: 2026-07-02 13:09:22 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 缱绻, 安放]
 categories: ["AU Story"]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 11
+series_order: 16
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 11"
+chapter_type: "Chapter 16"
 summary: "下雨的休息日，哪儿也不去，他把你当成小猫，宠了整整一天。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-11-kotku/

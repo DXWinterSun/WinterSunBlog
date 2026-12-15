@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 13 · 窗台 — The Cardinal"
+title: "Chapter 18 · 窗台 — The Cardinal"
 date: 2026-07-02 13:11:22 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 怅惘, 缱绻]
 categories: ["AU Story"]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 13
+series_order: 18
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 13"
+chapter_type: "Chapter 18"
 summary: "他脱口说了句重话，说完就后悔了。你呆住，哭着躲回房间，趴在窗台上。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-13-windowsill/

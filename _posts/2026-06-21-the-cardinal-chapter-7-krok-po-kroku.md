@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 7 · Krok po kroku — The Cardinal"
+title: "Chapter 12 · Krok po kroku — The Cardinal"
 date: 2026-06-21 23:55:12 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 思念, 缱绻]
 categories: ["AU Story"]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 7
+series_order: 12
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 7"
+chapter_type: "Chapter 12"
 summary: "你从图书馆借回一本封面印着猫头鹰的波兰语教材，偷偷开始学他的语言。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-7-krok-po-kroku/

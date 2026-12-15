@@ -1,16 +1,16 @@
 ---
 layout: post
-title: "Chapter 14 · 护短 — The Cardinal"
+title: "Chapter 19 · 护短 — The Cardinal"
 date: 2026-07-02 13:12:22 +0800
 image: sam-rockwell-polish-guy.jpg
 tags: ['Krzysztof "Kris" Wilk', Sam Rockwell, AU, The Cardinal, 缱绻]
 categories: ["AU Story"]
 series: "The Cardinal"
 series_title: 'The Cardinal · Krzysztof "Kris" Wilk AU'
-series_order: 14
+series_order: 19
 series_status: ongoing
 series_type: Series
-chapter_type: "Chapter 14"
+chapter_type: "Chapter 19"
 summary: "有人来搭讪，得知你男友是那酒保后，愈发难听；他放下调酒杯就上了手。"
 redirect_from:
   - /2026/06/20/the-cardinal-chapter-14-defending/
