@@ -7,12 +7,8 @@ Sam 角色测试单独部署在 Cloudflare 上，对外只有 Worker 网址
 ## 这套东西是怎么运作的
 
 - 公开出去的**只有 Sam 测试这一个页面**，是一个完全独立的静态页。
-- 构建脚本 `tools/build_public.py` 从完整版 `sam/quiz/index.html` 生成精简副本
-  放进 `public/`，过程中自动：
-  - 去掉指向**不公开内容**的链接（返回 Sam 主页、8 个 AU 故事、「不止一面」档案页）；
-  - 图标路径改成根路径；
-  - 修掉会泄露 github 地址的 `og:url`。
-- **原文件一个字不动**，github.io 完整版照常工作。
+- 2.0 的源文件在 `tools/quiz-gen/`。用 `node tools/quiz-gen/build.js` 更新博客版，再运行 `python3 tools/build_public.py`。需要 Node.js 20 以上及 Python 3，无需安装前端依赖。
+- 构建脚本先校验博客版与源文件一致，再单独生成独立版。独立版仅含测试、海报与本地记录，使用内嵌图标，不带博客地址、画册链接、AU 数据或题本编辑器。
 - **自动同步**：每次 push 到 `main` 且改动了测试页/脚本/配置时，
   GitHub Actions（`.github/workflows/deploy-public.yml`）自动重新生成并部署到
   同一个 Worker，网址不变。**平时更新内容什么都不用手动做。**
@@ -21,7 +17,7 @@ Sam 角色测试单独部署在 Cloudflare 上，对外只有 Worker 网址
 
 | 文件 | 作用 |
 |---|---|
-| `tools/build_public.py` | 生成公开版 `public/`（去外链、防泄露）；顶部 `SITE_URL` 是对外网址 |
+| `tools/build_public.py` | 生成公开版 `public/`，对外网址见 `tools/quiz-gen/build.js` |
 | `wrangler.toml` | 指定部署到哪个 Worker（`name`）、哪个账号（`account_id`）、传哪个目录 |
 | `.github/workflows/deploy-public.yml` | push 后自动构建 + 部署 |
 | `package.json` / `package-lock.json` | 固定 wrangler 版本 |
@@ -64,10 +60,8 @@ Sam 角色测试单独部署在 Cloudflare 上，对外只有 Worker 网址
 ## 关于域名
 
 免费的 `…workers.dev` 已经够用、不暴露 GitHub。以后想要自有域名，
-在 Worker 的 **Settings → Domains & Routes** 里绑定，再把 `tools/build_public.py`
-的 `SITE_URL` 和 `wrangler.toml` 里相关项更新即可（告诉 Claude 帮你改）。
+在 Worker 的 **Settings → Domains & Routes** 里绑定，再更新 `tools/quiz-gen/build.js` 中公开版的 `canonical` 地址和 `wrangler.toml` 的相关配置。
 
 ## 以后想公开更多内容
 
-改 `tools/build_public.py`（`ASSETS` 控制复制哪些静态文件，`transform()`
-控制页面怎么处理）。告诉 Claude 想加什么即可——部署管线本身不用再动。
+在 `tools/quiz-gen/build.js` 中调整公开版数据范围，按需更新 `tools/build_public.py` 中的文件检查。部署前检查 `public/`，这个目录里的内容都会公开。

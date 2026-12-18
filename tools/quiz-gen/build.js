@@ -1,145 +1,57 @@
 #!/usr/bin/env node
-/*
- * Sam quiz — character-affinity generator.
- *
- * The quiz ranks characters by RAW accumulated affinity (the `chars:{}` map on
- * every option), tie-broken by 6-axis profile cosine. Those affinity maps are
- * NOT hand-written — they are generated here so that every character gets an
- * even, fair niche across the 20 questions (each appears in ~8-9 options and is
- * "primary" on at least one). This is what keeps a newly-added character from
- * being buried, and stops any one character from dominating.
- *
- * SINGLE SOURCE OF TRUTH is sam/quiz/index.html itself:
- *   - CHARS[]      : the roster + each character's `profile` (0-10 per axis)
- *   - QUESTIONS[]  : the question text + per-option `dims` (+ optional lineCN)
- * This script reads both from the HTML, regenerates the `chars:{}` maps, and
- * splices the QUESTIONS array back in. Question text/dims/lineCN are preserved.
- *
- * forces.json pins specific characters onto specific options (0-based question
- * index -> option letter -> [ids]), used for signatures that must hold no matter
- * what the fit math says: the English-quote lines belong to their speakers, the
- * colour question matches each character's colour card, and a few otherwise
- * "middling" characters get a guaranteed thematic niche.
- *
- * TO ADD A CHARACTER:
- *   1. Add them to CHARS[] in sam/quiz/index.html (copy their data — including
- *      the 6-axis `profile` — from sam/many-faces/index.html) and to
- *      PALETTE_NAMES; bump the "N 个角色" counts on the intro + sam card.
- *   2. (optional) Add 1-2 signatures in forces.json on options that fit them.
- *   3. Run:  node tools/quiz-gen/build.js
- *   4. Sanity-check the printed report (reachable = N/N, no character dominating),
- *      confirm the page still compiles, and deploy.
- */
-const fs = require("fs");
-const path = require("path");
-
-const HTML = path.join(__dirname, "..", "..", "sam", "quiz", "index.html");
-const FORCES = path.join(__dirname, "forces.json");
-const DIMS = ["guile", "forbear", "chaos", "raw", "romance", "grace"];
-const PTS = [3, 2, 2, 1];   // primary, then by fit
-const NCH = PTS.length;
-const COVW = 4;             // coverage-balancing weight
-
-function extractArray(html, name) {
-  const s = html.indexOf("const " + name + " = [");
-  const f = html.indexOf("[", s);
-  let d = 0, i = f;
-  for (; i < html.length; i++) {
-    if (html[i] === "[") d++;
-    else if (html[i] === "]") { d--; if (d === 0) { i++; break; } }
-  }
-  return { obj: eval(html.slice(f, i)), from: f, to: i, start: s };
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {TAKE,AXES}=require('./src/core.js');
+const {editions}=require('./src/editions.js');
+const read=p=>fs.readFileSync(path.join(__dirname,'src',p),'utf8').trim();
+const chars=JSON.parse(read('characters.json'));
+const calibration=fs.existsSync(path.join(__dirname,'src/calibration.json'))?JSON.parse(read('calibration.json')):{};
+const seasonal=fs.existsSync(path.join(__dirname,'src/season-weights.json'))?JSON.parse(read('season-weights.json')):{};
+const portraits=read('portraits.txt').split(/\r?\n/).map(line=>{let [id,traits,...words]=line.split(' ');return {id,traits,scene:words.join(' ')}});
+const uniq=xs=>new Set(xs).size===xs.length;
+const valid=(s,n)=>s.length===n&&uniq(s)&&/^[ksxbvhdgptcnfwmulr]+$/.test(s);
+assert.equal(chars.length,portraits.length);assert(uniq(chars.map(c=>c.id)));assert(uniq(chars.map(c=>c.anchor)));
+for(const c of chars){
+ const p=portraits.find(x=>x.id===c.id);assert(p&&valid(p.traits,5)&&p.scene,c.id);Object.assign(c,p);c.weight=calibration[c.id]||1;c.seasonWeights=Object.fromEntries(editions.map(e=>[e.id,seasonal[e.id]?.[c.id]||c.weight]));
+ for(const k of ['bg','accent','text','muted'])assert(/^#[a-f0-9]{6}$/i.test(c[k])&&c[k+'CN']&&c[k+'EN']);
+ assert(AXES.every(k=>c.profile[k]>=0&&c.profile[k]<=10));assert(c.stories.every(([url])=>/^\/WinterSunBlog\/series\/[a-z0-9-]+\/$/.test(url)));
 }
+const bank=read('questions.txt').split(/\r?\n\s*\r?\n/).map((chunk,j)=>{
+ let [head,...lines]=chunk.split(/\r?\n/);let id=head.slice(0,2);assert(+id===j+1&&head[2]===' '&&lines.length===5,head);
+ return {id,block:Math.floor(j/10),title:head.slice(3),opts:lines.map(line=>{
+  const [traits,d,...parts]=line.split(' ');assert(valid(traits,2)&&/^[A-F]{2}$/.test(d)&&uniq(d)&&parts.length,line);
+  return {text:parts.join(' '),traits,axes:[...d].map(s=>s.charCodeAt(0)-65)};
+ })};
+});
+assert(bank.length===30&&uniq(bank.map(q=>q.title)));assert(TAKE.every((n,b)=>n<=bank.filter(q=>q.block===b).length));
 
-let html = fs.readFileSync(HTML, "utf8");
-const CHARS = extractArray(html, "CHARS").obj;
-const Q = extractArray(html, "QUESTIONS").obj;
-const FORCE = JSON.parse(fs.readFileSync(FORCES, "utf8"));
-
-const prof = {}; CHARS.forEach(c => prof[c.id] = c.profile);
-const IDS = CHARS.map(c => c.id);
-const count = {}, primaryCount = {};
-IDS.forEach(id => { count[id] = 0; primaryCount[id] = 0; });
-const optSlots = Q.reduce((a, q) => a + q.opts.length * NCH, 0);
-const targetCount = optSlots / IDS.length;
-const targetPrimary = Q.reduce((a, q) => a + q.opts.length, 0) / IDS.length;
-
-function fit(id, dims) {
-  let s = 0, tw = 0;
-  DIMS.forEach(k => { if (dims[k]) { s += dims[k] * (prof[id][k] / 10); tw += dims[k]; } });
-  return tw ? s / tw : 0;
+for(const section of read('specials.txt').split(/^@/m).filter(Boolean)){
+ const [id,...rest]=section.trim().split(/\r?\n/);assert(editions.some(e=>e.id===id));
+ const blocks=rest.join('\n').split(/\n\s*\n/);assert.equal(blocks.length,8);
+ blocks.forEach((line,n)=>{
+  const [title,...opts]=line.trim().split('\n');assert.equal(opts.length,5,title);
+  bank.push({id:id+(n+1),edition:id,block:n<2?0:n<6?1:2,title,opts:opts.map(str=>{
+    const [traits,d,...parts]=str.split(' ');assert(valid(traits,2)&&/^[A-F]{2}$/.test(d)&&uniq(d)&&parts.length,str);
+    return {text:parts.join(' '),traits,axes:[...d].map(s=>s.charCodeAt(0)-65)};
+  })});
+ });
 }
-
-Q.forEach((q, qi) => {
-  // signature questions where the pinned character MUST be the primary:
-  // the English-quote lines (every option has lineCN) and the colour card question.
-  const pinPrimary = q.opts.every(o => o.lineCN) || q.q.indexOf("主色调") >= 0;
-  q.opts.forEach((o, oi) => {
-    const letter = String.fromCharCode(65 + oi);
-    const forced = (FORCE[qi] && FORCE[qi][letter]) || [];
-    let chosen = [...forced];
-    const ranked = IDS.filter(id => !chosen.includes(id))
-      .map(id => ({ id, s: fit(id, o.dims) + COVW * Math.max(0, (targetCount - count[id]) / targetCount) }))
-      .sort((a, b) => b.s - a.s);
-    let k = 0;
-    while (chosen.length < NCH && k < ranked.length) { chosen.push(ranked[k].id); k++; }
-    chosen = chosen.slice(0, NCH);
-    let primary;
-    if (pinPrimary && forced.length) {
-      primary = forced[0];
-    } else {
-      // spread the 3-pt slot: least-primaried among the chosen (fit + forced break ties)
-      primary = chosen.slice().sort((a, b) =>
-        ((targetPrimary - primaryCount[b]) + (forced.includes(b) ? 0.4 : 0) + fit(b, o.dims) * 0.15) -
-        ((targetPrimary - primaryCount[a]) + (forced.includes(a) ? 0.4 : 0) + fit(a, o.dims) * 0.15)
-      )[0];
-    }
-    const rest = chosen.filter(id => id !== primary).sort((a, b) => fit(b, o.dims) - fit(a, o.dims));
-    const order = [primary, ...rest];
-    o.chars = {};
-    order.forEach((id, idx) => { o.chars[id] = PTS[idx]; count[id]++; if (idx === 0) primaryCount[id]++; });
-  });
-});
-
-// ── Splice the regenerated QUESTIONS array back into the HTML ──
-const blockComment = {
-  1: "  /* ── Block 1: 行为 / 场景 ── */",
-  2: "  /* ── Block 2: 偏好 / 吸引力 ── */",
-  3: "  /* ── Block 3: 美学 / 感觉 ── */",
-};
-const objLit = o => "{" + Object.entries(o).map(([k, v]) => k + ":" + v).join(",") + "}";
-let lines = ["const QUESTIONS = ["];
-let lastBlock = null;
-Q.forEach(q => {
-  if (q.block !== lastBlock) { lines.push(blockComment[q.block]); lastBlock = q.block; }
-  lines.push("  {");
-  lines.push(`    block: ${q.block}, q: ${JSON.stringify(q.q)},`);
-  lines.push("    opts: [");
-  q.opts.forEach(o => {
-    const parts = [`text:${JSON.stringify(o.text)}`];
-    if (o.lineCN) parts.push(`lineCN:${JSON.stringify(o.lineCN)}`);
-    parts.push(`chars:${objLit(o.chars)}`);
-    parts.push(`dims:${objLit(o.dims)}`);
-    lines.push("      { " + parts.join(", ") + " },");
-  });
-  lines.push("    ]");
-  lines.push("  },");
-});
-lines.push("];");
-const newLit = lines.join("\n");
-
-const loc = extractArray(html, "QUESTIONS");
-let after = loc.to; if (html[after] === ";") after++;
-html = html.slice(0, loc.start) + newLit + html.slice(after);
-fs.writeFileSync(HTML, html);
-
-// ── Report ──
-const maxScore = {};
-IDS.forEach(id => { let t = 0; Q.forEach(q => { let b = 0; q.opts.forEach(o => b = Math.max(b, o.chars[id] || 0)); t += b; }); maxScore[id] = t; });
-const apps = IDS.map(id => count[id]);
-const noPrimary = IDS.filter(id => primaryCount[id] === 0);
-console.log(`characters: ${IDS.length}`);
-console.log(`appearances per character: ${Math.min(...apps)}–${Math.max(...apps)}`);
-console.log(`every character is primary at least once: ${noPrimary.length === 0}${noPrimary.length ? " (missing: " + noPrimary.join(", ") + ")" : ""}`);
-console.log("spliced QUESTIONS back into sam/quiz/index.html");
-console.log("Now verify the page compiles and eyeball a couple of results before deploying.");
+assert(uniq(bank.map(q=>q.id))&&uniq(bank.map(q=>q.title))&&bank.length===30+8*editions.length);
+module.exports={chars,bank,editions};
+if(require.main===module){
+ const mode=process.argv[2]||'blog';assert(['blog','public'].includes(mode));
+ for(const c of chars)assert(calibration[c.id]>0,'Recalibrate regular');
+ for(const e of editions)for(const c of chars)assert(seasonal[e.id]?.[c.id]>0,'Recalibrate '+e.id);
+ const safe=data=>JSON.stringify(data).replaceAll('<','\\u003c');
+ const renderChars=chars.map(c=>{
+  const row={...c};if(mode==='public'){delete row.stories;delete row.auLink;delete row.anchor}return row
+ });
+ const roster='[\n'+renderChars.map(row=>'{ '+Object.entries(row).map(([key,value])=>key+':'+safe(value)).join(', ')+' }').join(',\n')+'\n]';
+ const data='const MODE='+safe(mode)+', BASE='+safe(mode==='public'?'':'/WinterSunBlog')+';\nconst CHARS='+roster+';\nconst BANK='+safe(bank)+';';
+ const canonical=mode==='public'?'https://wandering-river-bd34.rz6zpmnzj4.workers.dev/':'https://dxwintersun.github.io/WinterSunBlog/sam/quiz/';
+ const html=read('shell.html').replace('/*STYLE*/',()=>read('style.css')).replace('/*CODE*/',()=>[data,read('core.js'),read('editions.js'),read('app.js')].join('\n')).replace('<!--PRIVATE-->','<meta property="og:type" content="website"><meta property="og:title" content="你的 Sam · 不止一面 2.0"><meta property="og:description" content="二十个瞬间，五十六种心动。常规场与六档限时特别放映。"><meta property="og:url" content="'+canonical+'">');
+ if(mode==='public')assert(!/WinterSunBlog|github\.io|dxwintersun|\/series\//i.test(html));
+ assert(!/一起改题|批注|汇总修改|SCRIPT NOTES|chatgpt\.site|\.get\('review'\)/i.test(html));
+ new Function(html.split('<script>')[1].split('</script>')[0]);
+ const target=process.argv[3]||path.resolve(__dirname,mode==='public'?'../../public/index.html':'../../sam/quiz/index.html');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html+'\n');console.log(mode,chars.length,bank.length,Buffer.byteLength(html));
+}

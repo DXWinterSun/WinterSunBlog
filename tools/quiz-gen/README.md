@@ -1,44 +1,43 @@
-# Sam quiz — character generator
+# 你的 Sam · 不止一面 2.0
 
-The quiz at `/sam/quiz/` matches you against every Sam Rockwell character. It
-ranks by **raw accumulated affinity** (the `chars:{}` map on each option),
-tie-broken by how close your 6-axis profile sits to the character's. Those
-affinity maps are **generated**, not hand-written, so that every character —
-including a brand-new one — gets a fair, even niche and nobody dominates.
+在仓库根目录使用 Node.js 20+ 和 Python 3。题库、角色、模板和逻辑都在本目录的 `src/`。博客和独立分享页共用这套源文件。手改 `sam/quiz/index.html` 的内容会在下次构建时被覆盖。
 
-## Single source of truth
+## 更新题库
 
-Everything lives in **`sam/quiz/index.html`**:
+- `questions.txt` 共 30 题，每 10 题一幕，依次为日常、心动、余韵。常规场分别抽 6、8、6 题，选项顺序每局打乱。轮换时按原编号替换题目。
+- `specials.txt` 按 `@场次ID` 分组，每组 8 题。每场抽 12 道常规题，加上按 2、4、2 分配的全部限定题。第一题为限定题。各场的起止日期、片名、图标和片尾故事在 `editions.js`。
+- 每题一行标题、五行选项，题间留一行。每个选项依次写两个不同的倾向字母、两个不同的维度字母和文案，以空格分隔。尽量用日常选择，避开角色名、标志性道具、台词和固定答案位置。旧版 `forces.json` 已停用。
+- 维度 A–F 依次为狡黠、隐忍、疯狂、璞真、浪漫、优雅。倾向为 k 计划、s 安稳、x 随性、b 玩心、v 坦率、h 照顾、d 细节、g 讲究、p 保护、t 调侃、c 默契、n 害羞、f 变化、w 热烈、m 怀旧、u 信任、l 独处、r 分寸。
+- 保持题号及原始选项顺序稳定。若替换题目含义或调整选项索引，在 `app.js` 中为 `slot()` 的两个进度键更新版本，保留 `journal` 键。每个站点在当前浏览器独立保存常规与当季进度、最近 24 次结果。没有服务器端记录。
 
-- `CHARS[]` — the roster and each character's `profile` (0–10 on guile / forbear
-  / chaos / raw / romance / grace). Same data as the gallery
-  (`sam/many-faces/index.html`), which is where you copy a new character from.
-- `QUESTIONS[]` — the question text and each option's `dims` (+ optional `lineCN`
-  for the English-quote question).
+## 年度放映
 
-`forces.json` here pins specific characters onto specific options (signatures
-that must hold regardless of the fit math): the quote lines belong to their
-speakers, the colour question matches each character's colour card, and a few
-"middling" characters get a guaranteed thematic niche.
+按北京时间计算，包含首尾两天。限定期内首页默认选择当季场，常规场随时可选。跨年场使用开场年份，元旦后仍能续答。新增场次时同时更新日期测试、校准数据、首页和分享摘要中的场次数。
 
-## Adding a character
+| ID | 开放日期 | 场次 |
+| --- | --- | --- |
+| valentine | 02.07–02.14 | 情人节限定 |
+| summer | 07.01–08.31 | 盛夏公路 |
+| cinema | 09.01–10.31 | 秋日影院 |
+| birthday | 11.01–11.08 | Sam 生日周 |
+| noel | 12.01–12.25 | 圣诞限定 |
+| midnight | 12.26–次年 01.07 | 跨年限定 |
 
-1. In `sam/quiz/index.html`, add the character to `CHARS[]` and `PALETTE_NAMES`
-   (copy their fields — **including `profile`** — from `sam/many-faces/index.html`;
-   `inscription.line/gloss` → `line/lineCN`, `accentNameCn` → `accentCN`, etc.).
-   Bump the “N 个角色” count on the intro and on the Sam-tab card in
-   `sam/index.html`.
-2. *(optional)* Add 1–2 signatures for them in `forces.json` on options that fit
-   their profile — otherwise the generator still gives them a niche automatically.
-3. Regenerate:
+## 角色与计分
 
-   ```
-   node tools/quiz-gen/build.js
-   ```
+从 `sam/many-faces/index.html` 同步 `characters.json` 的锚点、四色、中英文色名、六维、片名和作品链接。注意测试 ID 与画册锚点的对应关系（sambell/sam、johnmoon/john、klenz/hendrix）。在 `portraits.txt` 为同一 ID 填入五种倾向和一段原创小场景。增减角色时同步修改 `_data/sam.yml`、页面描述和分享摘要里的角色数。
 
-4. Check the printed report (`reachable = N/N`, appearances even, everyone
-   primary ≥ once), confirm the page still compiles, eyeball a couple of results,
-   then commit + deploy (the site builds from `main`).
+`core.js` 根据本局实际抽到的题目计算各角色分数的分布，用校准后的相对排名比较角色，同分时看六维匹配。七个场次单独校准。随机抽样只用于检查不同角色的覆盖程度，无法预测真实读者偏好。
 
-The question wording/dims are preserved by `build.js`; only the `chars:{}` maps
-are rewritten.
+## 构建与发布
+
+在题目计分标签、抽题规则或角色数据有变化时，先运行 `node tools/quiz-gen/calibrate.cjs` 生成两份权重。只改文案时可跳过校准。然后运行以下检查。
+
+```sh
+node tools/quiz-gen/check.cjs 500
+node tools/quiz-gen/build.js
+python3 tools/check_palette_sync.py
+python3 tools/build_public.py
+```
+
+第一条命令检查日期边界、进退题、选项覆盖和每场 100,000 份模拟答卷。博客版保留画册与 AU 链接。独立版构建会先比对博客产物，再从源数据剔除站内路径。用手机宽度检查切换场次、暂存续答、结果和海报。源文件和生成的 `sam/quiz/index.html` 一次提交，忽略本地 `public/`。发布后检查 Pages 和 Cloudflare 两条流程，确认 Cloudflare 上传步骤实际运行。
