@@ -39,9 +39,83 @@ button,a,input,textarea{color:inherit;font:inherit}button,a{touch-action:manipul
 .souvenir{text-align:center;padding:26px clamp(16px,6vw,52px);margin:10px 0 32px;background:var(--soft);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:-7px}
 .souvenir h2{font-size:1.4rem;margin:12px auto;color:var(--light)}.souvenir p{text-align:left;line-height:2;margin:17px auto}.souvenir .edition-icon{width:30px;height:30px}
 .calendar{margin:14px 0}.calendar .between{padding:10px 0;border-bottom:1px solid var(--rule)}.calendar .mark{color:var(--ink)}.calendar .today .mark,.today .mini{color:var(--light)}.today{background:var(--soft)}
-.record{width:100%;padding:16px 2px;text-align:left;border-bottom:1px solid var(--rule)}.record strong{display:block;font:italic 1.25rem var(--display);margin:8px 0 2px}.record .mini{flex:none;color:var(--light)}
-dialog{overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}.record:hover{background:var(--soft)}
-@media(max-width:620px){.cover.has-event{padding-block:21px}.screenings{margin:17px auto 14px}.feature h2{font-size:1.2rem}.has-event .start{margin-top:16px}.has-event .spectrum{height:42px}.has-event .spaced{margin-top:6px}.feature p{width:95%}.has-event .intro{margin:10px auto}.calendar .mini{font-size:.76rem}.calendar .between{gap:3px}.calendar .mark{font-size:.85rem}.calendar .edition-icon{width:1.23rem}.mark{gap:5px}.bar .mini{letter-spacing:.03em}.bar button{font-size:.89rem}}</style></head>
+
+dialog{overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}
+@media(max-width:620px){.cover.has-event{padding-block:21px}.screenings{margin:17px auto 14px}.feature h2{font-size:1.2rem}.has-event .start{margin-top:16px}.has-event .spectrum{height:42px}.has-event .spaced{margin-top:6px}.feature p{width:95%}.has-event .intro{margin:10px auto}.calendar .mini{font-size:.76rem}.calendar .between{gap:3px}.calendar .mark{font-size:.85rem}.calendar .edition-icon{width:1.23rem}.mark{gap:5px}.bar .mini{letter-spacing:.03em}.bar button{font-size:.89rem}}
+
+/* Local journal */
+.history-hint{margin-top:10px;text-decoration:none;color:var(--light)}
+dialog:has(.book){width:min(94vw,865px);padding:0;max-height:94svh;scrollbar-gutter:auto}
+.book{padding:clamp(18px,3vw,32px);background:radial-gradient(ellipse at 10% 0%,var(--soft),transparent 50%)}
+.book-top h2{margin:3px 0 0;font-size:1.6rem;letter-spacing:.12em}
+.book-top .over,.book-stats b,.book-alert,.turn,.peak,.record-arrow{color:var(--light)}
+.book-top .link,.book-tools .link,.book-back .link,.book-pages .link,.month-total .link{font-size:.875rem;text-decoration:none}
+.book-stats{font-size:.92rem;color:var(--sub);margin-top:7px}
+.book-stats b{font:italic 1.26rem var(--display)}
+.book .screenings{width:100%;max-width:352px;margin:18px auto 20px}
+.month-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.book-calendar,.book-list{min-width:0}
+.month-head,.month-total{min-height:48px;border-bottom:1px solid var(--rule)}
+.month-head h3{font-size:1.1rem;letter-spacing:.05em}
+.month-total h3{font-size:1rem;color:var(--light)}
+.turn{font:1.75rem/1 var(--display);width:44px;height:44px;border-radius:50%}
+.turn:hover:enabled,.record:hover,.book .link:hover{background:var(--soft)}
+.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px;margin:8px 0 12px}
+.weekday,.day{text-align:center;display:grid;place-items:center}
+.weekday{color:var(--sub);font-size:.8rem;height:30px}
+.day{min-height:44px;grid-template-rows:1fr 9px;padding:4px 1px;line-height:1;font:1rem var(--mono);color:var(--sub);border:1px solid transparent;border-radius:5px}
+.today-date{border-color:var(--rule)}
+.dated{background:var(--soft);color:var(--ink);font-weight:700}
+.dated[aria-pressed=true],.dated:hover{border-color:var(--light)}
+.dated[aria-pressed=true]{background:color-mix(in srgb,var(--light) 17%,transparent)}
+.date-dots{display:flex;align-items:center;gap:3px}
+.date-dots i{height:7px;width:7px;border-radius:50%;background:var(--dot);outline:1px solid var(--rule)}
+.date-tip,.book-footer,.record-when,.record small,.runner{color:var(--sub);font-size:.84rem;line-height:1.7}
+.book-empty{text-align:center;color:var(--sub);margin:42px auto;font-size:.96rem;max-width:18em}
+.record{width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--rule);gap:7px}
+.record-when{display:block;letter-spacing:.025em}
+.record-when time{font: .88rem var(--mono);letter-spacing:0}
+.record-name{display:flex;align-items:center;gap:10px;margin:6px 0 3px}
+.record-name strong{font:italic 600 1.18rem/1.26 var(--display)}
+.record-name .dots{flex:none}.record-name .dots i{width:13px;height:13px}
+.record-arrow{font:1.5rem/1 var(--display);padding-right:6px}
+.book-pages{margin:12px 0}
+.scorebook{border-collapse:collapse;width:100%;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.scorebook tr{border-bottom:1px solid var(--rule)}
+.scorebook th{font:inherit;text-align:left}
+.scorebook thead th,.score-label{font-size:.85rem;color:var(--sub);text-align:center;padding:7px 0}
+.scorebook thead th:first-child{text-align:left;width:38%}
+.scorebook td{font:1rem/1.5 var(--mono);text-align:center}
+.scorebook .record{border:0}
+.scorebook td i{display:block;width:72%;height:3px;margin:5px auto 0;border-radius:2px;background:linear-gradient(to right,var(--light) var(--score),var(--rule) var(--score))}
+.score-label{display:none}
+.book-footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)}
+.book-tools{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+.book-tools button:first-child{color:var(--light)}
+.book-tools [data-act="book-clear"]{margin-left:auto;color:var(--sub);font-size:.8rem}
+.book-back{margin-bottom:8px}.book-alert{padding:10px 14px;background:var(--soft);margin-bottom:12px;font-size:.93rem}
+.old-result{text-align:center;margin:0 auto 12px;max-width:32rem}
+.old-result h2{font:italic 600 clamp(2rem,6vw,3rem)/1.12 var(--display);margin:10px 0;color:var(--light)}
+.old-result .spectrum{height:42px;margin:10px auto}
+.old-result .runner{margin:6px auto 0}.runner i{font:italic 1.15rem var(--display);color:var(--ink)}
+.old-profile{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.old-profile .pal{grid-template-columns:35px 1fr auto}
+@media(max-width:750px){
+ .month-layout,.old-profile{grid-template-columns:1fr;gap:16px}
+ .book{padding:16px}.book-top h2{font-size:1.35rem}.book .screenings{margin:12px auto}
+ .book-stats{margin:2px 0}.book .screenings button{min-height:38px}
+ .month-days{gap:2px 1px;margin:5px 0 7px}.day{min-height:41px;padding:4px 0 3px;font-size:.96rem}
+ .date-tip{font-size:.81rem}.month-total{min-height:40px}
+ .book-empty{margin:22px auto}.book-tools{gap:0 14px}
+ .record{padding:12px 0}.record-name strong{font-size:1.12rem}
+ .scorebook,.scorebook tbody{display:block}.scorebook thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .scorebook tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 0 16px}
+ .scorebook tbody th{grid-column:1/-1}.scorebook .record{padding-bottom:3px}
+ .scorebook td{font-size:.95rem}.score-label{display:block;padding:5px 0 2px;font: .8rem/1.4 "Songti SC",serif}
+ .old-profile .pal{grid-template-columns:26px 1fr auto;gap:8px}.old-profile .pal i{width:25px;height:34px}
+ .book-footer{margin-top:14px}.old-profile .pal small{font-size:.9rem}
+}
+@media(max-width:360px){.book{padding:13px}.day{min-height:38px}.record-when time{font-size:.82rem}.book-tools{gap:0 10px}.record-when{font-size:.8rem}.book .over{font-size:.74rem}}</style></head>
 <body><main id="app"><noscript>这份测试需要开启 JavaScript 才能答题。</noscript></main><div id="toast" class="toast" role="status"></div><dialog id="pop"></dialog>
 <script>const MODE="blog", BASE="/WinterSunBlog";
 const CHARS=[
@@ -213,6 +287,265 @@ function seasonFor(ms=Date.now()){
 }
 function dateCN(ms){return new Date(ms+28800000).toISOString().slice(0,10).replaceAll('-','.')}
 if(typeof module!=='undefined'&&module.exports)module.exports={editions,seasonFor,dateCN};
+'use strict';
+// Keep the 2.0 key and record shape. Backup files contain results only.
+function createJournal(storage,key,chars,events){
+ const ids=new Set(chars.map(c=>c.id)),scenes=new Set(events.map(e=>e.id));
+ const format='winter-sam-results-v1';
+ const identity=x=>[x.time,x.edition,x.id,...x.user].join('|');
+ function clean(x){
+  if(!x||!Number.isSafeInteger(x.time)||x.time<=0||x.time>=9e12||!ids.has(x.id)||
+     !Array.isArray(x.user)||x.user.length!==6||x.user.some(v=>!Number.isFinite(v)||v<0||v>10)||
+     !Number.isInteger(x.year)||!(x.edition===''?x.year===0:scenes.has(x.edition)&&x.year>=1970&&x.year<=2255)||
+     (x.second!=null&&!ids.has(x.second)))throw Error('Invalid result');
+  const out={time:x.time,edition:x.edition,year:x.year,id:x.id,user:x.user.slice()};
+  if(x.second)out.second=x.second;
+  return out;
+ }
+ function merge(...lists){
+  const seen=new Map();
+  for(const list of lists)for(const item of list){
+   const x=clean(item),id=identity(x);
+   if(!seen.has(id)||!seen.get(id).second&&x.second)seen.set(id,x);
+  }
+  return [...seen.values()].sort((a,b)=>b.time-a.time);
+ }
+ // Failed writes remain available in this tab for a manual backup.
+ // Never replace unreadable data or silently prune old results to free space.
+ let unsaved=[],unreadable=false;
+ function list(){
+  try{
+   const raw=storage().getItem(key),data=raw===null?[]:JSON.parse(raw);
+   if(!Array.isArray(data))throw Error('Invalid history');
+   const rows=merge(data,unsaved);
+   unreadable=false;
+   return rows;
+  }catch{unreadable=true;return unsaved.slice()}
+ }
+ function write(rows){
+  if(unreadable)return false;
+  try{storage().setItem(key,JSON.stringify(rows));unsaved=[];return true}
+  catch{return false}
+ }
+ function record(x){
+  const rows=merge(list(),[x]);
+  if(write(rows))return true;
+  unsaved=merge(unsaved,[x]);return false;
+ }
+ function backup(rows){return JSON.stringify({format,results:merge(rows)})}
+ function parse(raw){
+  const data=JSON.parse(raw);
+  if(!data||data.format!==format||!Array.isArray(data.results)||!data.results.length)throw Error('Invalid backup');
+  return merge(data.results);
+ }
+ function restore(rows){
+  const old=list(),combined=merge(old,rows);
+  return write(combined)?combined.length-old.length:null;
+ }
+ function clear(){
+  list();
+  if(unreadable||!write([]))return false;
+  return true;
+ }
+ return {list,record,backup,parse,restore,clear,identity,
+  get status(){return unreadable?'unreadable':unsaved.length?'temporary':'saved'}};
+}
+function clockCN(ms){return new Date(ms+28800000).toISOString().slice(11,16)}
+function moveMonth(ym,change){
+ const [year,month]=ym.split('.').map(Number);
+ return new Date(Date.UTC(year,month-1+change,1)).toISOString().slice(0,7).replace('-','.');
+}
+function monthData(ym,rows,formatDay=dateCN){
+ const [y,m]=ym.split('.').map(Number);
+ const offset=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7;
+ const days=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const all=[],byDay=Array.from({length:days},()=>[]);
+ for(const row of rows){
+  const date=formatDay(row.time);
+  if(date.slice(0,7)!==ym)continue;
+  all.push(row);byDay[+date.slice(-2)-1].push(row);
+ }
+ return {offset,days,byDay,all};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={createJournal,moveMonth,monthData,clockCN};
+
+// All screens in the journal use a snapshot so calendar buttons keep pointing
+// to the same record even while another tab finishes a round.
+let book;
+const pageSize=12;
+function remember(g,r){
+ if(g.finished)return;
+ const time=Date.now();
+ const saved=results.record({time,edition:g.edition,year:g.year,id:r.c.id,second:r.second.id,user:r.user});
+ g.finished=time;
+ persist(g);
+ if(!saved)toast('这次结果只在当前页面，建议先导出备份。');
+}
+function resultShortcut(){
+ const entry=results.list().find(x=>x.time===game.finished&&x.id===lastResult.c.id);
+ const text=entry?(results.status==='saved'?'已存入心动记录':'暂存在本页，点此备份'):'查看心动记录';
+ return cmd('journal',text+'  ›','link history-hint');
+}
+function journal(){
+ const rows=results.list();
+ const ym=dateCN(rows[0]?.time||Date.now()).slice(0,7);
+ book={rows,ym,day:0,page:0,mode:'month',top:0};
+ renderBook();
+}
+function bookChar(row){return CHARS.find(c=>c.id===row.id)}
+function bookButton(action,title,value='',cls='',attrs=''){
+ return cmd('book-'+action,title,cls,'data-value="'+esc(value)+'" '+attrs);
+}
+function whenRow(x){
+ return '<time datetime="'+new Date(x.time).toISOString()+'">'+dateCN(x.time)+' &nbsp;'+clockCN(x.time)+'</time> · '+label(eventOf(x));
+}
+function bookMonth(){
+ const {ym,day,rows}=book,month=monthData(ym,rows);
+ const now=dateCN(Date.now()),thisMonth=now.slice(0,7);
+ const [y,m]=ym.split('.');
+ const last=[thisMonth,dateCN(rows[0]?.time||Date.now()).slice(0,7)].sort().pop();
+ const head='<div class="between month-head">'+bookButton('month','‹',-1,'turn','aria-label="上个月"'+(ym<='1970.01'?' disabled':''))+
+  '<h3 aria-live="polite">'+y+' 年 '+Number(m)+' 月</h3>'+
+  bookButton('month','›',1,'turn','aria-label="下个月"'+(ym>=last?' disabled':''))+'</div>';
+ let cells=[...'一二三四五六日'].map(t=>'<span class="weekday">'+t+'</span>').join('')+
+  '<span aria-hidden="true"></span>'.repeat(month.offset);
+ for(const [index,hits] of month.byDay.entries()){
+  const d=index+1,today=ym===thisMonth&&d===Number(now.slice(-2));
+  const title=m+' 月 '+d+' 日，'+hits.length+' 次测试';
+  const marks=hits.slice(0,3).map(row=>'<i style="--dot:'+bookChar(row).accent+'"></i>').join('');
+  const face='<span>'+d+'</span><span class="date-dots" aria-hidden="true">'+marks+'</span>';
+  const cls='day'+(today?' today-date':'');
+  cells+=hits.length?bookButton('day',face,d,cls+' dated','aria-pressed="'+(d===day)+'" aria-label="'+title+'"'):
+   '<span class="'+cls+'"'+(today?' aria-current="date"':'')+'>'+face+'</span>';
+ }
+ const visible=day?month.byDay[day-1]:month.all;
+ const legend=day?m+' 月 '+day+' 日 · '+visible.length+' 次':'本月 '+visible.length+' 次';
+ const reset=day?bookButton('day','看整月',0,'link'):ym!==thisMonth?bookButton('today','回到本月','','link'):'';
+ const calendar='<section class="book-calendar">'+head+'<div class="month-days">'+cells+'</div>'+
+  '<p class="date-tip">圆点是当天测到的角色色，点日期看结果。</p></section>';
+ const records='<section class="book-list"><div class="between month-total"><h3>'+legend+'</h3>'+reset+'</div>'+
+  (visible.length?bookSlice(visible,false):'<p class="book-empty">'+(rows.length?'这个月还没有记录。':'答完第一场，就会在这里留下一个彩色圆点。')+'</p>')+'</section>';
+ return '<div class="month-layout">'+calendar+records+'</div>';
+}
+function bookRecord(row,compact){
+ const c=bookChar(row),index=book.indices.get(row);
+ const heading='<span class="record-when">'+whenRow(row)+'</span>'+
+  '<span class="record-name">'+dots(c)+'<strong>'+esc(c.name)+'</strong></span>';
+ const body='<span>'+heading+(compact?'':'<small>'+esc(c.filmCN)+'</small>')+
+  '</span><span aria-hidden="true" class="record-arrow">›</span>';
+ return bookButton('detail',body,index,'record between','aria-label="'+dateCN(row.time)+' '+clockCN(row.time)+' '+label(eventOf(row))+' '+esc(c.name)+' 查看详情"');
+}
+function bookSlice(rows,table){
+ const count=Math.ceil(rows.length/pageSize);
+ book.page=Math.max(0,Math.min(book.page,count-1));
+ const start=pageSize*book.page,items=rows.slice(start,start+pageSize);
+ const pages=count<2?'':'<div class="between book-pages">'+bookButton('page','上一页',-1,'link',book.page?'':'disabled')+
+  '<span class="mini">'+(book.page+1)+' / '+count+'</span>'+bookButton('page','下一页',1,'link',book.page===count-1?'disabled':'')+'</div>';
+ if(!table)return items.map(x=>bookRecord(x,false)).join('')+pages;
+ const header='<tr><th scope="col">场次与角色</th>'+DIMS.map(d=>'<th scope="col">'+d+'</th>').join('')+'</tr>';
+ const values=items.map(x=>'<tr><th scope="row">'+bookRecord(x,true)+'</th>'+
+  x.user.map((v,i)=>'<td'+(v===Math.max(...x.user)?' class="peak"':'')+'><span class="score-label">'+DIMS[i]+'</span>'+
+  '<span>'+v.toFixed(1)+'</span><i style="--score:'+(v*10).toFixed(1)+'%"></i></td>').join('')+'</tr>').join('');
+ return '<table class="scorebook" aria-label="历次六维得分"><thead>'+header+'</thead><tbody>'+values+'</tbody></table>'+pages;
+}
+function compareBook(){
+ if(!book.rows.length)return '<p class="book-empty">完成测试后，就能在这里对照每次的六维分数。</p>';
+ return '<p class="date-tip">每项满分 10 分，按完成时间从近到远排列。点角色看详情。</p>'+bookSlice(book.rows,true);
+}
+function bookFrame(html,back){
+ modal('<div class="book">'+(back?'<div class="between book-back">'+bookButton('back','‹ 返回记录','','link')+cmd('close','关闭','link')+'</div>':'')+html+'</div>');
+}
+function renderBook(restore=false){
+ const {rows,mode}=book;
+ book.indices=new Map(rows.map((x,i)=>[x,i]));
+ const head='<div class="between book-top"><div><span class="over">For Sam &nbsp;/&nbsp; Journal</span><h2>心动记录</h2></div>'+
+  cmd('close','关闭','link')+'</div><p class="book-stats">测了 <b>'+rows.length+'</b> 次，遇见 <b>'+new Set(rows.map(x=>x.id)).size+'</b> 个角色</p>';
+ const views='<div class="screenings" role="group" aria-label="查看方式">'+
+  bookButton('view','心动日历','month','','aria-pressed="'+(mode==='month')+'"')+
+  bookButton('view','六维对照','scores','','aria-pressed="'+(mode==='scores')+'"')+'</div>';
+ const note=results.status==='unreadable'?'无法读取本机记录。新结果暂存在本页，请先导出备份。':
+  results.status==='temporary'?'部分结果只保留在当前页面，关闭前请先导出备份。':
+  '按北京时间记录，仅保存在此浏览器的当前网址下。换设备或清理浏览器前，记得先备份。';
+ const tools='<div class="book-footer"><p>'+note+'</p><div class="book-tools">'+
+  (rows.length?bookButton('download','导出备份','','link'):'')+
+  bookButton('upload','导入备份','','link')+'<input type="file" id="book-file" accept=".json,application/json" hidden>'+
+  (rows.length?bookButton('clear','清空记录','','link'):'')+'</div></div>';
+ bookFrame(head+views+(mode==='month'?bookMonth():compareBook())+tools,false);
+ if(restore){
+  const trigger=pop.querySelector('[data-act="book-detail"][data-value="'+book.selected+'"]');
+  trigger?.focus({preventScroll:true});pop.scrollTop=book.top;
+ }
+}
+function bookDetail(){
+ const row=book.rows[book.selected],c=bookChar(row),other=CHARS.find(z=>z.id===row.second),e=eventOf(row);
+ const info='<section class="old-result"><p class="record-when">'+whenRow(row)+'</p><h2>'+esc(c.name)+'</h2>'+
+  '<p>'+esc(c.filmCN)+(e?' · 《'+esc(e.film)+'》':'')+'</p>'+spectrum(c)+
+  '<p>'+esc(c.tagline)+'</p>'+(other?'<p class="runner">差一点就是 <i>'+esc(other.name)+'</i></p>':'')+'</section>';
+ bookFrame(info+'<div class="old-profile">'+radar(c,row.user)+'<div>'+swatches(c)+'</div></div>'+
+  '<div class="controls">'+bookButton('poster','保存这次的海报','','pri')+'</div>',true);
+}
+
+function journalMessage(text){
+ const alert=pop.querySelector('.book-alert')||document.createElement('p');
+ alert.className='book-alert';alert.setAttribute('role','status');alert.textContent=text;pop.querySelector('.book')?.prepend(alert);pop.scrollTop=0;
+}
+async function previewBackup(file){
+ if(!file||!pop.open)return;
+ const owner=book;
+ try{
+  if(file.size>16*1024*1024)throw Error('Large file');
+  const rows=results.parse(await file.text());
+  if(!pop.open||book!==owner)return;
+  book.incoming=rows;
+  const matches=new Set(results.list().map(results.identity));
+  const count=rows.filter(row=>!matches.has(results.identity(row))).length;
+  bookFrame('<h2>合并心动记录？</h2><p>备份里有 '+rows.length+' 次结果，其中 '+count+' 次是新记录。重复的结果会自动跳过，原来的记录和答题进度会保留。</p>'+
+   '<div class="controls">'+bookButton('merge','确认合并','','pri')+'</div>',true);
+ }catch{if(pop.open&&book===owner)journalMessage('没有导入。请选择从心动记录导出的完整 JSON 备份。')}
+}
+function bookAction(action,b){
+ const n=+b.dataset.value;
+ switch(action){
+  case 'view':book.mode=b.dataset.value;book.page=0;break;
+  case 'page':book.page+=n;break;
+  case 'day':book.day=n===book.day?0:n;book.page=0;break;
+  case 'month':book.ym=moveMonth(book.ym,n);book.day=book.page=0;break;
+  case 'today':book.ym=dateCN(Date.now()).slice(0,7);book.day=book.page=0;break;
+  case 'detail':book.selected=n;book.top=pop.scrollTop;bookDetail();return;
+  case 'detailBack':bookDetail();return;
+  case 'poster':{
+   const row=book.rows[book.selected];
+   poster({c:bookChar(row),user:row.user,edition:eventOf(row)},true);return;
+  }
+  case 'back':book.incoming=null;renderBook(true);return;
+  case 'download':{
+   const file=new Blob([results.backup(results.list())],{type:'application/json'});
+   const a=document.createElement('a');a.download='Sam-Journal-'+dateCN(Date.now())+'.json';a.href=URL.createObjectURL(file);
+   pop.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return;
+  }
+  case 'upload':{
+   book.top=pop.scrollTop;book.selected=null;
+   const input=$('book-file');input.value='';input.onchange=()=>previewBackup(input.files[0]);input.click();return;
+  }
+  case 'merge':{
+   const added=results.restore(book.incoming);
+   if(added===null){journalMessage('没有写入。请检查浏览器的存储权限与剩余空间。');return}
+   journal();journalMessage(added?'已合并 '+added+' 次新结果。':'记录已经齐全，没有重复添加。');return
+  }
+  case 'clear':
+   book.top=pop.scrollTop;book.selected=null;
+   bookFrame('<h2>清空本机的心动记录？</h2><p>清空后需要备份才能恢复。当前场次的答题进度和已存到相册的图片不受影响。</p>'+
+    '<div class="controls">'+bookButton('confirmClear','确认清空','','sec')+'</div>',true);return;
+  case 'confirmClear':
+   if(!results.clear()){journalMessage('无法清空，请检查浏览器的存储权限。');return}
+   journal();journalMessage('已清空心动记录。');return;
+  default:return;
+ }
+ renderBook();
+ const current=action==='day'?pop.querySelector('[data-act="book-day"][aria-pressed="true"]'):
+  pop.querySelector('[data-act="book-'+action+'"][data-value="'+b.dataset.value+'"]');
+ current?.focus({preventScroll:true});
+}
 const $=id=>document.getElementById(id);
 const root=$('app'),pop=$('pop');
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -272,23 +605,7 @@ function schedule(){
  const entries=[...editions].sort((a,b)=>a.from-b.from);
  modal('<h2>特别放映日历</h2><p class="subtle spaced">每年按北京时间开场。每场有 8 道专属题、一段片尾故事和一张限定海报。</p><div class="calendar">'+entries.map(e=>'<div class="between '+(live?.id===e.id?'today':'')+'">'+glyph(e)+'<span class="mini">'+e.when+'</span></div>').join('')+'</div><p class="subtle">'+(live?'正在放映《'+live.film+'》':'常规版全年开放。')+'</p>'+modalActions(live&&!special?cmd('toLive','切换到限定版','pri'):''));
 }
-function journalEntries(){
- const data=read('journal');
- return Array.isArray(data)?data.filter(x=>x&&Number.isSafeInteger(x.time)&&x.time>0&&x.time<9e12&&CHARS.some(z=>z.id===x.id)&&Array.isArray(x.user)&&x.user.length===6&&x.user.every(t=>Number.isFinite(t)&&t>=0&&t<=10)&&Number.isInteger(x.year)).slice(0,24):[];
-}
-function remember(g,r){
- if(g.finished)return;
- g.finished=Date.now();
- const entry={time:g.finished,id:r.c.id,user:r.user,year:g.year,edition:g.edition};
- save('journal',[entry,...journalEntries()].slice(0,24));persist(g)
-}
-function journal(){
- const list=journalEntries();
- const items=list.map((x,i)=>{const c=CHARS.find(z=>z.id===x.id);
- return cmd('oldPoster','<span>'+dots(c)+'<strong>'+esc(c.name)+'</strong><small>'+dateCN(x.time)+' · '+label(eventOf(x))+'</small></span><span class="mini">海报</span>','between record','data-value="'+i+'"')
- }).join('');
- modal('<h2>我的心动记录</h2><p class="subtle spaced">'+(local?'只在当前浏览器保留最近 24 次的日期、场次、角色和六维结果。点开一条，就能重印那天的海报。':'当前浏览器无法保存记录。')+'</p>'+(items||'<p class="center spaced">等第一场电影散场。</p>')+modalActions(list.length?cmd('clear','清空记录','link'):''));
-}
+const results=createJournal(()=>localStorage,storeKey+'journal',CHARS,editions);
 function home(){
  syncDate();const e=season();game=restored(e);
  const left=BASE?link(BASE+'/sam/','<span class="word">For Sam</span>',''):'<span class="word">For Sam</span>';
@@ -369,7 +686,7 @@ function reveal(){
  const stories=BASE?'<div class="controls spaced">'+archive(c,'翻开他的画册','sec')+c.stories.map(([path,title])=>link(BASE+path.slice(path.indexOf('/',1)),'读 AU · '+esc(title),'sec')).join('')+'</div>':'';
  section('result',bar(cmd('home','首页'),e?e.title:'THE REVEAL',cmd('journal','心动记录'))+
  '<article class="result entry"><section class="hero"><div class="crest over">'+esc(c.year)+' · '+esc(c.filmCN)+'</div><h1>'+esc(c.name)+'</h1><p>'+esc(c.tagline)+'</p>'+spectrum(c)+
- '<div class="controls">'+cmd('poster','保存结果海报','pri')+cmd('jump','回顾 '+TOTAL+' 个选择','sec')+'</div></section>'+
+ '<div class="controls">'+cmd('poster','保存结果海报','pri')+cmd('jump','回顾 '+TOTAL+' 个选择','sec')+'</div>'+resultShortcut()+'</section>'+
  '<section class="part"><span class="over">Why him</span><h2>你在这些瞬间选中了他</h2><div class="proof">'+evidence(main)+evidence(another)+'</div>'+clue(c,[main,another])+'<p class="scene">'+esc(c.scene)+'</p><blockquote class="quote"><i>“'+esc(c.line)+'”</i>'+esc(c.lineCN)+'</blockquote>'+stories+'</section>'+
  finale+'<section class="part grid"><div><span class="over">Two profiles</span><h2>你和他的六个维度</h2>'+radar(c,user)+'</div><div><span class="over">His palette</span><h2>他的色卡</h2>'+swatches(c)+'</div></section>'+
  '<section class="part"><span class="over">A close second</span><h2>差一点就是他</h2>'+archive(second,esc(second.name),'bigName')+'<p class="subtle">'+esc(second.filmCN)+'</p><p class="scene">'+esc(second.tagline)+'</p>'+(other?'<p class="subtle spaced">这一题，你也走近了他。</p>'+evidence(other)+clue(second,[other]):'')+'</section>'+
@@ -387,7 +704,7 @@ function wrap(ctx,s,w){
  }
  if(line)rows.push(line);return rows;
 }
-function poster(result=lastResult){
+function poster(result=lastResult,fromBook=false){
  const {c,user,edition:e}=result,W=1200,H=1600,can=document.createElement('canvas');
  can.width=W;can.height=H;const ctx=can.getContext('2d'),gold=paint(c,'accent'),sub=paint(c,'muted',5.2);
  const serif='Georgia, "Songti SC", "Noto Serif CJK SC", serif';
@@ -415,11 +732,12 @@ function poster(result=lastResult){
   write('《'+e.film+'》',616,1541,'25px '+serif,sub,'center',850);
  }else write('SAM ROCKWELL     ✦     CHARACTER QUIZ     /     02',600,1513,'24px monospace',sub);
  const img=can.toDataURL('image/png');
- modal('<h2>你的角色海报</h2><img alt="'+esc(c.name)+' 的匹配海报" src="'+img+'"><p class="posterhelp">手机可以长按图片保存。海报只展示角色、色卡和六维图，不含答题明细。</p>'+modalActions('<a class="pri" download="Winter-Sam-'+(e?e.id+'-'+e.year+'-':'')+c.id+'.png" href="'+img+'">下载 PNG</a>'));
+ modal('<h2>你的角色海报</h2><img alt="'+esc(c.name)+' 的匹配海报" src="'+img+'"><p class="posterhelp">手机可以长按图片保存。海报只展示角色、色卡和六维图，不含答题明细。</p>'+'<div class="controls">'+(fromBook?bookButton('detailBack','返回详情','','sec'):cmd('close','返回','sec'))+'<a class="pri" download="Winter-Sam-'+(e?e.id+'-'+e.year+'-':'')+c.id+'.png" href="'+img+'">下载 PNG</a></div>');
 }
 async function act(e){
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  const action=b.dataset.act;
+ if(action.startsWith('book-')){bookAction(action.slice(5),b);return}
  if(action==='pick'){pick(b);return}
  if(locked&&action==='shuffle')return;
  stopPending();
@@ -433,12 +751,6 @@ async function act(e){
   case 'schedule':schedule();break;
   case 'journal':journal();break;
   case 'toLive':pop.close();special=true;home();break;
-  case 'oldPoster':{
-    const item=journalEntries()[+b.dataset.value];if(!item){journal();break}
-    poster({c:CHARS.find(z=>z.id===item.id),user:item.user,edition:eventOf(item)});break
-  }
-  case 'clear':modal('<h2>清空心动记录？</h2><p class="spaced">本机的历史海报将无法从记录里找回。当前场次的进度和已存到相册的图片不受影响。</p>'+modalActions(cmd('clearAll','确认清空','pri')));break;
-  case 'clearAll':save('journal',[]);pop.close();toast(local?'心动记录已清空':'浏览器不允许修改本地记录');break;
   case 'again':modal('<h2>重新抽一组题？</h2><p class="spaced">只替换当前场次的答题进度，已存的心动记录会保留。</p>'+modalActions(cmd('restart','重新开始','pri')));break;
   case 'restart':pop.close();if(stage==='result'&&game.edition&&game.edition!==live?.id){home();break}palette=shuffled(CHARS.filter(c=>c!==palette))[0];begin();break;
   case 'back':game=back(game);play();break;
@@ -453,6 +765,11 @@ async function act(e){
 
  }
 }
+pop.addEventListener('close',()=>{
+ book=null;
+ const tip=root.querySelector('.history-hint');
+ if(tip&&stage==='result')tip.outerHTML=resultShortcut();
+});
 root.addEventListener('click',act);pop.addEventListener('click',act);
 document.addEventListener('keydown',e=>{
  if(stage!=='quiz'||pop.open||e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;

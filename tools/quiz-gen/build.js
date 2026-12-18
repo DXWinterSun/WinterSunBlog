@@ -49,7 +49,7 @@ if(require.main===module){
  const roster='[\n'+renderChars.map(row=>'{ '+Object.entries(row).map(([key,value])=>key+':'+safe(value)).join(', ')+' }').join(',\n')+'\n]';
  const data='const MODE='+safe(mode)+', BASE='+safe(mode==='public'?'':'/WinterSunBlog')+';\nconst CHARS='+roster+';\nconst BANK='+safe(bank)+';';
  const canonical=mode==='public'?'https://wandering-river-bd34.rz6zpmnzj4.workers.dev/':'https://dxwintersun.github.io/WinterSunBlog/sam/quiz/';
- const html=read('shell.html').replace('/*STYLE*/',()=>read('style.css')).replace('/*CODE*/',()=>[data,read('core.js'),read('editions.js'),read('app.js')].join('\n')).replace('<!--PRIVATE-->','<meta property="og:type" content="website"><meta property="og:title" content="你的 Sam · 不止一面 2.0"><meta property="og:description" content="二十个瞬间，五十六种心动。常规场与六档限时特别放映。"><meta property="og:url" content="'+canonical+'">');
+ const html=read('shell.html').replace('/*STYLE*/',()=>read('style.css')).replace('/*CODE*/',()=>[data,read('core.js'),read('editions.js'),read('history.js'),read('app.js')].join('\n')).replace('<!--PRIVATE-->','<meta property="og:type" content="website"><meta property="og:title" content="你的 Sam · 不止一面 2.0"><meta property="og:description" content="二十个瞬间，五十六种心动。常规场与六档限时特别放映。"><meta property="og:url" content="'+canonical+'">');
  if(mode==='public')assert(!/WinterSunBlog|github\.io|dxwintersun|\/series\//i.test(html));
  assert(!/一起改题|批注|汇总修改|SCRIPT NOTES|chatgpt\.site|\.get\('review'\)/i.test(html));
  new Function(html.split('<script>')[1].split('</script>')[0]);

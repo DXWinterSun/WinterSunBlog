@@ -57,23 +57,7 @@ function schedule(){
  const entries=[...editions].sort((a,b)=>a.from-b.from);
  modal('<h2>特别放映日历</h2><p class="subtle spaced">每年按北京时间开场。每场有 8 道专属题、一段片尾故事和一张限定海报。</p><div class="calendar">'+entries.map(e=>'<div class="between '+(live?.id===e.id?'today':'')+'">'+glyph(e)+'<span class="mini">'+e.when+'</span></div>').join('')+'</div><p class="subtle">'+(live?'正在放映《'+live.film+'》':'常规版全年开放。')+'</p>'+modalActions(live&&!special?cmd('toLive','切换到限定版','pri'):''));
 }
-function journalEntries(){
- const data=read('journal');
- return Array.isArray(data)?data.filter(x=>x&&Number.isSafeInteger(x.time)&&x.time>0&&x.time<9e12&&CHARS.some(z=>z.id===x.id)&&Array.isArray(x.user)&&x.user.length===6&&x.user.every(t=>Number.isFinite(t)&&t>=0&&t<=10)&&Number.isInteger(x.year)).slice(0,24):[];
-}
-function remember(g,r){
- if(g.finished)return;
- g.finished=Date.now();
- const entry={time:g.finished,id:r.c.id,user:r.user,year:g.year,edition:g.edition};
- save('journal',[entry,...journalEntries()].slice(0,24));persist(g)
-}
-function journal(){
- const list=journalEntries();
- const items=list.map((x,i)=>{const c=CHARS.find(z=>z.id===x.id);
- return cmd('oldPoster','<span>'+dots(c)+'<strong>'+esc(c.name)+'</strong><small>'+dateCN(x.time)+' · '+label(eventOf(x))+'</small></span><span class="mini">海报</span>','between record','data-value="'+i+'"')
- }).join('');
- modal('<h2>我的心动记录</h2><p class="subtle spaced">'+(local?'只在当前浏览器保留最近 24 次的日期、场次、角色和六维结果。点开一条，就能重印那天的海报。':'当前浏览器无法保存记录。')+'</p>'+(items||'<p class="center spaced">等第一场电影散场。</p>')+modalActions(list.length?cmd('clear','清空记录','link'):''));
-}
+const results=createJournal(()=>localStorage,storeKey+'journal',CHARS,editions);
 function home(){
  syncDate();const e=season();game=restored(e);
  const left=BASE?link(BASE+'/sam/','<span class="word">For Sam</span>',''):'<span class="word">For Sam</span>';
@@ -154,7 +138,7 @@ function reveal(){
  const stories=BASE?'<div class="controls spaced">'+archive(c,'翻开他的画册','sec')+c.stories.map(([path,title])=>link(BASE+path.slice(path.indexOf('/',1)),'读 AU · '+esc(title),'sec')).join('')+'</div>':'';
  section('result',bar(cmd('home','首页'),e?e.title:'THE REVEAL',cmd('journal','心动记录'))+
  '<article class="result entry"><section class="hero"><div class="crest over">'+esc(c.year)+' · '+esc(c.filmCN)+'</div><h1>'+esc(c.name)+'</h1><p>'+esc(c.tagline)+'</p>'+spectrum(c)+
- '<div class="controls">'+cmd('poster','保存结果海报','pri')+cmd('jump','回顾 '+TOTAL+' 个选择','sec')+'</div></section>'+
+ '<div class="controls">'+cmd('poster','保存结果海报','pri')+cmd('jump','回顾 '+TOTAL+' 个选择','sec')+'</div>'+resultShortcut()+'</section>'+
  '<section class="part"><span class="over">Why him</span><h2>你在这些瞬间选中了他</h2><div class="proof">'+evidence(main)+evidence(another)+'</div>'+clue(c,[main,another])+'<p class="scene">'+esc(c.scene)+'</p><blockquote class="quote"><i>“'+esc(c.line)+'”</i>'+esc(c.lineCN)+'</blockquote>'+stories+'</section>'+
  finale+'<section class="part grid"><div><span class="over">Two profiles</span><h2>你和他的六个维度</h2>'+radar(c,user)+'</div><div><span class="over">His palette</span><h2>他的色卡</h2>'+swatches(c)+'</div></section>'+
  '<section class="part"><span class="over">A close second</span><h2>差一点就是他</h2>'+archive(second,esc(second.name),'bigName')+'<p class="subtle">'+esc(second.filmCN)+'</p><p class="scene">'+esc(second.tagline)+'</p>'+(other?'<p class="subtle spaced">这一题，你也走近了他。</p>'+evidence(other)+clue(second,[other]):'')+'</section>'+
@@ -172,7 +156,7 @@ function wrap(ctx,s,w){
  }
  if(line)rows.push(line);return rows;
 }
-function poster(result=lastResult){
+function poster(result=lastResult,fromBook=false){
  const {c,user,edition:e}=result,W=1200,H=1600,can=document.createElement('canvas');
  can.width=W;can.height=H;const ctx=can.getContext('2d'),gold=paint(c,'accent'),sub=paint(c,'muted',5.2);
  const serif='Georgia, "Songti SC", "Noto Serif CJK SC", serif';
@@ -200,11 +184,12 @@ function poster(result=lastResult){
   write('《'+e.film+'》',616,1541,'25px '+serif,sub,'center',850);
  }else write('SAM ROCKWELL     ✦     CHARACTER QUIZ     /     02',600,1513,'24px monospace',sub);
  const img=can.toDataURL('image/png');
- modal('<h2>你的角色海报</h2><img alt="'+esc(c.name)+' 的匹配海报" src="'+img+'"><p class="posterhelp">手机可以长按图片保存。海报只展示角色、色卡和六维图，不含答题明细。</p>'+modalActions('<a class="pri" download="Winter-Sam-'+(e?e.id+'-'+e.year+'-':'')+c.id+'.png" href="'+img+'">下载 PNG</a>'));
+ modal('<h2>你的角色海报</h2><img alt="'+esc(c.name)+' 的匹配海报" src="'+img+'"><p class="posterhelp">手机可以长按图片保存。海报只展示角色、色卡和六维图，不含答题明细。</p>'+'<div class="controls">'+(fromBook?bookButton('detailBack','返回详情','','sec'):cmd('close','返回','sec'))+'<a class="pri" download="Winter-Sam-'+(e?e.id+'-'+e.year+'-':'')+c.id+'.png" href="'+img+'">下载 PNG</a></div>');
 }
 async function act(e){
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  const action=b.dataset.act;
+ if(action.startsWith('book-')){bookAction(action.slice(5),b);return}
  if(action==='pick'){pick(b);return}
  if(locked&&action==='shuffle')return;
  stopPending();
@@ -218,12 +203,6 @@ async function act(e){
   case 'schedule':schedule();break;
   case 'journal':journal();break;
   case 'toLive':pop.close();special=true;home();break;
-  case 'oldPoster':{
-    const item=journalEntries()[+b.dataset.value];if(!item){journal();break}
-    poster({c:CHARS.find(z=>z.id===item.id),user:item.user,edition:eventOf(item)});break
-  }
-  case 'clear':modal('<h2>清空心动记录？</h2><p class="spaced">本机的历史海报将无法从记录里找回。当前场次的进度和已存到相册的图片不受影响。</p>'+modalActions(cmd('clearAll','确认清空','pri')));break;
-  case 'clearAll':save('journal',[]);pop.close();toast(local?'心动记录已清空':'浏览器不允许修改本地记录');break;
   case 'again':modal('<h2>重新抽一组题？</h2><p class="spaced">只替换当前场次的答题进度，已存的心动记录会保留。</p>'+modalActions(cmd('restart','重新开始','pri')));break;
   case 'restart':pop.close();if(stage==='result'&&game.edition&&game.edition!==live?.id){home();break}palette=shuffled(CHARS.filter(c=>c!==palette))[0];begin();break;
   case 'back':game=back(game);play();break;
@@ -238,6 +217,11 @@ async function act(e){
 
  }
 }
+pop.addEventListener('close',()=>{
+ book=null;
+ const tip=root.querySelector('.history-hint');
+ if(tip&&stage==='result')tip.outerHTML=resultShortcut();
+});
 root.addEventListener('click',act);pop.addEventListener('click',act);
 document.addEventListener('keydown',e=>{
  if(stage!=='quiz'||pop.open||e.repeat||e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
