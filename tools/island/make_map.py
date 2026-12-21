@@ -314,6 +314,8 @@ def build():
     # 广场上的喷泉
     a('<g transform="translate(850 572)"><ellipse rx="16" ry="7" fill="#bfe1f1" stroke="#9fb6c6"/><path d="M0 -2 v-9 M0 -11 q-5 2 -7 7 M0 -11 q5 2 7 7" stroke="#8cc3df" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>')
     town_trees = scatter(41, (520, 430, 1200, 720), 22, avoid=HOUSE_AVOID + AMUSEMENT_AVOID + [(850, 560, 90), (680, 560, 50)], gap=44)
+    # 为谷仓屋脊留出空隙。
+    town_trees = [(x,y) for x,y in town_trees if not (564 < x < 612 and 698 < y < 738)]
     a("<g>" + uses("isle-tree", town_trees, 14, 18, seed=41) + "</g>")
 
     # ── 南边夏天的河：水上乐园（滑梯）、球场
@@ -326,6 +328,38 @@ def build():
       '<rect x="950" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/><rect x="1058" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/></g>')
     s_trees = scatter(43, (430, 730, 1090, 1010), 30, avoid=HOUSE_AVOID + [(566, 890, 66), (1010, 862, 80)], gap=34)
     a("<g>" + uses("isle-tree", s_trees, 15, 20, seed=43) + "</g>")
+
+    # 肯特农场。谷仓、麦地和门前的树随 Clark 的房子一起定位。
+    kent = next((r for r in _ISLE["residents"] if r["id"] == "clark" and not r.get("draft")), None)
+    if kent:
+        x, y = kent["x"] * W / 100, kent["y"] * H / 100
+        a(f'<g aria-label="肯特农场" transform="translate({x:g} {y:g})" stroke-linecap="round" stroke-linejoin="round">')
+        a('<g filter="url(#isle-wc-soft)">'
+          '<path d="M-76 -32 Q-56 -53 -24 -75 Q5 -92 44 -79 Q60 -48 56 -5 Q45 51 -19 48 Q-48 39 -76 -32Z" fill="#f4e6b3"/>'
+          '<path d="M-72 -31 Q-45 -50 -24 -71 Q-9 -79 20 -74 L-23 -18 -53 8Z" fill="#e8c572"/>'
+          '<path d="M-50 13 Q-3 -23 47 -45 L53 -7 Q49 29 0 41 L-22 44Z" fill="#e6bc69"/></g>')
+        # 麦垄与麦穗
+        a('<g fill="none" stroke="#fff2be" stroke-width="2">')
+        for i in range(5):
+            a(f'<path d="M{-66+i*4} {-27+i*6} l51 -39 M{-42+i*6} {15+i*6} Q0 {i*6-9} 48 {-35+i*9}"/>')
+        a('</g>')
+        for u, v in [(-23,-37),(-32,-49),(-15,-64),(-25,24),(-15,35),(1,26),(19,21),(37,6),(44,-12),(35,-27)]:
+            a(f'<path transform="translate({u} {v}) rotate(18)" d="M0 1v-11m0 9 -3 -3m3 0 3 -3m-3 0 -2 -2" stroke="#b88741" stroke-width="1.4" fill="none"/>')
+        a('<path d="M-71 -57 C-96 3 -47 19 -14 -18 Q12 -47 32 -63" fill="none" stroke="#cead81" stroke-width="9"/>'
+          '<path d="M-71 -57 C-96 3 -47 19 -14 -18 Q12 -47 32 -63" fill="none" stroke="#fff6dd" stroke-width="6.5"/>'
+          '<g transform="translate(42 -52)" stroke="#34495e" stroke-width="1.2">'
+          '<path d="M-16 0v-16l6 -9 9 -5 12 6 6 10V0Z" fill="#be5758"/>'
+          '<path d="M-19 -14l7 -12 11 -6 14 7 7 12 -4 -1 -6 -9 -11 -5 -8 4 -6 10Z" fill="#465467"/>'
+          '<path d="M-8 0v-14H8V0Z M-8 -14L8 0M8 -14L-8 0" fill="#99474b" stroke="#f6eedc" stroke-width="1.7"/>'
+          '<rect x="-3" y="-23" width="6" height="5" fill="#f9d58a"/></g>'
+          '<g transform="translate(-49 -6) scale(.89)">'
+          '<ellipse cy="1" rx="16" ry="4" fill="#836431" opacity=".24"/>'
+          '<path d="M-4 0Q0 -10 -3 -20L-11 -29 -2 -23 0 -34 2 -22 12 -30 3 -17Q1 -6 5 0Z" fill="#84634b" stroke="#58483b"/>'
+          '<path d="M-18 -22Q-29 -24 -23 -36Q-24 -46 -13 -45Q-7 -58 5 -50Q17 -54 18 -42Q31 -38 21 -26Q14 -19 6 -23Q1 -16 -8 -22Z" fill="#779575" stroke="#465e55" stroke-width="1.2"/>'
+          '<path d="M-21 -33Q-23 -43 -12 -42Q-5 -55 4 -47Q16 -49 16 -39Q10 -40 5 -34Q-2 -37 -9 -30Z" fill="#abb87d"/>'
+          '<path d="M-15 -40Q-10 -45 -6 -43M-4 -47Q1 -48 3 -45" fill="none" stroke="#e0dca4" stroke-width="3"/></g>'
+          '<path d="M16 32l34 -17m-34 22 34 -17m-33 19V28m11 5V23m11 5V18m11 4V11" stroke="#94714e" stroke-width="2" fill="none"/>'
+          '</g>')
 
     # ── 东边：悬崖和沙滩上的棕榈
     a('<g filter="url(#isle-wc)"><path d="M1420 330 C1450 360 1470 400 1478 440 L1448 452 C1440 410 1420 380 1398 356 Z" fill="#c9bcab"/>'

@@ -9,6 +9,19 @@
 {%- assign ih_k = include.icon | default: 'cottage' -%}
 <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
 {%- case ih_k -%}
+{%- when 'kentfarm' %}
+  <circle class="isle-smoke" cx="31" cy="3" r="2.4"/>
+  <g stroke="#34495e" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M29 15V5h5v10" fill="#b37563"/>
+    <path d="M6 42V17L22 5l16 12v25Z" fill="#F6EEDC"/>
+    <path d="M2 19L22 3l19 16h-6L22 9 9 19Z" fill="var(--flag)"/>
+    <path d="M10 20h6v6h-6ZM28 20h6v6h-6ZM20 14h4v5h-4Z" fill="#ffcf78"/>
+    <path d="M10 34h5v5h-5ZM29 34h5v5h-5Z" fill="#86C4F2"/>
+    <path d="M18 42V32h8v10" fill="#654938"/>
+    <path d="M2 32l4 -5h32l3 5Z" fill="var(--flag)"/>
+    <path d="M5 32v10h2V32ZM37 32v10h2V32ZM3 42h38v2H3Z" fill="#fff"/>
+    <path d="M7 29h9l-1 10 -7 -2Z" fill="#DA7378" stroke-width=".7"/>
+  </g>
 {%- when 'twostory' %}
   <circle class="isle-smoke" cx="31" cy="4" r="2.4"/>
   <rect x="29" y="6" width="4" height="7" fill="#9b8a78" stroke="#34495e" stroke-width=".9"/>
@@ -136,5 +149,13 @@
   <rect x="15" y="27" width="7" height="6" fill="#fbe7a8" stroke="#34495e" stroke-width=".8"/>
   <rect x="26" y="31" width="7" height="11" fill="#b08b62" stroke="#34495e" stroke-width=".8"/>
 {%- endcase %}
+  {%- if ih_k == 'kentfarm' %}
+  <path d="M39 28V4" stroke="#34495e" stroke-width="1.1"/>
+  <path d="M39 5h10v10H39Z" fill="#101820" stroke="#34495e" stroke-width=".8"/>
+  <path d="M39 7.5h10V10H39Z" fill="var(--flag)"/>
+  <path d="M39 10h10v2.5H39Z" fill="#DA7378"/>
+  <path d="M39 12.5h10V15H39Z" fill="#F6EEDC"/>
+  {%- else %}
   <path d="M42 30 V14" stroke="#34495e" stroke-width="1"/><path d="M42 14 L47 16.5 L42 19 Z" fill="var(--flag)" stroke="#34495e" stroke-width=".6"/>
+  {%- endif %}
 </svg>
