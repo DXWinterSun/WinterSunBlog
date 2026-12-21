@@ -1052,3 +1052,18 @@
   text_en: "Grapefruit Swallowed Whole"
   muted_cn: "认路红气球"
   muted_en: "Wayfinding Red Balloon"
+
+"In Plain Sight":
+  bg: "#101820"
+  accent: "#86C4F2"
+  accent_ink: "#38658A"
+  text: "#F6EEDC"
+  muted: "#DA7378"
+  bg_cn: "氪星暗纹"
+  bg_en: "Kryptonian Suit"
+  accent_cn: "镜底晴空"
+  accent_en: "Mr. Kent Blue"
+  muted_cn: "迎风绯红"
+  muted_en: "Crimson Cape"
+  text_cn: "故里麦香"
+  text_en: "Kansas Wheat"
