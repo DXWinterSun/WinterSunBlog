@@ -192,12 +192,79 @@
   <circle cx="13" cy="39" r="3" fill="#34495e"/><circle cx="31" cy="39" r="3" fill="#34495e"/>
   <path d="M40 33 h5" stroke="#34495e" stroke-width="1.4" stroke-linecap="round"/>
 {%- when 'ship' %}
-  <path d="M2 38 q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q5 3 8 1" fill="none" stroke="#6ea9c9" stroke-width="1.6" stroke-linecap="round"/>
-  <g transform="rotate(-14 24 26)">
-    <path d="M6 30 C6 18 18 12 30 13 C40 14 45 21 44 28 C43 34 36 36 26 36 C14 36 6 35 6 30 Z" fill="#fbfcfd" stroke="#34495e" stroke-width="1.2"/>
-    <path d="M14 22 C20 18 30 17 37 21" fill="none" stroke="var(--flag)" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="32" cy="27" r="3.2" fill="#bfe1f1" stroke="#34495e" stroke-width=".8"/>
-    <circle cx="22" cy="28" r="2.4" fill="#bfe1f1" stroke="#34495e" stroke-width=".8"/>
+  {%- comment -%}「黄金之心」号斜停在东岸。以门牌为锚点，船尾在左，右舷入水。{%- endcomment -%}
+  <defs>
+    <radialGradient id="hog-shell" cx=".31" cy=".21" r=".8">
+      <stop stop-color="#fffefa"/><stop offset=".57" stop-color="#f7f5e8"/>
+      <stop offset=".8" stop-color="#d4dfdf"/><stop offset="1" stop-color="#85a9be"/>
+    </radialGradient>
+    <linearGradient id="hog-night" x2=".8" y2="1">
+      <stop stop-color="#0b0a12"/><stop offset=".5" stop-color="#1e345f"/>
+      <stop offset=".72" stop-color="#4677a1"/><stop offset="1" stop-color="#171b36"/>
+    </linearGradient>
+    <linearGradient id="hog-brass" x2=".85" y2="1">
+      <stop stop-color="#fff0a1"/><stop offset=".28" stop-color="#d4a82a"/>
+      <stop offset=".62" stop-color="#ffe793"/><stop offset="1" stop-color="#a76c23"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(44 11)" stroke="#233b53" stroke-width="1.25">
+    <ellipse cx="6" cy="33" rx="48" ry="7" fill="#387586" stroke="none" opacity=".34"/>
+    <g transform="rotate(21)">
+      <path d="M-24 -19Q-35 -20 -57 -11L-51 -7L-26 -8ZM-30 0L-55 7L-48 11L-27 9Z" fill="#6d98a9"/>
+      <path d="M-57 -11L-28 -15M-54 7L-30 4" fill="none" stroke="#d4f5fc" stroke-width="2"/>
+      <path d="M-27 -9L-64 -4L-55 0L-26 -2Z" fill="url(#hog-brass)"/>
+      <circle cx="-62" cy="-4" r="1.7" fill="#ef6951"/>
+      <circle r="34.5" fill="url(#hog-shell)" stroke-width="1.7"/>
+      <path d="M-32 -12Q-18 -36 7 -32M-30 -6L-27 -11" fill="none" stroke="white" stroke-width="2.4"/>
+      <path d="M-34 0C-21 -6 -17 -24 0 -30Q8 -33 17 -29M-25 22Q-12 13 -7 21T8 33M-22 -25L-13 -17M-19 1L-28 12" fill="none" stroke="#8eabb6" stroke-width=".9"/>
+      <path d="M-32 12Q-24 -2 -11 -6Q2 -24 24 -24L29 -18L21 -16Q-8 -16 -27 19Z" fill="var(--flag)" stroke="#977441" stroke-width=".8"/>
+      <path d="M-9 -28Q0 -34 14 -30L10 -26Q0 -27 -6 -24Z" fill="#213b50"/>
+      <path d="M-4 -28L3 -29M7 -29L10 -29" stroke="#87effb" stroke-width="1.6"/>
+      <ellipse cx="11" cy="0" rx="23.5" ry="27.5" fill="#222f40" stroke="#67899f" stroke-width="1"/>
+      <ellipse cx="11" cy="0" rx="21" ry="24.8" fill="none" stroke="url(#hog-brass)" stroke-width="2.4"/>
+      <ellipse cx="11.8" cy="0" rx="18.4" ry="21.7" fill="url(#hog-night)" stroke="#131d2a" stroke-width="1.6"/>
+      <path d="M-3 13Q13 -4 27 -9M1 16L21 -3" fill="none" stroke="#8cbff3" opacity=".43" stroke-width="2"/>
+      <path d="M1 -12L6 -14L13 -10L21 -14M6 12L12 15L21 9L26 6" fill="none" stroke="#fff" stroke-width=".55" opacity=".68"/>
+      <path d="M5 -17L6 -15L9 -14L6 -13L5 -10L4 -13L1 -14L4 -15ZM20 6L21 8L24 9L21 10L20 13L19 10L16 9L19 8Z" fill="#fff5ba" stroke="none"/>
+      <path d="M0 -6h.1M13 -10h.1M21 -14h.1M24 -6h.1M-2 4h.1M26 6h.1M6 12h.1M12 15h.1M14 -18h.1M6 17h.1" fill="none" stroke="#f2fbff" stroke-width="1.9"/>
+      <g class="wi-night" stroke="none">
+        <circle cx="11" cy="0" r="17" fill="url(#wi-amber)" opacity=".78"/>
+        <path d="M-6 -11A20 24 0 0 1 28 -12M-8 5A20 24 0 0 0 7 23" fill="none" stroke="#fff2b8" stroke-width="1.6"/>
+      </g>
+      <path transform="rotate(-21 11 0)" d="M11 7C9 5 2 1 3 -3Q5 -9 11 -5Q17 -10 19 -3C20 1 13 5 11 7Z" fill="url(#hog-brass)" stroke="#fff5bd" stroke-width="1.1"/>
+      <path d="M29 -18Q37 -14 37 1Q37 15 28 21L30 12Q20 0 31 -13Z" fill="#eef1ec"/>
+      <path d="M31 8Q29 -1 33 -9" fill="none" stroke="#73dcf9" stroke-width="2.6"/>
+      <path d="M-10 21L-5 25L-4 30L-15 28Z" fill="#597785"/>
+    </g>
+    <path d="M-24 20L-41 27L-33 36L-15 23Z" fill="#9badb3"/>
+    <path d="M-36 26L-30 31M-32 24L-25 29M-28 22L-21 26" stroke="#fff1c9" stroke-width="1.4"/>
+    <g transform="translate(-21 9) rotate(-10)">
+      <path d="M-9 12V-4C-9 -16 9 -16 9 -4V12Z" fill="#274357"/>
+      <rect x="-11" y="-6" width="22" height="15" rx="1" fill="#fff1c6" stroke="#906530" stroke-width=".9"/>
+      <text font-size="6.5" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#59372c" stroke="none">
+        <tspan x="0" y=".5" rotate="-9 7">总统</tspan><tspan x="0" y="7.2" rotate="7 -5 3">办公室</tspan>
+      </text>
+    </g>
+    <path d="M-8 30Q-3 25 5 28Q9 23 15 26Q23 17 30 21Q32 16 41 20Q45 23 52 19Q39 27 40 30L23 37L4 35Z" fill="#69cbd6" stroke="none"/>
+    <path d="M-8 30Q-3 25 5 28Q9 23 15 26Q23 17 30 21Q32 16 41 20Q45 23 52 19M8 34Q16 31 20 32M27 28Q35 24 40 25M44 31L50 28M40 11L43 8M48 15L52 14" fill="none" stroke="#fff" stroke-width="2.2"/>
+    <path d="M17 38Q35 36 44 31M47 24L56 20" fill="none" stroke="#328ea7" stroke-width="1.6"/>
+    <g fill="#fff9c9" stroke="#c69539" stroke-width=".7">
+      <path d="M37 -31L39 -25L43 -23L39 -21L37 -15L35 -21L31 -23L35 -25Z"/>
+      <path d="M48 -18L49 -15L52 -14L49 -13L48 -10L47 -13L44 -14L47 -15Z"/>
+    </g>
+  </g>
+  {%- comment -%}海景房门前，Marvin 背对海坐着。{%- endcomment -%}
+  <g transform="translate(-16 46)" stroke="#26374c" stroke-width="1.2">
+    <ellipse cx="-1" cy="5" rx="13" ry="3" fill="#936d4c" stroke="none" opacity=".29"/>
+    <path d="M-2 -8Q6 -9 5 2L0 3Q-5 0 -2 -8Z" fill="#d4e4e9"/>
+    <path d="M0 0L-10 2L-12 6L1 4ZM4 2L-5 5L-6 8L4 6Z" fill="#f9f9f1"/>
+    <path d="M4 -6L7 2L5 4L2 -5Z" fill="white"/>
+    <g transform="translate(-3 -12) rotate(-19)">
+      <ellipse rx="11" ry="8.7" fill="url(#hog-shell)"/>
+      <path d="M-10 -2Q-7 -5 2 -3L0 1L-9 3Z" fill="#192736"/>
+      <path d="M-8 0H-6M-3 -1H-1" stroke="#b7f363" stroke-width="1.7"/>
+    </g>
+    <path d="M-20 -10Q-25 -11 -22 -15M-16 -9L-19 -8" stroke="#758886" fill="none"/>
   </g>
 {%- when 'theater' %}
   <rect x="7" y="18" width="34" height="24" fill="#fffaf2" stroke="#34495e" stroke-width="1.2"/>
@@ -299,7 +366,7 @@
 {%- endcase %}
 {%- endcase %}
   </g>
-  <g stroke="#354a59" stroke-width=".85">
+  <g stroke="#354a59" stroke-width=".85"{% if ih_k == 'ship' %} transform="translate(4 -49)"{% endif %}>
     <path d="M40 30V4" stroke-width="1.3"/>
     <path d="M40 4h11v10H40Z" fill="var(--ibg, #244368)"/>
     <path d="M40 6.5h11V9H40Z" fill="var(--flag)" stroke="none"/>
