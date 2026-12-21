@@ -319,14 +319,58 @@ def build():
     a("<g>" + uses("isle-tree", town_trees, 14, 18, seed=41) + "</g>")
 
     # ── 南边夏天的河：水上乐园（滑梯）、球场
-    a('<g filter="url(#isle-wc)"><path d="M520 892 C520 868 546 860 572 862 C604 864 622 880 614 902 C606 922 566 926 540 918 C522 912 520 902 520 892 Z" fill="#9fd8ef" stroke="#ffffff" stroke-width="3"/></g>')
-    a('<path d="M600 862 C626 840 604 818 628 800" stroke="#f2a07a" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
-      '<path d="M626 800 v-14 h8 v26" stroke="#8a7458" stroke-width="1.5" fill="none"/>'
-      '<g fill="#f2c46b"><circle cx="546" cy="884" r="3"/><circle cx="586" cy="900" r="3"/></g>')
+    # Water Wizz：以阁楼按钮为锚点，北侧门牌留空，南侧避开河口的 Carbone。
+    owen = next((r for r in _ISLE["residents"] if r["id"] == "owen" and not r.get("draft")), None)
+    if owen:
+        x, y = owen["x"] * W / 100, owen["y"] * H / 100
+        a(f'<g transform="translate({x:g} {y:g})" aria-label="Water Wizz 水上乐园" stroke-linecap="round" stroke-linejoin="round">')
+        a('<path d="M-89 31Q-77 -7 -38 -16L23 -20Q47 -5 88 -6C130 5 103 49 81 60Q53 75 41 97Q-44 123 -81 80Z" fill="#a4cd9b" filter="url(#isle-wc-soft)"/>')
+        # 漂流河绕过浅滩和躺椅，入口从办公室楼下接入
+        loop = 'M-44 10C-61 5 -61 28 -61 42S-66 75 -41 87S-10 79 11 84S45 93 55 70S100 61 99 32S74 6 52 13Q40 18 23 11Z'
+        a(f'<path d="{loop}" fill="#f5e6be" stroke="#fffdf0" stroke-width="18"/>'
+          f'<path d="{loop}" fill="none" stroke="#409dad" stroke-width="13"/>'
+          f'<path d="{loop}" fill="none" stroke="#78d7dd" stroke-width="10"/>'
+          '<path d="M-50 81q7 5 15 5M65 11l7 -1M66 61l9 -4" stroke="white" stroke-width="1.6" fill="none"/>'
+          '<path d="M-22 -23V31H6V-23Z" fill="#c79864" stroke="#815f48"/>'
+          '<path d="M-21 18H5M-21 23H5M-21 28H5" stroke="#efd5ac" stroke-width="2"/>')
+        pool = 'M-27 38Q-17 23 7 29C29 36 44 16 61 28Q78 44 53 54C34 60 38 78 10 70Q-4 66 -20 68C-40 68 -45 52 -27 38Z'
+        a(f'<path d="{pool}" fill="#35bfc9" stroke="#fffdf5" stroke-width="6"/>'
+          '<path d="M-24 40Q-9 30 8 35C24 41 49 23 58 35Q64 44 47 47C33 51 39 67 9 63Q-5 60 -20 62C-33 61 -37 49 -24 40Z" fill="#83dfec"/>'
+          '<path d="M-5 44q5 3 10 0t10 0M1 56q4 3 8 0M32 39q5 3 11 0M-20 57l5 1" stroke="#ecfdff" fill="none" stroke-width="1.7"/>')
+        # 魔鬼峰双道，一道回旋，一道直下，出口落在池水里
+        a('<g transform="translate(-2 0) scale(.87 1)"><g stroke="#34495e" stroke-width="1.4" fill="none">'
+          '<path d="M-69 -10v38M-52 -10v38M-69 28l17 -20M-69 8l17 20M-77 24l8 -34"/>'
+          '<path d="M-74 -10v-10l13 -8 14 8v10Z" fill="#fffaf2"/>'
+          '<path d="M-78 -19l17 -12 18 12Z" fill="#ed7455"/>'
+          '<path d="M-74 -10h27" stroke-width="3"/>'
+          '<path d="M-61 -31v-9l10 3 -10 3" fill="#35bfc9"/></g>')
+        channels = [('M-54 -10Q-29 1 -42 21Q-54 37 -15 45','#d96b41','#ffaf52'),
+                    ('M-66 -10C-87 14 -32 -1 -43 11S-76 17 -61 30S-33 28 -28 51','#277686','#3bc4cf')]
+        for line, rim, fill in channels:
+            for color, width in [(rim,10),(fill,7),('#fff7de',1.4)]:
+                a(f'<path d="{line}" stroke="{color}" stroke-width="{width}" fill="none"/>')
+        a('<path d="M-34 53l4 2 5 -3 5 1M-19 47l4 2 6 -3" stroke="#fff" stroke-width="3" fill="none"/>'
+          '<g stroke="#fff" stroke-width="2"><path d="M-21 44l-2 -4m8 1 1 -4m6 5 3 -3m-23 18 -2 3" /></g></g>')
+        for u,v,col in [(-60,61,'#f28055'),(22,87,'#ffcd58'),(97,41,'#f47872'),(23,53,'#f6a04d')]:
+            a(f'<g transform="translate({u} {v}) rotate(24)" fill="none" stroke-width="3.6"><circle r="4.8" stroke="{col}"/><circle r="4.8" stroke="#fff" stroke-dasharray="3 4.54"/></g>')
+        for u,v in [(-42,66),(77,34)]:
+            a(f'<g transform="translate({u} {v})"><ellipse cy="5" rx="10" ry="8" fill="#805433" opacity=".24"/>'
+              '<circle r="10" fill="#fffdf0" stroke="#b67953"/>'
+              '<path d="M0 0L-7 -7A10 10 0 0 1 0 -10ZM0 0L7 -7A10 10 0 0 1 10 0ZM0 0L7 7A10 10 0 0 1 0 10ZM0 0L-7 7A10 10 0 0 1 -10 0Z" fill="#ef7654"/>'
+              '<circle r="1.6" fill="#815f48"/></g>')
+        a('<g transform="translate(81 10) rotate(-12)" stroke="#795c42" stroke-width="2">'
+          '<path d="M-7 -1v14M7 -1v14"/>'
+          '<rect x="-21" y="-15" width="42" height="23" rx="3" fill="#fffaf2" stroke-width="1.2"/>'
+          '<text y="-5.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="#216b79" stroke="none">Water<tspan x="0" dy="10">Wizz</tspan></text></g></g>')
+
     a('<g transform="rotate(-6 1010 860)"><rect x="950" y="830" width="120" height="66" rx="3" fill="#b4d89a" stroke="#ffffff" stroke-width="2"/>'
       '<path d="M1010 830 v66" stroke="#ffffff" stroke-width="1.6"/><circle cx="1010" cy="863" r="10" fill="none" stroke="#ffffff" stroke-width="1.6"/>'
       '<rect x="950" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/><rect x="1058" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/></g>')
     s_trees = scatter(43, (430, 730, 1090, 1010), 30, avoid=HOUSE_AVOID + [(566, 890, 66), (1010, 862, 80)], gap=34)
+    # 只移开挡住滑道和水面的两棵树，保持其余树木的随机序列。
+    if owen:
+        border = iter([(401, 814), (397, 925)])
+        s_trees = [next(border, (x, y)) if 430 < x < 470 and 830 < y < 930 else (x, y) for x, y in s_trees]
     a("<g>" + uses("isle-tree", s_trees, 15, 20, seed=43) + "</g>")
 
     # 肯特农场。谷仓、麦地和门前的树随 Clark 的房子一起定位。

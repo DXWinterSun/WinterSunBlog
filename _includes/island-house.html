@@ -9,6 +9,20 @@
 {%- assign ih_k = include.icon | default: 'cottage' -%}
 <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
 {%- case ih_k -%}
+{%- when 'waterwizz' %}
+  <g transform="translate(0 2)" stroke="#34495e" stroke-width="1.1" stroke-linejoin="round">
+    <rect x="6" y="20" width="32" height="23" fill="#fff8dd"/>
+    <path d="M10 20V11L22 4l12 7v9Z" fill="#fffaf2"/>
+    <path d="M5 14L22 2l17 12 -4 1 -13 -9 -13 9Z" fill="var(--flag)"/>
+    <rect x="18" y="11" width="8" height="7" fill="#ffdb86"/>
+    <path d="M2 27l4 -7h32l4 7Z" fill="var(--flag)"/>
+    <path d="M10 21l-3 5h5l2 -5Zm10 0 -1 5h6l-1 -5Zm10 0 2 5h5l-3 -5Z" fill="#fff" stroke="none"/>
+    <path d="M9 31h13v7H9ZM27 31h7v12h-7Z" fill="#a2e7ef"/>
+    <path d="M9 39h14" stroke-width="2"/>
+    <path d="M30 11l8 -5v9l-8 -2Z" fill="#e78156"/>
+    <circle cx="7" cy="38" r="5" fill="none" stroke="#eb684a" stroke-width="3.5"/>
+    <circle cx="7" cy="38" r="5" fill="none" stroke="white" stroke-width="3.5" stroke-dasharray="3 4.85"/>
+  </g>
 {%- when 'kentfarm' %}
   <circle class="isle-smoke" cx="31" cy="3" r="2.4"/>
   <g stroke="#34495e" stroke-width="1.1" stroke-linejoin="round">
