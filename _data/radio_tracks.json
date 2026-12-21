@@ -3,9 +3,9 @@
   "polski": {
    "list": "PLbMtFPQvK26Y",
    "title": "Polski",
-   "count": 49,
-   "duration": 10884,
-   "synced": "2026-12-14",
+   "count": 50,
+   "duration": 11087,
+   "synced": "2026-12-21",
    "tracks": [
     {
      "id": "1Ta7Qh8y_Cg",
@@ -398,6 +398,14 @@
      "dur": 281,
      "thumb": "https://i.ytimg.com/vi/TI_tyCZHhY8/mqdefault.jpg",
      "added": "2026-11-09"
+    },
+    {
+     "id": "UCnAAJDX0wE",
+     "title": "Bella",
+     "artist": "Video",
+     "dur": 203,
+     "thumb": "https://i.ytimg.com/vi/UCnAAJDX0wE/mqdefault.jpg",
+     "added": "2026-12-21"
     }
    ]
   }
