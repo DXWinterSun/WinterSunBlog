@@ -18,62 +18,285 @@ from pathlib import Path
 W, H = 1600, 1100
 OUT = Path(__file__).resolve().parents[2] / "_includes" / "island-map.html"
 
-ISLE = ("M300 118 C390 66 520 58 630 78 C720 46 840 40 940 66 C1050 46 1160 68 1250 108 "
-        "C1350 140 1430 204 1468 292 C1506 376 1478 444 1506 522 C1534 604 1514 684 1484 764 "
-        "C1452 852 1398 932 1318 982 C1236 1032 1146 1022 1058 1042 C976 1060 896 1050 816 1052 "
-        "C728 1060 640 1042 558 1032 C458 1020 358 998 280 950 C198 898 128 842 108 762 "
-        "C88 682 120 620 100 548 C82 470 112 400 120 330 C130 248 200 170 300 118 Z")
-
-RIVER = ("M770 352 C760 410 700 440 690 500 C680 560 640 600 640 670 "
-         "C640 740 690 790 750 850 C800 900 842 960 858 1050")
-
-
-def scatter(seed, box, n, avoid=(), gap=26):
-    """在 box=(x0,y0,x1,y1) 里撒 n 个点，彼此至少隔 gap，并避开 avoid 里的圆 (cx,cy,r)。"""
-    rnd = random.Random(seed)
-    pts, tries = [], 0
-    x0, y0, x1, y1 = box
-    while len(pts) < n and tries < n * 400:
-        tries += 1
-        x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
-        if any((x - cx) ** 2 + (y - cy) ** 2 < r * r for cx, cy, r in avoid):
-            continue
-        if any((x - px) ** 2 + (y - py) ** 2 < gap * gap for px, py in pts):
-            continue
-        pts.append((round(x), round(y)))
-    return sorted(pts, key=lambda p: p[1])  # 靠后的画在前面的上面
-
-
-def uses(sym, pts, w, h, jitter=0.18, seed=1):
-    rnd = random.Random(seed)
-    out = []
-    for x, y in pts:
-        k = 1 + rnd.uniform(-jitter, jitter)
-        ww, hh = round(w * k, 1), round(h * k, 1)
-        out.append(f'<use href="#{sym}" x="{x - ww / 2:.1f}" y="{y - hh:.1f}" width="{ww}" height="{hh}"/>')
-    return "".join(out)
-
-
-# 房子在哪儿：读 _data/island.yml（x / y 是百分比），树就不会长在房子上。
-# 加了新住户、挪了房子以后，重跑一遍这个脚本，树会自己让开。下面那串是还空着的预留地，也先别种树。
 import yaml
-_ISLE = yaml.safe_load((Path(__file__).resolve().parents[2] / "_data" / "island.yml").read_text(encoding="utf-8"))
-HOUSES = [(r["x"] * W / 100, r["y"] * H / 100) for r in _ISLE["residents"]] + [
-    (800, 150), (580, 405), (700, 425), (930, 420), (1050, 405), (560, 300), (1065, 300), (680, 240), (925, 235),
-    (240, 205), (370, 190), (480, 260), (200, 320), (460, 370), (320, 400), (200, 430),
-    (1110, 200), (1230, 175), (1340, 240), (1130, 310), (1250, 300), (1400, 330), (1180, 420), (1310, 440),
-    (150, 640), (270, 620), (400, 590), (200, 730), (330, 720), (460, 690), (240, 500), (430, 500),
-    (180, 810), (260, 880), (340, 940),
-    (850, 540), (750, 600), (960, 600), (750, 500), (960, 500), (850, 640), (1060, 560), (950, 690),
-    (560, 480), (545, 620), (1080, 470), (1090, 660), (1170, 560), (860, 450),
-    (700, 770), (560, 840), (640, 900), (980, 800), (1000, 900), (880, 820), (760, 950), (500, 760),
-    (930, 1005), (1460, 600), (1340, 470), (1450, 470), (1300, 560), (1390, 650), (1300, 670), (1430, 730),
-    (1150, 760), (1270, 780), (1390, 800), (1120, 880), (1240, 880), (1360, 900), (1200, 970),
-]
-HOUSE_AVOID = [(x, y - 14, 40) for x, y in HOUSES]
-# Jeremy 的游乐场不是一栋房子的占地：摩天轮、旋转木马和摊位要留出完整的一圈空地。
-# 旧住户坐标不动，只让后来自动撒下的树绕开这片场地。
-AMUSEMENT_AVOID = [(830, 395, 184)]
+_ISLE = yaml.safe_load((OUT.parents[1]/"_data/island.yml").read_text(encoding="utf-8"))
+HOMES={r['id']:(r['x']*16,r['y']*11) for r in _ISLE['residents'] if not r.get('draft')}
+
+COAST="""M210 135Q245 118 290 123C347 105 352 66 414 66Q458 61 508 80
+C574 101 606 51 673 53Q724 55 755 35Q812 2 871 36T962 49Q1029 29 1090 66Q1127 82 1168 76
+C1264 56 1279 119 1344 138Q1416 149 1429 212Q1432 234 1451 251L1470 277L1463 307Q1455 335 1481 372L1478 412L1496 443L1487 473
+Q1483 523 1507 548Q1514 569 1488 592T1478 634Q1506 679 1488 715L1468 743L1453 751Q1434 762 1450 785L1446 821L1410 853L1375 862Q1347 879 1370 910L1357 947
+Q1329 980 1300 985Q1265 993 1247 1015L1197 1025Q1146 1010 1110 1026Q1074 1043 1019 1045Q968 1053 905 1043Q867 1036 827 1052Q782 1069 700 1043Q665 1021 619 1036Q555 1051 507 1019
+Q487 1008 437 1010Q355 1023 312 955Q291 927 241 920Q201 911 187 872Q167 855 153 855C116 842 124 807 137 782Q155 756 125 729L95 687Q84 654 104 615L113 582L91 537
+L98 510L121 475L101 417L120 370Q99 335 131 291Q154 264 147 239Q143 175 210 135Z"""
+RIVER="M685 269Q648 314 649 360C648 412 713 430 690 485C665 548 628 600 645 692C658 766 684 782 749 850C795 899 835 954 856 1042"
+
+def use(name,x,y,k=1,color=None):
+    col=f' color="{color}"' if color else ''
+    return f'<use href="#wi-{name}" transform="translate({x:g} {y:g}) scale({k:.2f})"{col}/>'
+
+def defs(a):
+    a(f'<defs><path id="wi-shore" d="{COAST}"/><clipPath id="wi-in"><use href="#wi-shore"/></clipPath>')
+    for name,colors in [('ocean',['#85b7d4','#a6dce3','#60b3c8']),('grass',['#e7f2fb','#dfeacc','#f4eaca','#c7dfad','#e7dfad']),('lake',['#639ead','#95d8d7','#d6eef0'])]:
+        a(f'<linearGradient id="wi-{name}" x2="0" y2="1">')
+        for j,c in enumerate(colors):a(f'<stop offset="{j/(len(colors)-1)}" stop-color="{c}"/>')
+        a('</linearGradient>')
+    a("""<linearGradient id="wi-twilight" x2=".15" y2="1"><stop stop-color="#132753" stop-opacity=".84"/><stop offset=".64" stop-color="#23335d" stop-opacity=".68"/><stop offset="1" stop-color="#123253" stop-opacity=".76"/></linearGradient>
+<radialGradient id="wi-amber"><stop stop-color="#fff1a5"/><stop offset=".26" stop-color="#ffc364" stop-opacity=".67"/><stop offset="1" stop-color="#ffac59" stop-opacity="0"/></radialGradient>
+<radialGradient id="wi-haze"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="isle-wc-soft" x="-8%" y="-10%" width="116%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+<pattern id="wi-paper" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#wi-fibre)"/></pattern>
+<filter id="wi-fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="wi-stone" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M1 1H9V4H1ZM11 1H19V4H11ZM6 6H14V9H6ZM0 6H4V9H0M16 6H20V9H16" fill="#b58f69" opacity=".21"/></pattern>
+<g id="wi-fir"><ellipse rx="12" ry="3.4" cx="2" fill="#345861" opacity=".18"/><path d="M0 0V-13" stroke="#7f6450" stroke-width="3"/>
+<path d="M0 -39L-8 -24L-5 -25L-11 -14L-6 -15L-14 -5Q-2 -1 13 -6L7 -15L11 -14L5 -25L8 -24Z" fill="currentColor" stroke="#315f62" stroke-width=".8"/>
+<path d="M0 -38L-8 -24L-4 -26L-11 -14L-5 -16L-13 -5L-6 -7L0 -13L-3 -13L1 -22L-2 -22Z" fill="#d7ecb2" opacity=".44"/><path d="M-6 -24L0 -27L6 -24M-9 -15L-2 -18L3 -16" stroke="#e8f3d9" opacity=".55" fill="none"/></g>
+<g id="wi-frost"><use href="#wi-fir"/><path d="M0 -40L-8 -25L-3 -27L1 -25L4 -27L8 -24ZM-5 -23L-11 -15L-4 -17L0 -15L5 -18L10 -15L6 -21L1 -19Z M-7 -12L-14 -5L-5 -8L1 -6L6 -10L13 -6L8 -13L2 -10Z" fill="#f9ffff"/></g>
+<g id="wi-oak"><ellipse rx="14" ry="4" cx="2" fill="#50643c" opacity=".19"/>
+<path d="M0 0L-1 -13M-1 -6L-9 -14M0 -5L8 -12" fill="none" stroke="#86624b" stroke-width="3"/>
+<path d="M-1 -10Q-9 -6 -12 -12Q-21 -15 -14 -24Q-15 -32 -7 -31Q0 -41 8 -32Q15 -32 14 -24Q23 -13 11 -12Q7 -7 -1 -10Z" fill="currentColor" stroke="#56785c"/>
+<path d="M-15 -19Q-17 -25 -12 -25Q-12 -31 -6 -30Q2 -40 9 -29Q2 -30 2 -25Q-6 -26 -7 -20Z" fill="#fff1a8" opacity=".56"/>
+<path d="M-11 -15l4 -1M-8 -26l3 -2M6 -20l4 -2" stroke="#f4eda9" stroke-width="2"/></g>
+<g id="wi-poplar"><path d="M0 0v-10" stroke="#795b43" stroke-width="3"/><path d="M0 -5Q-14 -4 -4 -36Q0 -53 5 -31Q13 -7 0 -5" fill="currentColor" stroke="#517764"/><path d="M0 -40Q-5 -28 -4 -12" stroke="#d5dd94" stroke-width="2" fill="none"/></g>
+<g id="wi-palm"><path d="M-3 0Q5 -18 0 -32" stroke="#94613b" stroke-width="5" fill="none"/><path d="M-4 -2Q4 -18 -1 -31" stroke="#e5b67b" stroke-width="2.4" stroke-dasharray="3 1" fill="none"/><path d="M0 -30Q-10 -54 -21 -40Q-9 -41 0 -30Q-18 -41 -24 -25Q-15 -32 0 -30Q-17 -31 -14 -14Q-10 -24 0 -30Q14 -26 14 -14Q19 -27 0 -30Q11 -37 24 -27Q21 -42 0 -30Q7 -44 18 -43Q3 -51 0 -30" fill="#63a97d" stroke="#387769" stroke-width="1.4"/><circle cy="-29" r="3.6" fill="#bd8142"/></g>
+<g id="wi-cactus"><path d="M0 0V-24M0 -8Q-9 -8 -9 -13V-17M1 -12Q8 -12 8 -18V-20" fill="none" stroke="#4e886c" stroke-width="6"/><path d="M-1 -2V-24M-4 -9L-9 -12V-16M5 -14L8 -17V-19" fill="none" stroke="#b7cd7a" stroke-width="2"/><circle cx="1" cy="-26" r="3" fill="#ef7057"/></g>
+<g id="wi-bloom"><path d="M-5 -4L-2 0M0 0L1 -6M4 0L7 -3" fill="none" stroke="#66965d" stroke-width="1.5"/><circle cx="-5" cy="-5" r="2.5" fill="currentColor"/><circle cx="2" cy="-7" r="2.2" fill="#fffbe1"/><circle cx="7" cy="-3" r="1.8" fill="#f6aa43"/></g>
+<g id="wi-fleece"><path d="M-4 0v-4M4 0v-4" stroke="#695d51" stroke-width="2"/><path d="M-7 -3Q-12 -7 -7 -10Q-5 -14 -2 -12Q3 -16 5 -11Q11 -10 7 -5Q4 -1 -7 -3" fill="#fffdf4" stroke="#9a9482"/><ellipse cx="7" cy="-7" rx="3" ry="4" fill="#625a51"/></g>
+<g id="wi-surf"><path d="M-17 1q4 3 9 -1t9 0t9 -1M-5 6h15m4 -6h4" stroke="#f6ffff" opacity=".79" fill="none" stroke-width="1.8"/></g>
+<g id="wi-boat"><use href="#wi-surf" y="4"/><path d="M-19 -7H20L13 1H-12Z" stroke="#365871" stroke-width="1.2" fill="currentColor"/><path d="M-16 -10L1 -36V-10ZM4 -30L17 -10H4Z" fill="#fffced" stroke="#729ba3"/><path d="M1 -10V-41L-9 -38L1 -35" stroke="#365871" fill="#d85c4b"/></g>
+<g id="wi-gull"><path d="M-10 -4Q-4 -6 0 0Q2 -6 10 -6" stroke="#476989" stroke-width="1.8" fill="none"/></g>
+<g id="wi-star"><path d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7" fill="#fff7cc"/></g>
+<g id="wi-lamp"><path d="M0 0V-20M-3 0H3M-4 -20H4L2 -13H-2Z" stroke="#34495e" fill="#ffe09a" stroke-width="1.6"/><path d="M-5 -20L0 -25L5 -20" fill="#34495e"/></g>
+<g id="wi-post"><path d="M-5 0V-17Q0 -23 5 -17V0Z" fill="#ce5344" stroke="#803939"/><path d="M-6 -16H6M-3 -13H3M-5 -1H5" stroke="#523f39" stroke-width="2"/><path d="M-3 -10H3V-6H-3Z" fill="#fff3ce"/></g>
+<g id="wi-auto"><path d="M-18 -3V-11L-12 -12L-6 -19H6L12 -12L19 -10V-3Z" fill="currentColor" stroke="#38526a" stroke-width="1.4"/><path d="M-10 -12L-5 -17H-1V-12ZM1 -12V-17H5L9 -12Z" fill="#e3f9ff"/><path d="M-16 -8H15" stroke="#f8ead0"/><circle cx="-11" cy="-3" r="4" fill="#34495e"/><circle cx="11" cy="-3" r="4" fill="#34495e"/></g>
+<g id="wi-horse"><path d="M-13 -9Q-22 -19 -19 0M-11 -11L-14 0M-7 -10L-5 0M6 -12L4 0M9 -10L12 0" fill="none" stroke="#6c5242" stroke-width="2.8"/><path d="M-12 -6Q-20 -20 1 -15L7 -24L6 -29L11 -24L14 -28V-23L22 -16L19 -13L12 -16L9 -8Q4 -4 -12 -6" fill="currentColor" stroke="#5f4a3a"/><path d="M3 -17L7 -24" stroke="#5d4536" stroke-width="3"/><circle cx="13" cy="-21" r="1"/></g>
+<g id="wi-fire"><path d="M-8 0L8 -3M8 0L-8 -3" stroke="#89523c" stroke-width="3"/><path d="M0 -3Q-9 -4 -6 -14L-3 -11L0 -23Q13 -4 0 -3" fill="#ee6951"/><path d="M0 -4Q-5 -6 1 -13Q6 -5 0 -4" fill="#ffda58"/></g>
+<g id="wi-glow"><circle r="17" fill="url(#wi-amber)"/><circle r="2.6" fill="#fff7bc"/></g>
+</defs>""")
+
+def road(d,width=8,edge="#bf966b",face="#fff4d8"):
+    return (f'<path d="{d}" fill="none" stroke="{edge}" stroke-width="{width+2}" opacity=".59"/>'
+            f'<path d="{d}" fill="none" stroke="{face}" stroke-width="{width}" opacity=".94"/>'
+            f'<path d="{d}" fill="none" stroke="{edge}" stroke-width="1.1" stroke-dasharray="3 6" opacity=".67"/>')
+
+def terrain(a):
+    defs(a)
+    a('<rect width="1600" height="1100" fill="url(#wi-ocean)"/>')
+    for w,c in [(98,"#bce4ea"),(89,"#9fd8e1"),(55,"#e6f7f5"),(50,"#bde9ea"),(32,"#d9f6ef"),(17,"#fffff4")]:
+        a(f'<use href="#wi-shore" fill="none" stroke="{c}" stroke-width="{w}" opacity=".76"/>')
+    a('<use href="#wi-shore" fill="url(#wi-grass)" stroke="#bba888" stroke-width="2"/>')
+    a('<g clip-path="url(#wi-in)">')
+    a('<use href="#wi-shore" fill="none" stroke="#fae8bb" stroke-width="49"/>')
+    a("""<path d="M90 450L95 60L571 32L533 368Q478 460 295 482Z" fill="#bedbc6"/>
+    <path d="M90 417Q160 352 257 387T471 381Q524 358 522 314Q404 486 305 465L120 477Z" fill="#8fbea7" opacity=".46"/>
+    <path d="M367 116Q455 82 545 169L509 272Q451 169 328 216Q399 183 367 116" fill="#a4c8b6"/>
+    <path d="M999 112Q1182 23 1400 120L1475 353Q1412 418 1333 399Q1205 456 1075 399Z" fill="#cfdf9f"/>
+    <path d="M1020 184Q1107 84 1285 150Q1381 177 1466 155L1440 262Q1394 151 1179 178L1047 231" fill="#9dc189"/>
+    <path d="M1042 361Q1139 204 1252 254T1467 315L1430 343Q1339 351 1247 298Q1158 263 1042 361" fill="#accd90"/>
+    <path d="M388 6L1110 6Q1036 81 1056 172Q1110 302 1153 398Q1110 462 925 449L791 420Q572 470 409 465Q430 383 523 304Q582 245 462 151Z" fill="#eef7f9"/>
+    <path d="M473 320Q542 256 565 146Q681 73 833 109T1035 192L1090 343Q968 293 870 349T473 320" fill="#d3e7f0"/>
+    <path d="M426 337Q516 293 603 333T781 323M916 359Q996 278 1136 361Q1079 328 916 359" fill="#fff"/>
+    <path d="M88 461Q223 439 353 477Q416 516 485 546L467 658Q435 707 440 792L333 903Q223 781 120 753Z" fill="#f3ce9d"/>
+    <path d="M98 503Q216 456 311 521T442 534L419 610Q274 553 226 609T82 614Z" fill="#e5a473" opacity=".69"/>
+    <path d="M137 622Q304 595 411 692L357 706Q259 666 107 703" fill="#fbe1aa"/>
+    <path d="M129 807Q204 734 310 827L405 955Q242 918 102 847" fill="#f9dfac"/>
+    <path d="M473 573Q578 406 776 451T1171 427L1347 519L1344 735Q1207 750 1020 700T662 726Q457 751 473 573" fill="#d1dfa6"/>
+    <path d="M635 506Q804 435 1080 501L1040 702Q831 769 689 686Z" fill="#f3dfbe"/>
+    <path d="M301 1056Q332 913 420 844Q566 760 696 790Q731 874 859 922T1110 958L1150 1100Z" fill="#abd393" opacity=".49"/>
+    <path d="M1212 405Q1365 387 1412 315L1533 371L1520 965L1322 919L1138 800Q1288 760 1247 689L1271 529Z" fill="#ede7ca"/>
+    <path d="M1427 491Q1394 545 1434 642L1366 754L1193 746L1219 791L1407 803L1544 676L1533 479Z" fill="#f8dcab"/>
+    <path d="M1091 819Q1209 766 1447 792L1411 1020L1107 1084Q1046 925 1091 819" fill="#f3e3b7"/>
+    <path d="M858 987Q962 939 1103 973L1094 1100H787Z" fill="#ffe1a8"/>
+    <use href="#wi-shore" fill="none" stroke="#fbf4d3" stroke-width="13" opacity=".84"/></g>""")
+    # 山脉与积雪
+    for x,y,w,h in [(560,150,132,118),(1022,134,120,115),(628,111,164,186),(951,99,158,193),(709,132,163,153),(867,114,161,163),(798,135,156,150)]:
+        a(f'<g transform="translate({x} {y}) scale({w/145:.2f} {h/150:.2f})">'
+          '<path d="M-143 138L-98 90L-80 88L-52 43L-44 47L-5 0L9 4L25 32L40 35L65 75L83 67L111 111L143 145Q36 124 -5 147Q-50 160 -143 138" fill="#97b5d1" stroke="#779bb8" stroke-width="1.5"/>'
+          '<path d="M-142 138L-98 90L-80 88L-52 43L-44 47L-5 0L-10 39L-34 85L-10 70L-34 104L-43 105L-57 132L-81 123Z" fill="#e0eef6"/>'
+          '<path d="M-5 0L9 4L25 32L40 35L65 75L43 60L50 84L22 52L36 99L14 74L-2 42L-24 74L-19 54L-56 90L-46 69L-80 88L-52 43L-44 47Z" fill="#fcffff"/>'
+          '<path d="M-100 134L-60 90L-68 110L-43 96M-12 135L5 95L1 115L15 103L49 145L11 131M63 99L81 69L103 108L84 92L89 108L76 91" fill="#bdd8ea"/>'
+          '<path d="M-146 144Q-83 110 -28 139Q22 111 78 127L144 146Q-31 164 -146 144" fill="#edf8ff" opacity=".9"/></g>')
+    for x,y,k in [(1426,334,1),(1443,407,.8),(1381,503,.61),(1377,695,.8),(1280,948,.76),(1329,826,.87)]:
+        a(f'<g transform="translate({x} {y}) scale({k})"><path d="M-20 -5L28 -23L50 -1L52 30L39 39L38 55L6 72L-6 44Z" fill="#bac4b5" stroke="#909c9b"/>'
+          '<path d="M-22 -5L30 -25L48 1L33 8L33 25L10 37L9 61L-10 42Z" fill="#fff9dc"/>'
+          '<path d="M10 37L12 65M25 30V50M36 9V32M46 5V22" stroke="#f4ebd3" stroke-width="4"/></g>')
+    for x,y,k in [(167,570,.83),(250,544,.63),(328,548,.68),(367,552,1.04),(147,697,.51),(365,704,.68),(230,745,.43)]:
+        a(f'<g transform="translate({x} {y}) scale({k})"><path d="M-68 0L-43 -16L-37 -39L-28 -44L-25 -65H25L29 -39L38 -34L44 -11L71 1Q30 9 -68 0" fill="#c67954" stroke="#ae6749"/>'
+          '<path d="M-68 0L-43 -16L-37 -39L-28 -44L-25 -65H16L8 -49L-4 -47L-9 -29L-20 -25L-26 -9Z" fill="#f6b27d"/>'
+          '<path d="M-30 -66Q-18 -71 28 -67L29 -60H-29Z" fill="#ffce91" stroke="#bf7350"/><path d="M-24 -47H25M-36 -32H-6M1 -15H36" stroke="#9f5b4a" opacity=".55" stroke-width="4"/></g>')
+    for d in ['M235 293Q261 253 304 269T366 259Q411 249 419 290Q410 307 389 306Q368 330 311 320Q235 328 235 293Z',
+              'M130 364Q169 322 198 348Q270 341 241 378Q210 383 189 374T130 364Z',
+              'M244 197Q245 167 294 183T341 206Q338 227 289 215T244 197Z',
+              'M957 376Q999 345 1035 360Q1105 378 1057 408Q988 426 965 396Z']:
+        a(f'<path d="{d}" fill="url(#wi-lake)" stroke="#fffff4" stroke-width="4"/>')
+    a('<path d="M968 378l46 -11m-14 14 42 -9m-24 25 43 -11" fill="none" stroke="#e9fcff" stroke-width="3"/>')
+    a(road("M291 225Q380 233 405 219T526 299L608 317Q701 355 599 405L510 425L454 461L330 426Q242 416 201 393M440 318Q365 373 276 339L213 307L217 212L291 225M601 406L684 421",6))
+    a(road("M1005 304L1096 338L1187 355L1252 267Q1327 306 1391 298L1443 414L1450 519L1490 623L1436 723L1394 784L1314 884L1186 888L1185 988L1246 1005M1195 351L1267 363M1097 336Q1066 255 1141 252L1252 267M1108 393L1097 338M1175 374L1107 488",7))
+    a(road("M232 466Q189 495 190 522L291 563L287 632L166 681L157 809L221 837Q275 810 303 758L430 745Q454 660 417 605L283 634M355 856L399 786L430 745M447 601L467 574",8,"#bc7855","#f9e4b9"))
+    a(road("M472 579Q532 609 560 588L661 565L745 541L960 545L1055 564Q1197 601 1304 611L1458 629M601 409Q648 483 601 515L567 583L530 670L476 722L424 743M531 670L588 693L618 768L674 816L721 775L776 800L917 801L1065 812L1175 889M589 694L636 602M760 490L749 615L740 706L789 803M738 616L1030 636L1225 598L1198 454L1107 489L1056 564L972 706L920 814L881 920L928 1029M730 705L853 735L969 707L1104 692L1217 693L1268 605M849 520L853 735M1104 692L1107 494M1209 694L1226 778L1320 881L1253 993M881 920L838 879L762 936Q682 981 669 1014L588 1001Q489 983 368 899M927 1029Q973 961 1122 985L1185 985",10))
+    for c,w in [("#9bb295",37),("#ffefc4",33),("#539eb5",27),("#86ced8",22),("#b6e9e8",12)]:
+        a(f'<path d="{RIVER}" stroke="{c}" stroke-width="{w}" fill="none"/>')
+    a('<path d="M846 1035Q850 1050 830 1062Q856 1055 881 1059Q869 1053 867 1031" fill="#86ced8"/>')
+    for x,y in [(851,1044),(858,1056),(674,513),(641,637),(670,760),(731,835),(836,976)]:
+        a(use('surf',x,y,.49))
+    for x,y,deg,w,col in [(656,565,-9,61,"#c28e62"),(697,796,-42,57,"#b97f57"),(798,909,-37,92,"#8295a2")]:
+        a(f'<g transform="translate({x} {y}) rotate({deg})"><rect x="{-w/2}" y="-7" width="{w}" height="14" fill="{col}" stroke="#566372"/>'
+          f'<path d="M{-w/2} 0h{w}" stroke="#fff7db" stroke-width="11" opacity=".47" stroke-dasharray="1 5"/>')
+        for j in [-1,1]:
+            a(f'<path d="M{-w/2} {8*j}h{w}" stroke="#565464" stroke-width="2.4"/>')
+            if w==92:a(f'<path d="M-46 {8*j}'+f'l7.67 {10*j} 7.67 {-10*j}'*6+'" stroke="#485b6c" fill="none" stroke-width="2"/>')
+        a('</g>')
+    for c,w,dash in [("#755844",12,"2 4"),("#705344",8,"none"),("#e5c18e",4,"none")]:
+        a(f'<path d="M102 696Q206 665 325 659T520 603" fill="none" stroke="{c}" stroke-width="{w}" stroke-dasharray="{dash}"/>')
+    a("""<path d="M1225 267Q1285 284 1396 303" stroke="#85919a" stroke-width="13" fill="none"/><path d="M1225 267Q1285 284 1396 303" stroke="#d6d9d7" stroke-width="10" stroke-dasharray="4 2" fill="none"/>
+    <rect x="787" y="530" width="130" height="80" rx="17" fill="#f8ebcf" stroke="#d2b992" stroke-width="3"/>
+    <rect x="787" y="530" width="130" height="80" rx="17" fill="url(#wi-stone)"/>
+    <g transform="translate(851 570)" stroke="#6f939c" stroke-width="1.8"><ellipse cy="5" rx="25" ry="12" fill="#b6c8cd"/><ellipse rx="25" ry="10" fill="#8cdde2" stroke="#fff"/><path d="M-5 4L-2 -15H2L5 4Z" fill="#f5e3c1"/><ellipse cy="-11" rx="11" ry="4" fill="#8cccd7"/>
+    <path d="M-19 0Q-14 -18 -7 -10M19 0Q14 -18 7 -10M-8 -12Q-6 -29 0 -14Q6 -29 8 -12" fill="none" stroke="white" stroke-width="2"/></g>""")
+
+
+def points(s):
+    return (tuple(map(int,p.split(','))) for p in s.split())
+
+def gardens(a):
+    rng=random.Random(1106)
+    cones=["#4d8e80","#488279","#386870","#6c9f8c"]
+    leaves=["#8bb260","#85ac75","#739e78","#afbe65","#76ab8b"]
+    beds={
+        "fir":"191,209 169,254 188,332 222,349 249,249 340,172 316,160 351,247 370,146 446,133 479,173 485,239 459,308 403,352 375,382 321,378 262,400 150,428 240,441 343,451 479,350 528,219",
+        "frost":"524,183 566,143 546,269 534,319 484,394 578,373 631,377 709,291 966,310 1022,344 1072,245 1042,186 1077,318 1112,411 570,447 643,443",
+        "oak":"1090,166 1209,177 1340,205 1155,303 1359,335 1199,401 1397,409 533,487 559,527 594,579 520,629 638,541 682,652 787,665 931,524 1009,491 1092,549 1151,513 1237,553 1264,642 1144,712 1081,742 980,757 936,822 874,782 723,722 623,891 695,870 500,988 1077,970 747,1028",
+        "poplar":"1141,938 1104,885 1219,847 1280,797 1344,835 1290,937 1255,977 1195,920 1340,739",
+        "cactus":"163,535 264,483 296,510 258,643 220,700 378,612 370,763 243,782 329,815 410,572 132,598",
+        "palm":"156,795 239,882 281,896 357,964 411,980 875,989 998,1004 1041,1026 1300,744 1389,675 1469,539 1466,682 1414,787"}
+    spots=[]
+    for sym,clumps in beds.items():
+        for x,y in points(clumps):
+            for j in range(1 if sym=="palm" else (2 if sym=="cactus" else rng.randint(3,6))):
+                u=x+(0 if not j else rng.randint(-32,32))
+                v=y+(0 if not j else rng.randint(-15,19))
+                if any(abs(u-X)<40 and Y-61<v<Y+32 for X,Y in HOMES.values()):continue
+                if any(abs(u-X)<12 and abs(v-Y)<10 for Y,X,_ in spots):continue
+                if (563<u<612 and 355<v<435) or (1213<u<1289 and 380<v<480) or (295<u<388 and 100<v<139) or (245<u<409 and 265<v<337) or (379<u<595 and 787<v<952) or (695<u<951 and 292<v<490) or (1310<u<1342 and 297<v<398) or (964<u<1030 and 949<v<1018):continue
+                k=rng.randint(56,99)/100 if j else rng.randint(88,123)/100
+                spots.append((v,u,use(sym,u,v,k,rng.choice(leaves if sym=="oak" else cones))))
+    for v,u,tree in sorted(spots):a(tree)
+    for name,coords in {
+        "fleece":"1095,207 1106,221 1192,144 1224,195 1338,223 1354,226 1380,215 1138,331 1070,288",
+        "lamp":"475,505 688,664 787,628 910,626 916,550 785,564 990,636 1140,648 1168,376 1304,270 1341,284 1374,294 1187,516 733,820 919,943 715,988",
+        "surf":"260,283 325,303 351,281 158,357 302,205 1534,340 1540,570 1512,622 115,841 1442,905 1493,858 1560,780 1435,177 1160,47 300,1007 491,1045 66,467 81,513 66,659 109,944 144,928 386,1049 1331,1033 1350,1006 65,260 556,38 696,35 1050,1055 911,1070 726,1069 33,805 43,578 1515,266 1526,472 56,352 94,323 462,28 1069,54 1544,660 80,200 1132,1071 43,951",
+        "gull":"78,720 99,734 58,729 1494,221 1517,192 1548,222 1441,877 1459,863 336,1033 364,1020 47,321 66,299 83,316 1189,1054 1177,1070"
+    }.items():
+        for x,y in points(coords):a(use(name,x,y,rng.uniform(.58,1.18) if name in ('surf','gull') else 1))
+    for x,y,k,c in [(69,777,1.25,"#d0664b"),(1277,1054,.93,"#426690"),(1394,939,.61,"#c55245"),(119,175,.68,"#45718d"),(1533,405,.82,"#d16d51"),(535,1073,.58,"#506d7d")]:a(use("boat",x,y,k,c))
+    for x,y,w,h,n in [(610,732,48,36,14),(571,650,48,35,11),(1092,917,42,38,10),(1181,534,45,28,10),(658,929,94,37,19),(989,939,57,23,12),(376,695,62,32,9),(372,353,54,27,7),(1203,182,49,33,11),(1116,275,67,32,10),(1298,929,66,29,8),(1089,667,68,44,10),(511,530,56,39,11),(706,745,36,37,6)]:
+        for _ in range(n):
+            u,v=x+rng.randint(-w,w),y+rng.randint(-h,h)
+            if not any(abs(u-X)<31 and Y-49<v<Y+14 for X,Y in HOMES.values()):
+                a(use("bloom",u,v,.86,rng.choice(["#df715f","#f99ea2","#f6b541","#ad8dc6"])))
+
+def landmarks(a):
+    # 道具随本户坐标一起移动
+    def at(who,svg):
+        if who in HOMES:
+            x,y=HOMES[who]
+            a(f'<g transform="translate({x:g} {y:g})">{svg}</g>')
+    def fence(x,y,n):
+        return (f'<g transform="translate({x} {y})" stroke="#906b4c" stroke-width="2">'
+                f'<path d="M0 -6h{10*n}M0 -2h{10*n}" stroke="#b18258"/>'
+                +''.join(f'<path d="M{i*10} 0v-10"/>' for i in range(n+1))+'</g>')
+    def deck(x,y,w,h):
+        return (f'<g transform="translate({x} {y})"><rect width="{w}" height="{h}" fill="#bf8b5c" stroke="#83614c" stroke-width="1.6"/>'
+                +''.join(f'<path d="M0 {j}h{w}" stroke="#f2c892"/>' for j in range(4,h,5))
+                +''.join(f'<circle cx="{u}" cy="{v}" r="2.3" fill="#664b46"/>' for u in [1,w-1] for v in range(3,h,18))+'</g>')
+    at("wayne",deck(-65,-16,52,16)+use("auto",47,11,.85,"#459365")+use("fire",-35,34,.8))
+    at("kenny",deck(21,-15,48,14))
+    at("wildbill",'<path d="M-34 -40l-5 -22m8 21 1 -26m6 27 4 -15M29 -40l5 -22m-10 20 1 -22" stroke="#857941" fill="none" stroke-width="2.6"/><path d="M27 -12h20m-20 -4h20m-20 -4h20" stroke="#855a38" stroke-width="3"/>')
+    for x,y in [(350,214),(451,209),(373,245)]:
+        a(f'<g transform="translate({x} {y})"><path d="M-12 0V-14L0 -23L12 -14V0Z" fill="#f8deb7" stroke="#795336"/><path d="M-15 -14L0 -24L15 -14M-7 -14V0M7 -14V0M-10 -12H10" stroke="#8e5938" stroke-width="3" fill="none"/><path d="M-3 0V-8H3V0Z" fill="#ae6548"/></g>')
+    at("buck",'<g transform="translate(58 11)"><ellipse rx="8" ry="5" fill="#5a8856"/><circle cx="8" r="3" fill="#85ac60"/><path d="M-3 -4L2 -1L0 4" stroke="#c3ce79" fill="none"/></g>')
+    at("johnmoon",use("bloom",31,-7,1.1,"#fffdf2"))
+    at("silk",use("auto",58,9,1,"#4b5d6a")+'<path d="M48 -7l10 -4 8 1" stroke="#fff" stroke-width="3"/>')
+    at("robert",'<g stroke="#846145" fill="none"><path d="M-30 5v-38m-6 5h12M-51 62V29m-6 5h12M-59 111V78m-6 5h12" stroke-width="2.4"/><path d="M0 -26Q-20 -17 -30 -29Q-30 25 -51 34Q-47 78 -59 83"/></g>')
+    at("greaves",'<path d="M23 -8V-37" stroke="#594e47" stroke-width="2"/><rect x="14" y="-41" width="18" height="13" fill="#f9faf7" stroke="#4c6886"/><path d="M18 -29l3 9h5l3 -9" fill="none" stroke="white" stroke-width="2"/><ellipse cx="23" cy="-29" rx="7" ry="1.7" fill="#c44d40"/>')
+    a('''<g transform="translate(590 401)"><circle r="10" fill="white" stroke="#86abcd"/><circle cy="-14" r="7" fill="white" stroke="#86abcd"/><path d="M-8 -8H6L9 0" stroke="#d35e53" fill="none" stroke-width="4"/><path d="M-9 -20H9M-4 -21V-26H4V-21" stroke="#30455b" stroke-width="3"/><circle cx="-3" cy="-15" r="1"/><circle cx="3" cy="-15" r="1"/><path d="M0 -13H7" stroke="#dc8443" stroke-width="2"/></g>''')
+    at("sambell",'<path d="M-49 -26v23" stroke="#775546" stroke-width="3"/><rect x="-66" y="-31" width="35" height="13" rx="2" fill="#935e44" stroke="#573f38"/><text x="-48" y="-22" fill="#fff5d1" font-family="Georgia,serif" font-size="9" text-anchor="middle">Sarang</text>')
+    # 高地的机场与雨巷
+    a('''<g transform="translate(1316 380) rotate(-8)"><rect x="-79" y="-13" width="158" height="26" rx="4" fill="#869097" stroke="#fffce8" stroke-width="2"/>
+    <path d="M-74 0H74" stroke="white" stroke-width="2" stroke-dasharray="10 6"/><path d="M-69 -9V9M69 -9V9" stroke="#eee" stroke-width="5" stroke-dasharray="1 2"/>
+    <g transform="translate(10 0) rotate(15)" fill="#e6ebee" stroke="#3e566a" stroke-width="1.5">
+    <path d="M-7 0Q-5 -32 2 -32L7 -30L7 -4L25 -2V-10L30 -12L31 0L30 12L25 10V2L7 4L7 30L2 32Q-5 32 -7 0"/><path d="M-22 -4Q-2 -8 30 0Q-3 8 -22 4Z"/><ellipse rx="6" ry="3" fill="#516e81"/><path d="M-24 -11V11" stroke-width="3"/></g>
+    <path d="M80 -3V-31" stroke="#7d685e" stroke-width="2"/><path d="M80 -33L106 -29V-25L80 -21Z" fill="#d56551" stroke="#b95349"/><path d="M86 -32V-22M96 -30V-24" stroke="white" stroke-width="4"/></g>''')
+    at("stoppard",use("post",-30,19,1.05))
+    a('<path d="M1220 213l-4 10m18 -34 -5 12m17 -32 -5 12m37 -11 -4 11m20 10 -5 14m17 9 -4 11m26 -33 -5 13m-7 26 -4 11m28 -6 -5 14m20 -38 -5 13" fill="none" stroke="#709db7" stroke-width="1.6"/>')
+    at("hector",'<path d="M-72 3l20 -33 19 33Z M23 -7l14 -28 16 28Z" fill="#d6a275" stroke="#8d573c" stroke-width="1.6"/><path d="M-60 3l8 -18 5 18ZM31 -7l6 -12 4 12" fill="#854d3e"/>'+use("fire",-30,25,1.15)+use("horse",58,19,.72,"#a76447"))
+    at("bronco",use("horse",44,1,.8,"#a86f42")+'<path d="M54 -18l3 -9 -3 -5m2 6 4 -3M51 -18l-2 -9 -5 -3m5 3 2 -4" fill="none" stroke="#724c34" stroke-width="2"/>')
+    at("bush",fence(22,-7,6)+use("horse",51,-18,.75,"#986440"))
+    at("charley",fence(-50,19,6)+use("horse",-45,-11,.85,"#7d939a"))
+    at("qiutu",'<g transform="translate(-36 2)" stroke="#41444b" stroke-width="2.5" fill="none"><circle cx="-8" r="5.8"/><circle cx="10" r="5.8"/><path d="M-8 0L-2 -9H6L10 0L4 -15H9M-10 -10H1"/><rect x="-14" y="-15" width="12" height="7" rx="2" fill="#a67c52"/></g>')
+    at("trent",'<g transform="translate(-2 36)"><path d="M-24 -5V-15H2V-23H13L19 -15L24 -12V-4Z" stroke="#39566c" stroke-width="1.6" fill="#75bce3"/><path d="M5 -21H12L17 -15H5Z" fill="#e9f8ff"/><circle cy="-4" cx="-16" r="5" fill="#34495e"/><circle cy="-4" cx="15" r="5" fill="#34495e"/><path d="M-20 -16l5 -5 9 4 -12 -14" stroke="#604f45" fill="#e1604b" stroke-width="2"/></g>')
+    at("jerry",use("auto",-34,18,.77,"#d96e51")+use("auto",0,26,.78,"#679ab4")+use("auto",35,13,.83,"#eca755"))
+    at("clay",'<g stroke="#8c4341" fill="#dc6254"><path d="M-34 -12v-23h10v23ZM22 0v-23h10V0Z"/><path d="M-32 -31h6v6h-6ZM24 -19h6v6h-6Z" fill="#ffefc8"/></g>')
+    at("francis",'''<g transform="translate(48 -10)" stroke="#527879" stroke-width="1.3">
+    <path d="M-19 1V-24L0 -41L19 -24V1Z" fill="#cbefeb" fill-opacity=".87"/>
+    <path d="M-16 0Q-17 -25 -7 -10Q-1 -29 3 -9Q15 -25 16 1" fill="#72ac69"/>
+    <path d="M-20 -24H20M-18 -11H18M-10 -32V1M0 -41V1M10 -32V1" fill="none"/>
+    <path d="M-16 -14l4 -7M2 -14l5 -8" stroke="white" stroke-width="2"/><circle cx="-7" cy="-8" r="2.7" fill="#f57561"/><circle cx="8" cy="-5" r="3" fill="#e193ae"/></g>''')
+    at("bowen",use("oak",-31,4,1.37,"#669365"))
+    at("sampinkett",fence(-36,18,7))
+    at("randy",'<path d="M-37 1v-15m8 15v-15m-16 15v-13m-4 5h27M26 -11h25M30 1v-14m8 14v-14m8 14v-14" stroke="#fff" stroke-width="3"/>')
+    at("gary",use("post",33,-2,1.25)+'<g transform="translate(35 -29) rotate(9)"><rect x="-10" y="-6" width="20" height="12" fill="#fff" stroke="#62483c"/><path d="M-10 -6L0 1L10 -6" stroke="#c65148" fill="none"/></g>')
+    at("youngsam",'<path d="M49 39V15M69 39V15" stroke="#715741" stroke-width="3"/><rect x="44" y="6" width="30" height="22" fill="#a16b46" stroke="#6c4932" stroke-width="2"/><path d="M48 10l10 1 -1 11 -10 -1ZM61 12h9v8h-9Z" fill="#ffefb9"/>')
+    at("dixon",'<ellipse cx="29" cy="-1" rx="9" ry="5" fill="#679264" stroke="#355745"/><circle cx="38" cy="-2" r="3" fill="#7ba355"/>')
+    at("reston",'<path d="M-43 0v-14h15V0ZM-52 -14v-14h15v14Z" fill="#ce9961" stroke="#7e6047"/><path d="M-44 -27v5m9 9v6" stroke="#f7e1b0" stroke-width="4"/>')
+    a(deck(648,1007,24,75)+deck(1228,995,16,62))
+    a('<path d="M631 1071H687" stroke="#735642" stroke-width="14"/><path d="M632 1071H686" stroke="#d3a372" stroke-width="10"/>')
+    at("rob",'''<path d="M-50 -9V-69Q0 -45 73 -83V-12" stroke="#735443" stroke-width="2.5" fill="none"/>
+    <g transform="translate(67 -29) rotate(-8)"><rect x="-27" y="-9" width="54" height="16" rx="2" fill="#965035" stroke="#673928"/><text text-anchor="middle" y="2" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#ffecbb">El Rancho</text></g>''')
+    for j,c in enumerate(["#ef594f","#ffdb60","#70d5e2","#fffed6"]*3):
+        t=j/11
+        a(f'<circle cx="{880+123*t:.1f}" cy="{949+48*t-62*t*t:.1f}" r="3.2" fill="{c}" stroke="#966445"/>')
+    a('''<g transform="translate(679 992)" stroke="#694e42" stroke-width="1.4"><path d="M-12 0L-6 -51H7L14 0Z" fill="#fff9d9"/><path d="M-9 -33H9L10 -22H-10ZM-12 -9H12V0H-12Z" fill="#da5949"/><path d="M-9 -51V-64H9V-51Z" fill="#ffe681"/><path d="M-13 -64L0 -74L13 -64ZM-13 -50H13V-47H-13Z" fill="#425a71"/><path d="M0 0v-7" stroke-width="4"/></g>''')
+    at("zaphod",use("surf",21,-9,1.16)+use("surf",39,3,.72))
+    at("alexios",use("poplar",34,-20,1.1,"#598976")+use("oak",-33,-7,.92,"#a3ad71"))
+    at("leonard",use("surf",-47,12,.72))
+    at("flute",use("oak",39,-6,.95,"#9bab76"))
+    at("manfromfuture",use("auto",-19,31,.92,"#c36c58"))
+
+
+def finishing(a):
+    a('<rect width="1600" height="1100" fill="url(#wi-paper)" opacity=".17" style="mix-blend-mode:multiply"/>')
+    a('<g class="wi-night"><rect width="1600" height="1100" fill="url(#wi-twilight)"/>')
+    rng=random.Random(42)
+    for _ in range(104):
+        x,y=rng.randrange(331,1430),rng.randrange(9,163)
+        a(use("star",x,y,rng.uniform(.13,.69).__round__(2)))
+    a('<path d="M680 935L605 1100H737Z" fill="#ffeda8" opacity=".16"/>')
+    for u,v in [(475,488),(688,647),(787,611),(910,609),(916,533),(785,547),(990,619),(1140,631),(1168,359),(1304,253),(1341,267),(1374,277),(1187,499),(733,803),(919,926),(715,971),(679,935),(693,283),(820,352),(252,628),(395,329),(558,860)]:
+        a(use("glow",u,v,1.75 if u==679 else .94))
+    for j in range(12):
+        t=j/11
+        a(use("glow",round(880+123*t,2),round(949+48*t-62*t*t,2),.68))
+    for x,y in [(822,295),(859,318),(878,357),(859,396),(822,413),(785,396),(766,357),(785,318)]:
+        a(use("glow",x,y,.9))
+    a('</g>')
+    a('''<g transform="translate(867 73)"><circle r="51" fill="url(#wi-haze)" opacity=".6"/><circle r="26" fill="#fffad9" stroke="#f2e7bd" stroke-width="1.6"/>
+    <path d="M3 -25A26 26 0 0 1 5 25Q34 -2 3 -25" fill="#efd399" opacity=".6"/><g fill="#edd9ae" opacity=".64"><circle cx="-15" cy="-4" r="5"/><circle cx="11" cy="9" r="6"/><circle cx="-7" cy="12" r="3"/><circle cx="1" cy="-12" r="3"/></g></g>''')
+    # 文字最后印，不压住门牌。总览模式用相同地点的放大字。
+    for x,y,t in [(333,115,"西北松林"),(711,81,"北境雪山"),(1161,122,"英格兰高地"),(231,716,"红岩荒原"),(160,963,"西岸海滩"),(853,620,"中央小镇"),(1152,734,"住宅区"),(751,982,"夏天的河"),(1421,975,"地中海岸"),(1526,754,"东岸悬崖")]:
+        a(f'<text transform="translate({x} {y})" text-anchor="middle" class="c-isle__zone">{t}</text>')
+    a('<text x="679" y="1060" class="c-isle__lbl">码头</text><text x="1320" y="267" class="c-isle__lbl" text-anchor="middle">伦敦小街</text>')
+    a('''<g transform="translate(1531 1020)" stroke="#3a6476" stroke-width="1.2">
+    <circle r="38" fill="#fff9e7" stroke-width="2"/><circle r="33" stroke-dasharray="1 4" stroke-width="4" fill="none"/>
+    <path d="M-20 20L-7 0L-20 -20L0 -7L20 -20L7 0L20 20L0 7Z" fill="#8dbab9"/>
+    <path d="M-30 0L-7 -6L0 -33L7 -6L30 0L7 6L0 33L-7 6Z" fill="#faf2d8"/>
+    <path d="M0 0V-33L-7 -6Z" fill="#d65841"/><path d="M0 0L7 -6L30 0ZM0 0V33L7 6ZM0 0L-30 0L-7 6Z" fill="#385467"/>
+    <circle r="4" fill="#e8b363"/><text y="-44" class="c-isle__lbl" stroke="none" text-anchor="middle">N</text></g>
+    <g transform="translate(44 60)" text-anchor="middle">
+    <path d="M-18 -28Q-5 -14 -18 27L113 28L247 27Q234 -14 247 -28L112 -30Z" fill="#fff8e5" stroke="#376281" stroke-width="1.8"/>
+    <path d="M-7 -22H235M-7 21H235" stroke="#dba76d" stroke-width="1.8"/>
+    <text x="113" y="9" class="c-isle__ttl">冬 的 岛 屿</text>
+    <text x="113" y="50" class="c-isle__sub">WINTER’S ISLAND</text></g>''')
 
 
 def build():
@@ -88,137 +311,10 @@ def build():
     a(f'<svg class="c-isle__paint" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" '
       'aria-label="冬的岛屿：北边雪山，西北松林，东北英格兰高地，西边红岩荒原，中间小镇，南边夏天的河，东边悬崖和沙滩，东南地中海海岸" '
       'preserveAspectRatio="xMidYMid slice">')
-    a("""<defs>
-<radialGradient id="isle-sea" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#e6f3f9"/><stop offset=".55" stop-color="#c8e4f1"/><stop offset="1" stop-color="#97c6df"/></radialGradient>
-<linearGradient id="isle-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6edf2"/><stop offset=".3" stop-color="#eef2f0"/><stop offset=".6" stop-color="#e9efdd"/><stop offset="1" stop-color="#d8e7c4"/></linearGradient>
-<filter id="isle-wc" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".9"/></filter>
-<filter id="isle-wc-soft" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".024" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d"/><feGaussianBlur in="d" stdDeviation="3.4"/></filter>
-<filter id="isle-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
-<filter id="isle-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .42  0 0 0 0 .5  0 0 0 .07 0"/></filter>
-""")
-    a(f'<path id="isle-shape" d="{ISLE}"/>')
-    a("""<symbol id="isle-pine" viewBox="0 0 20 28"><path d="M10 1 L18 22 H2 Z" fill="#5f8c8c"/><path d="M10 1 L14.5 12 L11.5 10.5 L10 13 L8.5 10.5 L5.5 12 Z" fill="#ffffff"/><rect x="9" y="22" width="2" height="5" fill="#7b6a58"/></symbol>
-<symbol id="isle-fir" viewBox="0 0 20 30"><path d="M10 1 L16 12 H13 L18 21 H2 L7 12 H4 Z" fill="#4f7d77"/><path d="M10 1 L13 7 L10 6 L7 7 Z" fill="#ffffff"/><rect x="9" y="21" width="2" height="7" fill="#6e5d4b"/></symbol>
-<symbol id="isle-tree" viewBox="0 0 20 26"><circle cx="10" cy="10" r="9" fill="#9cc79a"/><circle cx="7" cy="8" r="4" fill="#b7d8ad"/><rect x="9" y="17" width="2" height="8" fill="#8a7559"/></symbol>
-<symbol id="isle-olive" viewBox="0 0 22 24"><ellipse cx="11" cy="9" rx="10" ry="7.5" fill="#aab58c"/><ellipse cx="8" cy="7" rx="4.5" ry="3" fill="#c3cba6"/><path d="M11 15 C10 18 12 20 10 23" stroke="#8a7559" stroke-width="2" fill="none"/></symbol>
-<symbol id="isle-palm" viewBox="0 0 24 30"><path d="M13 29 C12 22 14 15 12 9" stroke="#a5835c" stroke-width="2.2" fill="none"/><path d="M12 9 C7 5 3 7 1 10 M12 9 C16 4 21 5 23 8 M12 9 C9 3 12 1 15 1 M12 9 C16 9 19 12 20 15 M12 9 C8 9 5 12 4 15" stroke="#7fb27a" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="isle-cactus" viewBox="0 0 16 22"><path d="M8 21 V4" stroke="#7fa66a" stroke-width="4" stroke-linecap="round"/><path d="M8 13 H4 V9 M8 11 H12 V7" stroke="#7fa66a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="isle-sheep" viewBox="0 0 14 10"><ellipse cx="7" cy="5" rx="5.5" ry="3.8" fill="#ffffff" stroke="#c7c2b5" stroke-width=".6"/><circle cx="12" cy="4" r="1.8" fill="#4a4a48"/><path d="M4 8 v2 M9 8 v2" stroke="#4a4a48" stroke-width=".9"/></symbol>
-</defs>""")
-
-    # 海
-    a(f'<rect width="{W}" height="{H}" fill="url(#isle-sea)"/>')
-    waves = [(90, 160), (1460, 90), (80, 1010), (1500, 1010), (40, 520), (1560, 420), (620, 1080), (1120, 1070), (1560, 200), (40, 300)]
-    a('<g stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55">'
-      + "".join(f'<path d="M{x} {y} q14 -8 28 0 q14 8 28 0"/>' for x, y in waves) + "</g>")
-    a('<use href="#isle-shape" fill="none" stroke="#e2f2f8" stroke-width="60" filter="url(#isle-blur)" opacity=".9"/>')
-
-    # 岛和沙滩
-    a('<g filter="url(#isle-wc)">')
-    a('<use href="#isle-shape" fill="url(#isle-land)" stroke="#86b6cd" stroke-width="3.5" stroke-opacity=".7"/>')
-    a('<path d="M1470 448 C1494 510 1486 560 1500 620 C1508 670 1494 720 1478 766 C1478 712 1484 670 1478 624 C1470 566 1478 510 1450 462 Z" fill="#f1e2bf"/>')
-    a('<path d="M116 736 C130 800 170 860 236 910 C268 934 300 950 336 964 C292 930 252 898 214 860 C178 820 150 782 140 740 Z" fill="#f1e2bf"/>')
-    a('<path d="M748 1042 C820 1030 904 1028 990 1038 C934 1054 840 1058 748 1042 Z" fill="#f1e2bf"/>')
-    a("</g>")
-
-    # 各区的底色
-    a('<g filter="url(#isle-wc-soft)">')
-    a('<ellipse cx="800" cy="290" rx="380" ry="190" fill="#f7fafc" opacity=".95"/>')          # 雪原
-    a('<ellipse cx="320" cy="300" rx="220" ry="170" fill="#d5e4df" opacity=".7"/>')            # 松林
-    a('<ellipse cx="1260" cy="300" rx="220" ry="160" fill="#d9e7c6" opacity=".85"/>')          # 高地
-    a('<ellipse cx="1180" cy="230" rx="110" ry="60" fill="#cfe0b8" opacity=".7"/>')
-    a('<ellipse cx="290" cy="620" rx="200" ry="150" fill="#f0d6b4" opacity=".85"/>')           # 荒原
-    a('<ellipse cx="200" cy="700" rx="90" ry="60" fill="#ecc9a0" opacity=".6"/>')
-    a('<ellipse cx="860" cy="565" rx="250" ry="130" fill="#f2ede3" opacity=".8"/>')            # 小镇
-    # 山脚下先铺一层很大的过曝绿光；山与河会盖回它的一部分，让游乐场像一直往看不见的地方延伸。
-    a('<ellipse cx="830" cy="395" rx="190" ry="126" fill="#e7ffa5" opacity=".48"/>')
-    a('<ellipse cx="816" cy="366" rx="150" ry="92" fill="#fffbd8" opacity=".54"/>')
-    a('<ellipse cx="760" cy="860" rx="320" ry="130" fill="#c9e0b4" opacity=".65"/>')           # 南边的夏天
-    a('<ellipse cx="540" cy="800" rx="130" ry="80" fill="#cfe4ba" opacity=".55"/>')
-    a('<ellipse cx="1260" cy="860" rx="210" ry="120" fill="#efe9da" opacity=".9"/>')           # 地中海
-    a('<ellipse cx="1380" cy="560" rx="120" ry="150" fill="#e8eadf" opacity=".6"/>')           # 东边
-    a("</g>")
-
-    # ── 北边：雪山（Five & Six 在最高那座的山顶）和雪原上一面冰湖
-    a('<g filter="url(#isle-wc)">')
-    a('<g stroke="#9fb4c6" stroke-width="2" stroke-linejoin="round">')
-    a('<path d="M520 356 L596 270 L668 356 Z" fill="#cbd7e2"/><path d="M944 356 L1024 262 L1100 356 Z" fill="#cbd7e2"/>')
-    a('<path d="M616 344 L700 214 L784 344 Z" fill="#c2d0dc"/><path d="M832 344 L920 200 L1008 344 Z" fill="#c2d0dc"/>')
-    a('<path d="M690 352 L800 150 L912 352 Z" fill="#b2c3d3"/>')
-    a("</g>")
-    a('<path d="M770 206 L800 150 L832 208 L818 200 L802 220 L786 200 Z" fill="#ffffff"/>')
-    a('<path d="M684 238 L700 214 L717 241 L708 236 L700 247 L692 236 Z" fill="#ffffff"/>')
-    a('<path d="M903 228 L920 200 L938 230 L929 225 L920 237 L911 225 Z" fill="#ffffff"/>')
-    a('<path d="M584 284 L596 270 L609 287 L602 283 L596 291 L590 283 Z" fill="#ffffff"/>')
-    a('<path d="M1012 276 L1024 262 L1037 279 L1030 275 L1024 283 L1018 275 Z" fill="#ffffff"/>')
-    a('<ellipse cx="1000" cy="395" rx="46" ry="16" fill="#d3e9f4" stroke="#ffffff" stroke-width="3"/>')
-    a("</g>")
-    a('<g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path d="M970 394 l18 -4 M998 401 l16 -4 M1016 391 l12 -2"/></g>')
-    # 雪原上的小雪人
-    a('<g transform="translate(700 470)"><circle cy="-6" r="7" fill="#ffffff" stroke="#b9cbd8"/><circle cy="-17" r="5" fill="#ffffff" stroke="#b9cbd8"/><path d="M0 -17 l5 1.4 l-5 1" fill="#e3954a"/><rect x="-4.5" y="-26" width="9" height="4" fill="#34495e"/><rect x="-3" y="-30" width="6" height="5" fill="#34495e"/></g>')
-
-    # ── 西北：松林和林中的湖
-    a('<g filter="url(#isle-wc)"><ellipse cx="330" cy="300" rx="64" ry="30" fill="#bcdcec" stroke="#ffffff" stroke-width="3"/></g>')
-    a('<path d="M300 298 l22 -4 M336 306 l18 -3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>')
-    pines = scatter(7, (150, 150, 560, 470), 58, avoid=[(330, 300, 80)] + HOUSE_AVOID, gap=24)
-    a("<g>" + uses("isle-fir", pines[::2], 17, 25, seed=7) + uses("isle-pine", pines[1::2], 16, 22, seed=8) + "</g>")
-    snowpines = scatter(17, (540, 190, 1100, 470), 26, avoid=[(800, 280, 230), (1000, 395, 60)] + HOUSE_AVOID + AMUSEMENT_AVOID, gap=30)
-    a("<g>" + uses("isle-pine", snowpines, 15, 21, seed=18) + "</g>")
-
-    # ── 东北：英格兰高地（缓坡、石头矮墙、羊、一条小跑道停着一架双翼机）
-    a('<g fill="#cfe0b8" opacity=".9" filter="url(#isle-wc-soft)"><path d="M1090 260 C1150 220 1220 230 1260 260 Z"/><path d="M1240 360 C1300 320 1380 330 1430 370 Z"/><path d="M1130 410 C1180 380 1240 386 1270 412 Z"/></g>')
-    a('<g fill="none" stroke="#a9a596" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round" opacity=".85">'
-      '<path d="M1080 250 C1160 270 1240 250 1310 280 C1360 300 1400 290 1440 300"/>'
-      '<path d="M1180 140 C1190 200 1170 260 1200 330 C1220 380 1210 430 1230 470"/>'
-      '<path d="M1290 160 C1300 210 1290 260 1320 300"/></g>')
-    a('<g transform="rotate(-10 1300 382)"><rect x="1222" y="372" width="156" height="20" rx="3" fill="#d2cec4"/>'
-      '<path d="M1232 382 h136" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 8"/></g>')
-    a('<g transform="translate(1268 360) rotate(-10)"><path d="M0 0 h26 l4 -3 h-4 Z" fill="#9aa48a" stroke="#5b6450" stroke-width=".8"/>'
-      '<rect x="7" y="-7" width="14" height="2.4" fill="#9aa48a" stroke="#5b6450" stroke-width=".6"/>'
-      '<rect x="7" y="3" width="14" height="2.4" fill="#9aa48a" stroke="#5b6450" stroke-width=".6"/>'
-      '<path d="M10 -5 v8 M18 -5 v8" stroke="#5b6450" stroke-width=".7"/><circle cx="-1" cy="0" r="2" fill="#5b6450"/></g>')
-    sheep = scatter(23, (1090, 190, 1420, 460), 9, avoid=HOUSE_AVOID + [(1300, 382, 90)], gap=40)
-    a("<g>" + uses("isle-sheep", sheep, 13, 9, jitter=.05, seed=23) + "</g>")
-    hl_trees = scatter(29, (1080, 150, 1440, 470), 12, avoid=HOUSE_AVOID + [(1300, 382, 90)], gap=40)
-    a("<g>" + uses("isle-tree", hl_trees, 15, 20, seed=29) + "</g>")
-
-    # ── 西边：红岩荒原（平顶山、仙人掌、土路、一条铁道）
-    a('<g filter="url(#isle-wc)">'
-      '<path d="M128 606 L150 552 L232 552 L254 606 Z" fill="#d99a70"/><path d="M150 552 L232 552 L236 562 L146 562 Z" fill="#e9b88e"/>'
-      '<path d="M300 560 L322 506 L404 506 L428 560 Z" fill="#d18f66"/><path d="M322 506 L404 506 L408 516 L318 516 Z" fill="#e6b087"/>'
-      '<path d="M354 676 L366 640 L398 640 L410 676 Z" fill="#d99a70"/>'
-      '</g>')
-    a('<g fill="none" stroke-linecap="round"><path d="M112 712 C220 694 330 684 440 656 C500 640 540 612 590 588" stroke="#9b7b55" stroke-width="7" stroke-dasharray="1.6 6"/>'
-      '<path d="M112 709 C220 691 330 681 440 653 C500 637 540 609 590 585" stroke="#6f5f4e" stroke-width="1.3"/>'
-      '<path d="M112 715 C220 697 330 687 440 659 C500 643 540 615 590 591" stroke="#6f5f4e" stroke-width="1.3"/></g>')
-    cacti = scatter(31, (120, 470, 500, 780), 16, avoid=HOUSE_AVOID + [(190, 580, 60), (364, 534, 64)], gap=36)
-    a("<g>" + uses("isle-cactus", cacti, 11, 15, seed=31) + "</g>")
-
-    # ── 西南的海滩：几棵棕榈
-    palms = [(170, 760), (300, 900), (226, 846)]
-    a("<g>" + uses("isle-palm", palms, 20, 26, seed=37) + "</g>")
-
-    # ── 河：从雪山脚下一路流过小镇，到南边河口
-    a('<g filter="url(#isle-wc)" fill="none" stroke-linecap="round">'
-      f'<path d="{RIVER}" stroke="#8cc3df" stroke-width="15"/><path d="{RIVER}" stroke="#cde7f3" stroke-width="5"/></g>')
-    # 小镇的桥、Trent 那座单车道的小桥
-    a('<g transform="rotate(-62 668 560)"><rect x="646" y="554" width="44" height="12" rx="2" fill="#b9a68a"/><path d="M648 557 h40 M648 563 h40" stroke="#8a7458" stroke-width="1"/></g>')
-    a('<g transform="rotate(42 700 794)"><rect x="678" y="788" width="44" height="11" rx="2" fill="#b08b62"/><path d="M680 791 h40 M680 796 h40" stroke="#8a6a46" stroke-width="1"/></g>')
-
-    a('<g transform="rotate(-48 805 905)"><rect x="781" y="898" width="48" height="13" rx="1" fill="#8e9aa6"/><path d="M783 898 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" stroke="#5f6c78" stroke-width="1.4" fill="none"/></g>')
-    a('<g filter="url(#isle-wc)"><ellipse cx="306" cy="214" rx="28" ry="12" fill="#bcdcec" stroke="#ffffff" stroke-width="2"/></g>')
-
-    # Matty 的铁桥跨过河道，修车铺在东侧桥头；桥面和两侧桁架。
-    a('<g transform="rotate(-38 798 907)" stroke="#657888" stroke-linejoin="round">'
-      '<rect x="750" y="899" width="96" height="16" rx="2" fill="#bcc7ce" stroke-width="1.5"/>'
-      '<path d="M750 896 L766 884 L782 896 L798 884 L814 896 L830 884 L846 896 M750 918 L766 930 L782 918 L798 930 L814 918 L830 930 L846 918" fill="none" stroke-width="2"/>'
-      '<path d="M750 896 H846 M750 918 H846" fill="none" stroke-width="2"/></g>')
-
-    # 高地脚下的伦敦小街，连接 Eddie 和 Stoppard 的红砖屋。
-    a('<path d="M1245 252 C1280 270 1320 290 1390 302" fill="none" stroke="#b8afa1" stroke-width="9" stroke-linecap="round"/>'
-      '<path d="M1245 252 C1280 270 1320 290 1390 302" fill="none" stroke="#ece4d7" stroke-width="5" stroke-dasharray="2 4"/>'
-      '<text x="1330" y="338" text-anchor="middle" class="c-isle__lbl">伦敦小街</text>')
-
+    a('<g stroke-linecap="round" stroke-linejoin="round">')
+    terrain(a)
+    gardens(a)
+    landmarks(a)
     # ── Jeremy 的游乐场：小镇北边一整块过曝的绿地。
     # 摩天轮在后，售票亭是页面另行叠上来的房子按钮，放在前景左侧；支架不再从房子里穿过。
     a('<g aria-label="游乐场" filter="url(#isle-wc-soft)">'
@@ -227,16 +323,6 @@ def build():
       '<ellipse cx="829" cy="395" rx="112" ry="72" fill="#efffba" opacity=".56"/>'
       '<ellipse cx="793" cy="326" rx="72" ry="23" fill="#ffffff" opacity=".46"/>'
       '</g>')
-
-    # ── 路：小镇往四面八方
-    a('<g fill="none" stroke="#bfa47c" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 8" opacity=".9">'
-      '<path d="M560 560 C640 548 760 556 850 560 C940 564 1000 556 1100 570 C1200 586 1290 600 1420 606"/>'
-      '<path d="M560 560 C470 580 400 612 300 650 C230 676 170 690 120 700"/>'
-      '<path d="M900 520 C980 470 1060 400 1150 350 C1200 320 1240 300 1280 290"/>'
-      '<path d="M920 620 C990 700 1080 760 1180 820 C1240 856 1300 900 1330 960"/>'
-      '<path d="M850 560 C860 640 880 720 900 800 C916 870 920 940 930 1000"/>'
-      '<path d="M760 470 C700 420 600 380 480 340"/>'
-      '<path d="M830 450 C820 420 810 400 806 380"/></g>')
 
     # 游乐场内部故意不排成规整的一排：大设施在后，小摊位沿外圈散开，中间留给路和人。
     # 地面属于背景，可以保留水彩晕染；但游乐设施跟岛上的房子属于同一层。
@@ -307,17 +393,6 @@ def build():
       '<ellipse cx="884" cy="292" rx="7.5" ry="10"/><path d="M884 302 C880 314 888 322 884 334" fill="none"/>'
       '</g>'
       '</g>')
-    # 小镇的石板广场
-    a('<g fill="#ece2cf" stroke="#d6c8ae" stroke-width="1.2" opacity=".9"><rect x="792" y="518" width="116" height="78" rx="10"/></g>')
-    a('<g fill="#e3d8c4" opacity=".7"><rect x="720" y="482" width="60" height="26" rx="5"/><rect x="920" y="482" width="64" height="26" rx="5"/>'
-      '<rect x="716" y="616" width="66" height="26" rx="5"/><rect x="922" y="616" width="66" height="26" rx="5"/></g>')
-    # 广场上的喷泉
-    a('<g transform="translate(850 572)"><ellipse rx="16" ry="7" fill="#bfe1f1" stroke="#9fb6c6"/><path d="M0 -2 v-9 M0 -11 q-5 2 -7 7 M0 -11 q5 2 7 7" stroke="#8cc3df" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>')
-    town_trees = scatter(41, (520, 430, 1200, 720), 22, avoid=HOUSE_AVOID + AMUSEMENT_AVOID + [(850, 560, 90), (680, 560, 50)], gap=44)
-    # 为谷仓屋脊留出空隙。
-    town_trees = [(x,y) for x,y in town_trees if not (564 < x < 612 and 698 < y < 738)]
-    a("<g>" + uses("isle-tree", town_trees, 14, 18, seed=41) + "</g>")
-
     # ── 南边夏天的河：水上乐园（滑梯）、球场
     # Water Wizz：以阁楼按钮为锚点，北侧门牌留空，南侧避开河口的 Carbone。
     owen = next((r for r in _ISLE["residents"] if r["id"] == "owen" and not r.get("draft")), None)
@@ -366,13 +441,6 @@ def build():
     a('<g transform="rotate(-6 1010 860)"><rect x="950" y="830" width="120" height="66" rx="3" fill="#b4d89a" stroke="#ffffff" stroke-width="2"/>'
       '<path d="M1010 830 v66" stroke="#ffffff" stroke-width="1.6"/><circle cx="1010" cy="863" r="10" fill="none" stroke="#ffffff" stroke-width="1.6"/>'
       '<rect x="950" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/><rect x="1058" y="851" width="12" height="24" fill="none" stroke="#ffffff" stroke-width="1.4"/></g>')
-    s_trees = scatter(43, (430, 730, 1090, 1010), 30, avoid=HOUSE_AVOID + [(566, 890, 66), (1010, 862, 80)], gap=34)
-    # 只移开挡住滑道和水面的两棵树，保持其余树木的随机序列。
-    if owen:
-        border = iter([(401, 814), (397, 925)])
-        s_trees = [next(border, (x, y)) if 430 < x < 470 and 830 < y < 930 else (x, y) for x, y in s_trees]
-    a("<g>" + uses("isle-tree", s_trees, 15, 20, seed=43) + "</g>")
-
     # 肯特农场。谷仓、麦地和门前的树随 Clark 的房子一起定位。
     kent = next((r for r in _ISLE["residents"] if r["id"] == "clark" and not r.get("draft")), None)
     if kent:
@@ -405,42 +473,8 @@ def build():
           '<path d="M16 32l34 -17m-34 22 34 -17m-33 19V28m11 5V23m11 5V18m11 4V11" stroke="#94714e" stroke-width="2" fill="none"/>'
           '</g>')
 
-    # ── 东边：悬崖和沙滩上的棕榈
-    a('<g filter="url(#isle-wc)"><path d="M1420 330 C1450 360 1470 400 1478 440 L1448 452 C1440 410 1420 380 1398 356 Z" fill="#c9bcab"/>'
-      '<path d="M1402 354 C1424 380 1440 410 1448 452" stroke="#9c8e7c" stroke-width="2" fill="none"/></g>')
-    a("<g>" + uses("isle-palm", [(1478, 520), (1490, 690), (1440, 760)], 20, 26, seed=47) + "</g>")
-
-    # ── 东南：地中海海岸（白色石灰岩崖、橄榄树、一个小港口）
-    a('<g filter="url(#isle-wc)"><path d="M1380 830 C1420 860 1430 900 1400 940 C1370 972 1330 988 1300 990 L1292 970 C1330 960 1366 936 1378 900 C1388 870 1376 850 1360 838 Z" fill="#f6f2e9" stroke="#d6c9b2" stroke-width="2"/></g>')
-    olives = scatter(53, (1080, 720, 1440, 1000), 20, avoid=HOUSE_AVOID + [(1370, 900, 50)], gap=38)
-    a("<g>" + uses("isle-olive", olives, 16, 17, seed=53) + "</g>")
-    a('<g><rect x="1238" y="992" width="12" height="70" rx="2" fill="#c9b08c"/><path d="M1240 1004 h8 M1240 1018 h8 M1240 1032 h8 M1240 1046 h8" stroke="#a08a68" stroke-width="1.2"/></g>')
-    a('<g transform="translate(1266 1030)"><path d="M0 16 h30 l-5 7 h-20 Z" fill="#3f7fa8"/><path d="M15 0 v16" stroke="#6b5640" stroke-width="1.3"/><path d="M16 2 L28 14 H16 Z" fill="#ffffff" stroke="#9fb6c6" stroke-width=".8"/><path d="M14 4 L6 14 H14 Z" fill="#e86f5a"/></g>')
-
-    # ── 码头：抖出来的人从这里上岸
-    a('<g><rect x="654" y="1020" width="13" height="66" rx="2" fill="#a88560"/><path d="M656 1030 h9 M656 1044 h9 M656 1058 h9 M656 1072 h9" stroke="#866646" stroke-width="1.2"/>'
-      '<text x="676" y="1080" class="c-isle__lbl">码头</text></g>')
-    # 西边海上一只小帆船
-    a('<g transform="translate(36 860)"><path d="M0 18 h34 l-6 8 h-22 Z" fill="#b08b62"/><path d="M17 0 v18" stroke="#6b5640" stroke-width="1.4"/><path d="M18 2 L32 16 H18 Z" fill="#ffffff" stroke="#9fb6c6" stroke-width=".8"/></g>')
-
-    # ── 各区的名字（小字，房子尽量不压上去）
-    zones = [
-        (300, 118, "西北的松林"), (1010, 132, "北边的雪山"), (1300, 150, "英格兰高地"),
-        (215, 722, "红岩荒原"), (176, 978, "西边的海滩"), (850, 628, "小镇"), (1110, 760, "住宅区"), (800, 1000, "夏天的河"),
-        (1395, 968, "地中海海岸"), (1520, 650, "东边的沙滩"),
-    ]
-    a('<g class="c-isle__zones">' + "".join(
-        f'<text x="{x}" y="{y}" text-anchor="middle" class="c-isle__zone">{t}</text>' for x, y, t in zones if t) + "</g>")
-
-    # 指南针
-    a('<g transform="translate(1530 1030)"><circle r="34" fill="#f7f4ec" opacity=".85" stroke="#8fb4c9" stroke-width="1.5"/>'
-      '<path d="M0 -27 L7 0 L0 27 L-7 0 Z" fill="#c9d6e1"/><path d="M0 -27 L7 0 L-7 0 Z" fill="#d79a4a"/>'
-      '<text y="-38" text-anchor="middle" class="c-isle__lbl">北</text></g>')
-    # 角上的名牌
-    a('<g transform="translate(36 30)"><rect width="250" height="70" rx="7" fill="#fbf8f1" opacity=".92" stroke="#bcd3e0"/>'
-      '<text x="20" y="34" class="c-isle__ttl">冬的岛屿</text><text x="20" y="56" class="c-isle__sub">WINTER\'S ISLAND · 面积：无限</text></g>')
-    # 纸纹
-    a(f'<rect width="{W}" height="{H}" filter="url(#isle-grain)"/>')
+    finishing(a)
+    a('</g>')
     a("</svg>")
     return "\n".join(s) + "\n"
 

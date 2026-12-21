@@ -50,21 +50,41 @@ nav_active: notes
   </div>
   {%- endif %}
   <div class="c-isle__frame">
-    <div class="c-isle__scroll" id="isle-scroll">
+    <div class="c-isle__tools" id="isle-tools" role="group" aria-label="逛岛" hidden>
+      <label class="c-isle__pick">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>
+        <select id="isle-find" aria-label="按区域找住户">
+          <option value="">去谁家</option>
+          {%- for z in site.data.island.zones -%}
+          {%- assign zr = shown | where: "zone", z.key -%}
+          {%- if zr.size > 0 %}
+          <optgroup label="{{ z.name | escape }}">
+            {%- for r in zr %}<option value="{{ r.id }}">{{ r.name | escape }} · {{ r.home | escape }}</option>{% endfor %}
+          </optgroup>
+          {%- endif %}
+          {%- endfor %}
+        </select>
+      </label>
+      <button type="button" id="isle-fit" aria-pressed="false">全岛</button>
+      <button type="button" id="isle-night" aria-pressed="false">夜游</button>
+      <button type="button" id="isle-minus" aria-label="缩小地图">−</button>
+      <button type="button" id="isle-plus" aria-label="放大地图">＋</button>
+    </div>
+    <div class="c-isle__scroll" id="isle-scroll" tabindex="0" role="region" aria-label="冬的岛屿地图">
     <div class="c-isle__map" id="isle-map">
       {% include island-map.html %}
       {%- for r in shown -%}
       {%- assign pal = site.data.au_palettes[r.series] %}{% if pal == nil and r.mf %}{% assign pal = site.data.sam_themes | where: "anchor", r.mf | first %}{% endif %}
       <button class="c-isle__house c-isle__house--{{ r.icon }}" type="button" data-isle="{{ r.id }}" aria-expanded="false" aria-controls="isle-{{ r.id }}"
-        style="left: {{ r.x }}%; top: {{ r.y }}%; --flag: {{ pal.accent | default: '#3f9ecb' }};">
-        {% include island-house.html icon=r.icon %}
-        <span class="c-isle__name">{{ r.name }}</span>
+        style="left: {{ r.x }}%; top: {{ r.y }}%; --ibg: {{ pal.bg | default: '#244368' }}; --itxt: {{ pal.text | default: '#ffedce' }}; --imut: {{ pal.muted | default: '#e68965' }}; --flag: {{ pal.accent | default: '#3f9ecb' }};">
+        {% include island-house.html icon=r.icon resident=r.id %}
+        <span class="c-isle__name">{{ r.name | escape }}</span>
       </button>
       {%- endfor %}
     </div>
     </div>
   </div>
-  <p class="c-isle__hint">← 岛太大了，左右划着看 →</p>
+  <p class="c-isle__hint" id="isle-hint">拖动地图逛一逛，点房子拜访岛民</p>
 
   <div class="c-isle__cards" id="isle-cards">
     <article class="c-isle__card c-isle__card--intro" id="isle-intro">
@@ -75,7 +95,7 @@ nav_active: notes
     </article>
     {%- for r in shown -%}
     {%- assign pal = site.data.au_palettes[r.series] %}{% if pal == nil and r.mf %}{% assign pal = site.data.sam_themes | where: "anchor", r.mf | first %}{% endif %}
-    <article class="c-isle__card" id="isle-{{ r.id }}" data-isle-card="{{ r.id }}" hidden style="--flag: {{ pal.accent | default: '#3f9ecb' }};">
+    <article class="c-isle__card" tabindex="-1" id="isle-{{ r.id }}" data-isle-card="{{ r.id }}" hidden style="--flag: {{ pal.accent | default: '#3f9ecb' }};">
       {%- if pal %}
       <i class="c-isle__band" aria-hidden="true"><b style="background: {{ pal.bg }}"></b><b style="background: {{ pal.accent }}"></b><b style="background: {{ pal.text }}"></b><b style="background: {{ pal.muted }}"></b></i>
       {%- endif %}
@@ -92,6 +112,8 @@ nav_active: notes
     </article>
     {%- endfor %}
   </div>
+
+  <button type="button" id="isle-return" hidden>↑ 回到地图</button>
 
   {%- assign isle_days = site.parallel | where: "kind", "island" | sort: "date" | reverse -%}
   {%- if isle_days.size > 0 %}
@@ -128,52 +150,127 @@ nav_active: notes
 
 <script>
 (function () {
+  'use strict';
+  var byId = function (id) { return document.getElementById('isle-' + id); };
+  var sc = byId('scroll'), map = byId('map'), find = byId('find');
+  var fit = byId('fit'), night = byId('night'), minus = byId('minus'), plus = byId('plus');
   var cards = document.querySelectorAll('[data-isle-card]');
-  var intro = document.getElementById('isle-intro');
   var btns = document.querySelectorAll('[data-isle]');
-  function show(id, scroll) {
-    var hit = false;
-    cards.forEach(function (c) { var on = c.getAttribute('data-isle-card') === id; c.hidden = !on; if (on) hit = true; });
-    intro.hidden = hit;
-    btns.forEach(function (b) { var on = b.getAttribute('data-isle') === id; b.classList.toggle('is-on', on); b.setAttribute('aria-expanded', String(on)); });
-    if (hit && scroll) {
-      var card = document.getElementById('isle-' + id);
-      if (card) {
-        var rect = card.getBoundingClientRect();
-        if (rect.top < 0 || rect.top > window.innerHeight * .7) {
-          card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        }
-      }
-    }
-    return hit;
+  var houses = new Map();
+  sc.querySelectorAll('[data-isle]').forEach(function (b) { houses.set(b.dataset.isle, b); });
+  var widths = [0, 1360, 1760, 2240, 2880], zoom = 1, active = '';
+  var reading = false, last = 1, saved = [.53, .5], help = byId('hint');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function point(id) {
+    var b = houses.get(id);
+    return b ? [parseFloat(b.style.left)/100, parseFloat(b.style.top)/100] : [.53, .5];
   }
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-isle');
-      if (b.classList.contains('is-on')) { show('', false); try { history.replaceState(null, '', location.pathname); } catch (e) {} return; }
-      if (show(id, true)) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+  function middle() {
+    return [(sc.scrollLeft + sc.clientWidth/2) / map.offsetWidth,
+            (sc.scrollTop + sc.clientHeight/2) / map.offsetHeight];
+  }
+  function center(p) {
+    sc.scrollLeft = p[0]*map.offsetWidth - sc.clientWidth/2;
+    sc.scrollTop = p[1]*map.offsetHeight - sc.clientHeight/2;
+  }
+  function setZoom(level, p) {
+    if (!level && zoom) { last = zoom; saved = middle(); }
+    zoom = level;
+    sc.classList.toggle('is-wide', zoom === 0);
+    map.style.width = zoom ? widths[zoom] + 'px' : '100%';
+    fit.setAttribute('aria-pressed', String(!zoom));
+    minus.disabled = !zoom;
+    plus.disabled = zoom === widths.length - 1;
+    help.textContent = zoom ? '拖动地图逛一逛，点房子拜访岛民' : '点地图放大这一带，或再点「全岛」回到原处';
+    center(p);
+  }
+  function reveal(el, block) {
+    el.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth', block: block});
+  }
+  function select(id) {
+    active = houses.has(id) ? id : '';
+    find.value = active;
+    byId('intro').hidden = !!active;
+    byId('return').hidden = !active;
+    cards.forEach(function(c){ c.hidden = c.dataset.isleCard !== active; });
+    btns.forEach(function(b){
+      var on = b.dataset.isle === active;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-expanded', String(on));
+    });
+  }
+  function visit(id, read) {
+    select(id);
+    reading = read && !!active;
+    if (active) setZoom(zoom || last, point(active));
+    try { history.replaceState(history.state, '', location.pathname + location.search + (active ? '#' + active : '')); } catch(e) {}
+    if (active && read) {
+      var card = byId(active);
+      card.focus({preventScroll:true});
+      reveal(card, 'start');
+    } else if (!read) reveal(byId('tools'), 'start');
+  }
+  function follow() {
+    reading = false;
+    select(location.hash.slice(1));
+    setZoom(zoom || last, point(active));
+    if (active) reveal(byId('tools'), 'start');
+  }
+  function back() {
+    reading = false;
+    if (active) {
+      setZoom(zoom || last, point(active));
+      houses.get(active).focus({preventScroll:true});
+    }
+    reveal(byId('tools'), 'start');
+  }
+  btns.forEach(function(b) {
+    b.addEventListener('click', function(e) {
+      if (dragged && e.detail && sc.contains(b)) return;
+      var id = b.dataset.isle;
+      // 全景下房子很小，第一次点只放大。键盘仍能直接打开。
+      if (!zoom && sc.contains(b) && e.detail) return;
+      if (sc.contains(b) && active === id && reading) visit('', true);
+      else visit(id, true);
     });
   });
-  // 窄屏上图比屏幕宽：一进来先把小镇（或网址里点名的那一户）挪到中间
-  var sc = document.getElementById('isle-scroll');
-  function centerOn(id) {
-    if (!sc || sc.scrollWidth <= sc.clientWidth + 2) return;
-    var el = Array.prototype.find.call(sc.querySelectorAll('.c-isle__house'), function (house) { return house.getAttribute('data-isle') === id; });
-    var x = el ? el.offsetLeft : sc.scrollWidth * 0.53;
-    var y = el ? el.offsetTop : sc.scrollHeight * 0.5;
-    sc.scrollLeft = Math.max(0, x - sc.clientWidth / 2);
-    sc.scrollTop = Math.max(0, y - sc.clientHeight / 2);
-  }
-  var h = (location.hash || '').slice(1);
-  centerOn(h);
-  if (h) show(h, false);
-  window.addEventListener('hashchange', function () {
-    var id = (location.hash || '').slice(1);
-    centerOn(id);
-    show(id, false);
+  find.addEventListener('change', function(){ visit(find.value, false); });
+  byId('return').addEventListener('click', back);
+  night.addEventListener('click', function(){
+    var on = sc.parentElement.classList.toggle('is-night');
+    night.setAttribute('aria-pressed', String(on));
   });
-  document.querySelectorAll('.c-isle__chip').forEach(function (c) {
-    c.addEventListener('click', function () { centerOn(c.getAttribute('data-isle')); });
+  fit.addEventListener('click', function(){ setZoom(zoom ? 0 : last, saved); });
+  minus.addEventListener('click', function(){ if (zoom) setZoom(zoom-1,middle()); });
+  plus.addEventListener('click', function(){ if (!plus.disabled) setZoom(zoom+1,zoom ? middle() : saved); });
+  map.addEventListener('click', function(e) {
+    if (zoom || !e.detail || dragged) return;
+    var r = map.getBoundingClientRect();
+    setZoom(last, [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]);
   });
+  // 触屏保留原生惯性和浏览器双指缩放。鼠标从屋顶或空地都可以拖动。
+  var down, dragged = false;
+  sc.addEventListener('pointerdown', function(e) {
+    dragged = false;
+    if (!zoom || e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop];
+  });
+  sc.addEventListener('pointermove', function(e) {
+    if (!down || !e.buttons || e.pointerType !== 'mouse') return;
+    var x = e.clientX - down[0], y = e.clientY - down[1];
+    if (!dragged && Math.abs(x)+Math.abs(y) < 5) return;
+    if (!dragged) { dragged = true; sc.setPointerCapture(e.pointerId); }
+    sc.scrollLeft = down[2]-x;
+    sc.scrollTop = down[3]-y;
+  });
+  function release() { down = null; }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
+  byId('tools').hidden = false;
+  follow();
+  window.addEventListener('hashchange', follow);
+  window.addEventListener('pageshow',function(e){ if (e.persisted) find.value = active; });
 })();
 </script>
