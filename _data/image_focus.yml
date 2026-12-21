@@ -316,6 +316,17 @@
   card: "50% 0%"
   banner: "50% 15%"
   banner_m: "50% 0%"
+"in-plain-sight.jpg":
+  x: 53.2
+  y: 22.2
+  w: 1280
+  h: 720
+  score: 0.93
+  fs: 21.4
+  sq: "57% 50%"
+  card: "82% 50%"
+  banner: "50% 0%"
+  banner_m: "71% 50%"
 "isaac-reply-1.png":
   x: 10.9
   y: 9.6
