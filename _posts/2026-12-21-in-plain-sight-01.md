@@ -26,6 +26,7 @@ tags:
 二〇一七年春天的一个星期四，你在刷牙的时候，终于想好了该怎么回答 Clark 昨天问你的那个问题。
 
 “If you could meet anyone in the world, living or dead, who would it be?”
+{: .ips-c}
 
 昨天他在办公室试着念了一遍下次口语课的题目，你立刻转过身，把校服后面那两行字指给他看。
 
@@ -36,10 +37,12 @@ tags:
 你上初中时喜欢上了他，后来才知道他已经去世了。到了高中，干脆把他的名字写上了校服。
 
 “I wish you’d gotten to meet him.”
+{: .ips-c}
 
 Clark 说完，又问了一句。
 
 “What would you say to him?”
+{: .ips-c}
 
 你当时居然没答上来。
 
@@ -72,6 +75,7 @@ Clark 说完，又问了一句。
 尤其是你以前给自己编的那些英文台词里，有一句你特别喜欢。
 
 “What took you so long?”
+{: .ips-w}
 
 你打算等他把你抱到安全的地方，搂着他的脖子，很俏皮地来上这么一句。
 
@@ -88,6 +92,7 @@ Clark 说完，又问了一句。
 然后有人喊了你的名字。
 
 “Winter!”
+{: .ips-c}
 
 那一声你从来没听过。
 
@@ -104,20 +109,25 @@ Clark 说完，又问了一句。
 你们已经在学校围墙边的梧桐树下了。
 
 “Winter, look at me.”
+{: .ips-c}
 
 你抬起头，那双蓝眼睛正焦急地望着你。他的脸近得你能看清他眉心那道很深的褶子。
 
 “Did the car hit you?”
+{: .ips-c}
 
 你摇头。
 
 “You’re sure?”
+{: .ips-c}
 
 “Uh-huh.”
+{: .ips-w}
 
 你抓着他的肩膀，好不容易才又挤出一句。
 
 “You got here so fast.”
+{: .ips-w}
 
 他闭了一下眼睛，低下头来，长长地呼出一口气。
 
@@ -132,26 +142,34 @@ Clark 说完，又问了一句。
 而他身后那条鲜红的披风，正挂在学校门口的不锈钢伸缩门上。
 
 “Clark,” 你赶紧凑到他耳边，“the whole school can see you.”
+{: .ips-w}
 
 “I know.”
+{: .ips-c}
 
 “Even Mr. Yang. Look, he’s coming over. You could’ve taken me around the corner or something.”
+{: .ips-w}
 
 “I was going to.”
+{: .ips-c}
 
 “Then why didn’t you?”
+{: .ips-w}
 
 他低头看了看你攥着他披风的手。
 
 “You were shaking. I wanted to get your feet on the ground.”
+{: .ips-c}
 
 你也低头看了一眼。
 
 “My feet are still about three feet off the ground.”
+{: .ips-w}
 
 他顺着你的目光看下去。
 
 “Well,” 他轻声说，“I’m having a little trouble letting go.”
+{: .ips-c}
 
 你忽然安静了。
 
@@ -160,30 +178,38 @@ Clark 说完，又问了一句。
 可贴在你脸颊底下的那颗心跳得好快。
 
 “Clark, you yelled my name.”
+{: .ips-w}
 
 他也往鸡蛋饼摊那边看了一眼。
 
 “I know.”
+{: .ips-c}
 
 “What if they figure it out?”
+{: .ips-w}
 
 “Winter, I saw that car coming. I didn’t even think about it.”
+{: .ips-c}
 
 他看着你，又说了一遍。
 
 “I didn’t think about it at all.”
+{: .ips-c}
 
 你一直知道他有多小心。高二那年，连窗台上的半个鞋印他都记得擦干净。
 
 你抓着他肩膀的手一松，眼泪突然就掉了下来。
 
 “God, I was so scared.”
+{: .ips-w}
 
 “So was I.”
+{: .ips-c}
 
 杨老师终于跑到了跟前。Clark 扶着你站稳，你听见他又小声说了一句。
 
 “I still am.”
+{: .ips-c}
 
 ### 04
 
@@ -242,6 +268,7 @@ Clark 说完，又问了一句。
 Clark 把点名册搁在讲台上，低头挽了两折衬衫袖子，露出你今天早上仔仔细细研究过的那两条小臂。
 
 “Yeah,” 他说，“I heard.”
+{: .ips-c}
 
 你趴在桌上，把脸埋进臂弯里。
 
@@ -262,22 +289,27 @@ Clark 仰着头看了那张照片好一会儿。
 屏幕上，Paul Walker 的 P 和 W，各有他半个脑袋那么大。
 
 “Is that you, Winter?”
+{: .ips-c}
 
 班里几十颗脑袋齐刷刷转了过来。
 
 你咬着嘴唇，慢慢点了一下头。
 
 “Yes, Mr. Kent.”
+{: .ips-w}
 
 “Are you all right?”
+{: .ips-c}
 
 “I’m fine, thank you.”
+{: .ips-w}
 
 坐在后排的男生极其响亮地替你补了一句，“And you?”
 
 连 Clark 都笑出了声。
 
 “Much better now. Thank you for asking.”
+{: .ips-c}
 
 他看着你说完了这句话。
 
@@ -300,6 +332,7 @@ Clark 仰着头看了那张照片好一会儿。
 Clark 转身在黑板上写下了这句话，顺手给 did 画了条横线。
 
 “Excellent question.”
+{: .ips-c}
 
 他就这么把它变成了一道间接引语的改写题。
 

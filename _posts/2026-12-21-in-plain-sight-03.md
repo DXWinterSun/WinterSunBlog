@@ -72,24 +72,30 @@ tags:
 他也没动。
 
 “Winter?”
+{: .ips-c}
 
 你伸手从他那摞讲义最上面抽了一张，盖在自己脸上。
 
 “Oh, dear.”
+{: .ips-c}
 
 他把剩下的搁在了窗台上。
 
 “Which one was it this time?”
+{: .ips-c}
 
 “English.”
+{: .ips-w}
 
 你听见讲义被他胳膊肘碰了一下，哗啦一声，滑下去好几张。
 
 你把脸上那张拿下来。
 
 “See? Even you.”
+{: .ips-w}
 
 “I’m sorry. I was expecting math.”
+{: .ips-c}
 
 本来还能忍的。
 
@@ -98,8 +104,10 @@ tags:
 你眼泪一下子就掉下来了。
 
 “Oh, no. Hey, I’m sorry. I shouldn’t have said that.”
+{: .ips-c}
 
 “No, it’s fine. Math was awful, too.”
+{: .ips-w}
 
 他蹲在那里，一时没接上话。
 
@@ -116,16 +124,21 @@ tags:
 说到这里，他终于找到了插话的机会。
 
 “Hang on. I thought you got to keep the job as long as you stayed in the top ten.”
+{: .ips-c}
 
 “Exactly.”
+{: .ips-w}
 
 “You think ten people did better than you?”
+{: .ips-c}
 
 “I don’t know, Clark. There are a lot of very smart people in my class.”
+{: .ips-w}
 
 他点点头。这些人他教过。
 
 “And I really like being the English class representative.”
+{: .ips-w}
 
 最后几个词说得稀里糊涂。你抽了第三张纸巾。
 
@@ -138,44 +151,55 @@ tags:
 你才不想把最后这两个月让给别人。
 
 “Besides,” 你吸了吸鼻子，“if I can’t even do well in English, what am I supposed to do about all the other subjects?”
+{: .ips-w}
 
 Clark 把那包纸巾整个递给了你。
 
 “Is that what you were counting on? Making up for the others?”
+{: .ips-c}
 
 你点头。
 
 “I was hoping I could come in here today and tell you I did really well.”
+{: .ips-w}
 
 这句说出来，连你自己都有点意外。
 
 他坐在对面，等你擦完眼泪。
 
 “I’d have liked that.”
+{: .ips-c}
 
 你低头把纸巾叠成一个很小的方块。
 
 “How far off were you?”
+{: .ips-c}
 
 “I wanted at least a hundred and forty.”
+{: .ips-w}
 
 “And you got…?”
+{: .ips-c}
 
 “A hundred and thirty-nine.”
+{: .ips-w}
 
 他等了一会儿。
 
 你也等了一会儿。
 
 “Out of?”
+{: .ips-c}
 
 “A hundred and fifty.”
+{: .ips-w}
 
 走廊上有人拖着一张课桌走过，桌腿一路刮着水泥地，刺耳得要命。
 
 等那声音终于过去，Clark 才开口。
 
 “Winter, I need you to know that about five minutes ago I was trying to remember how to say ‘You can always take the exam again’ in Chinese.”
+{: .ips-c}
 
 ### 03
 
@@ -200,6 +224,7 @@ Clark 把那包纸巾整个递给了你。
 Clark 听不懂这么快的中文，在旁边轻轻碰了一下你的卷子。
 
 “Well?”
+{: .ips-c}
 
 你没理他。
 
@@ -222,70 +247,92 @@ Clark 陪你走到楼梯口的时候，你已经恢复得差不多了。
 他倒是还惦记着。
 
 “Do you still have a job?”
+{: .ips-c}
 
 “Yes.”
+{: .ips-w}
 
 “Congratulations. How many people beat you?”
+{: .ips-c}
 
 你腾出一只手，推了推鼻梁上并不存在的眼镜。
 
 他认出来你在学他，笑着把你怀里快滑出去的几张卷子推了回去。
 
 “How many?”
+{: .ips-c}
 
 “None.”
+{: .ips-w}
 
 “And the next highest score?”
+{: .ips-c}
 
 你很小声地告诉了他。
 
 他停在了楼梯上。
 
 “Eleven points?”
+{: .ips-c}
 
 “Yeah.”
+{: .ips-w}
 
 “So the eleven points you’ve spent the last twenty minutes telling me about…”
+{: .ips-c}
 
 “Clark.”
+{: .ips-w}
 
 “…are also the distance between you and the next person.”
+{: .ips-c}
 
 “I can do the math.”
+{: .ips-w}
 
 他眉毛稍稍一抬。
 
 “Don’t.”
+{: .ips-w}
 
 他把嘴闭上了。
 
 你往下走了两级，终于还是笑出了声。
 
 “Okay, that was pretty funny.”
+{: .ips-w}
 
 “I didn’t say a word.”
+{: .ips-c}
 
 “You were going to.”
+{: .ips-w}
 
 “I was.”
+{: .ips-c}
 
 ***
 
 快到教室的时候，他忽然叫住你。
 
 “Winter, could you do me a favor?”
+{: .ips-c}
 
 “Sure.”
+{: .ips-w}
 
 “Would you mind coming out of the office again?”
+{: .ips-c}
 
 你回头看了一眼。走廊挺长的。
 
 “All the way back?”
+{: .ips-w}
 
 他环顾了一下，指了指你身旁空着的那间教室。
 
 “This one’ll do.”
+{: .ips-c}
 
 你抱着卷子走了进去。
 
@@ -298,6 +345,7 @@ Clark 陪你走到楼梯口的时候，你已经恢复得差不多了。
 他正巧从门口经过，看见你，往旁边侧了侧身。
 
 “Hi, Winter. How’d your English exam go?”
+{: .ips-c}
 
 你一下子就明白了。
 
@@ -306,24 +354,31 @@ Clark 陪你走到楼梯口的时候，你已经恢复得差不多了。
 你在门口站了几秒钟，把怀里那摞答题卡抱紧了一点。
 
 “Clark, I did really well.”
+{: .ips-w}
 
 他的眼睛弯了起来。
 
 “Yeah? Tell me.”
+{: .ips-c}
 
 “I got a hundred and thirty-nine. Highest in my class.”
+{: .ips-w}
 
 “Wow.”
+{: .ips-c}
 
 “And it was a really, really hard test.”
+{: .ips-w}
 
 “So I’ve heard.”
+{: .ips-c}
 
 你笑了。
 
 他把空着的那只手举了起来。你伸手和他击了个掌。
 
 “I’m proud of you, Winter.”
+{: .ips-c}
 
 这一句你早上也给自己编过。
 

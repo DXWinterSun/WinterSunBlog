@@ -59,6 +59,7 @@ layout: home
           </div>
         </div>
         {% endif %}
+        {% if page.series == "In Plain Sight" %}{% include in-plain-sight-speakers.html %}{% endif %}
       </header>
       {{page.content | markdownify}}
 

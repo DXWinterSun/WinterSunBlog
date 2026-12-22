@@ -94,6 +94,7 @@ tags:
 你试着很小声地叫了一声。
 
 “Clark?”
+{: .ips-w}
 
 他转过头来。
 
@@ -110,6 +111,7 @@ tags:
 早上他抱你的时候，你还可以归咎于那辆车。眼下这条路上连辆自行车都没有。
 
 “Sorry,” 你赶紧说，“I thought you were—”
+{: .ips-w}
 
 完了。
 
@@ -118,10 +120,12 @@ tags:
 Clark 等了一会儿。
 
 “Somebody else?”
+{: .ips-c}
 
 你把额头抵在他胸口，实在没忍住，笑了出来。
 
 “No. It’s always you.”
+{: .ips-w}
 
 说完你就闭上了嘴。
 
@@ -136,88 +140,114 @@ Clark 等了一会儿。
 你抬起头。
 
 “Are you okay now?”
+{: .ips-w}
 
 他似乎没听明白。
 
 “Me?”
+{: .ips-c}
 
 “Yeah. You said you were still scared. And then Mr. Yang came over, and I never got to ask you.”
+{: .ips-w}
 
 他垂眼看着你。
 
 从教学楼里跑出来几个男生，拖着长音喊楼上的人把篮球扔下来。你等着那只球砰砰砰地弹远，才听见 Clark 开口。
 
 “I went back to that corner this afternoon.”
+{: .ips-c}
 
 “What for?”
+{: .ips-w}
 
 “I wanted to see where the car came from.”
+{: .ips-c}
 
 “Did you figure it out?”
+{: .ips-w}
 
 “Yeah.”
+{: .ips-c}
 
 他停了一下。
 
 “Then I stood there for twenty minutes watching kids cross the street.”
+{: .ips-c}
 
 你能想象那个画面。一个戴眼镜的高个子外国男人站在鸡蛋饼摊旁边，绿灯亮了又灭，旁边的人换了一拨又一拨。
 
 “Did you help anybody across?”
+{: .ips-w}
 
 “One lady.”
+{: .ips-c}
 
 你笑了。
 
 “She took my arm,” 他替自己解释，“I was going that way anyway.”
+{: .ips-c}
 
 “Were you?”
+{: .ips-w}
 
 “No.”
+{: .ips-c}
 
 你又笑了两声，眼睛却有点酸。
 
 “Is that why you’re here?”
+{: .ips-w}
 
 他点点头。
 
 “I wanted to see you walk.”
+{: .ips-c}
 
 你低头看了看自己的两条腿。
 
 “You saw me walk into class.”
+{: .ips-w}
 
 “I know. I thought that would do it.”
+{: .ips-c}
 
 “And?”
+{: .ips-w}
 
 他摊开一只手，低头看了看自己这一身。
 
 “Here I am.”
+{: .ips-c}
 
 ### 04
 
 你从他怀里退出来，往洗手间的方向走了十来步。
 
 “Where are you going?”
+{: .ips-c}
 
 “Hang on.”
+{: .ips-w}
 
 你转过身，把敞着的校服拉链一直拉到下巴底下，双手插兜，规规矩矩朝他走了过去。
 
 走到他面前，立定。
 
 “Better?”
+{: .ips-w}
 
 他嘴角终于弯了起来。
 
 “A little.”
+{: .ips-c}
 
 你又往回走。这次走到半路，你倒退着问他。
 
 “Would it help if I did something a little more impressive?”
+{: .ips-w}
 
 “Winter, please don’t—”
+{: .ips-c}
 
 你原地蹦了两下。
 
@@ -228,20 +258,25 @@ Clark 等了一会儿。
 教学楼外面顿时全是往回跑的人。你也条件反射地跟着跑了几步，想起什么，又转过身来。
 
 “Clark!”
+{: .ips-w}
 
 他还站在树底下。
 
 “I’m really glad you came.”
+{: .ips-w}
 
 从前你在脑子里演到这里，他就该低头笑一笑，说一句你给他想好的台词了。
 
 今天你特意等了等。
 
 “I’m glad you called my name,” 他说。
+{: .ips-c}
 
 “Why?”
+{: .ips-w}
 
 “I was about to leave. I thought you hadn’t seen me.”
+{: .ips-c}
 
 你望着他，忽然有点替自己委屈。
 
@@ -250,6 +285,7 @@ Clark 等了一会儿。
 你每次走到这里，都要往那棵树底下看一眼。都看了快三年了。
 
 “I always look.”
+{: .ips-w}
 
 楼上有人从窗户里探出半个身子。
 

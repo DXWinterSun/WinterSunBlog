@@ -1,0 +1,73 @@
+{% comment %}
+For In Plain Sight only. Put {: .ips-w} or {: .ips-c} immediately beneath
+a spoken paragraph in Markdown. No automatic alternation. The initials live
+in the existing 2em first-line indent, outside the text and selection.
+{% endcomment %}
+<style>
+  article[data-series="In Plain Sight"] {
+    --ips-w: #a35159;
+    --ips-c: #38658a;
+    --ips-w: color-mix(in srgb, #da7378 65%, var(--c-ink));
+    --ips-c: color-mix(in srgb, #5799ca 60%, var(--c-ink));
+  }
+  .ips-key { display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:0 1.1em; margin:12px auto 0; font:normal 13px/1.5 Georgia, "Noto Serif SC", serif;
+    letter-spacing:.01em; text-transform:none; color:var(--c-ink-soft); }
+  .ips-key span { white-space:nowrap; }
+  .ips-key b { font-size:.9em; font-weight:600; margin-right:.28em; }
+  .ips-key .ips-w { color:var(--ips-w); }
+  .ips-key .ips-c { color:var(--ips-c); }
+  .ips-switch { display:inline-flex; align-items:center; gap:.55em; min-height:44px;
+    background:transparent; border:0; color:inherit; font:inherit; padding:0 .25em;
+    letter-spacing:.04em; cursor:pointer; }
+  .ips-switch[hidden] { display:none; }
+  .ips-switch:focus-visible { outline:2px solid var(--c-accent); outline-offset:2px; }
+  .ips-switch i { display:inline-block; width:28px; height:16px; border-radius:12px;
+    box-sizing:border-box; padding:3px; background:var(--c-muted); }
+  .ips-switch i::after { content:""; display:block; width:10px; height:10px;
+    background:var(--c-paper); border-radius:50%; }
+  .ips-switch[aria-checked="true"] i { background:var(--ips-c); }
+  .ips-switch[aria-checked="true"] i::after { transform:translateX(12px); }
+  .ips-off .ips-key span { opacity:.56; }
+  .c-wrap-content > p.ips-w, .c-wrap-content > p.ips-c { position:relative; }
+  .c-wrap-content > p.ips-w::before, .c-wrap-content > p.ips-c::before {
+    position:absolute; left:0; top:0; width:2em; line-height:inherit;
+    text-align:center; text-indent:0; font-family:Georgia,"Times New Roman",serif;
+    font-weight:600; font-style:normal; transform:scale(.65);
+    pointer-events:none; user-select:none; -webkit-user-select:none;
+  }
+  .c-wrap-content > p.ips-w::before { content:"W"; content:"W" / "Winter"; color:var(--ips-w); }
+  .c-wrap-content > p.ips-c::before { content:"C"; content:"C" / "Clark"; color:var(--ips-c); }
+  .ips-off .c-wrap-content > p.ips-w::before, .ips-off .c-wrap-content > p.ips-c::before { display:none; }
+  @media print { .ips-switch { display:none; } }
+</style>
+<div class="ips-key">
+  <button class="ips-switch" type="button" role="switch" aria-checked="true" hidden><i aria-hidden="true"></i>对白标记</button>
+  <span><b class="ips-w">W</b> Winter</span>
+  <span><b class="ips-c">C</b> Clark</span>
+</div>
+<script>
+(function () {
+  var article = document.currentScript.closest('article');
+  var toggle = article.querySelector('.ips-switch');
+  var key = 'wiw-in-plain-sight-speakers';
+  function show(on) {
+    article.classList.toggle('ips-off', !on);
+    toggle.setAttribute('aria-checked', String(on));
+  }
+  function restore() {
+    try { show(localStorage.getItem(key) !== 'off'); } catch (_) {}
+  }
+  restore();
+  toggle.hidden = false;
+  toggle.addEventListener('click', function () {
+    var on = toggle.getAttribute('aria-checked') !== 'true';
+    show(on);
+    try { localStorage.setItem(key, on ? 'on' : 'off'); } catch (_) {}
+  });
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', function (e) {
+    if (e.key === key || e.key === null) restore();
+  });
+})();
+</script>
