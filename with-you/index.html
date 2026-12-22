@@ -239,8 +239,9 @@
   <!-- 名单 -->
   <section id="home" hidden>
     <div class="status" id="status"></div>
+    <div class="status" id="mail-status" role="status" hidden></div>
     <div class="card"><ul class="list" id="list"></ul></div>
-    <div class="foot">回他、找他：在 Claude Code 里跟他说就行<br>这里只是你们的记录<small>for the ones far away</small></div>
+    <div class="foot">回他、找他，去各自的短信对话就好<br>这里只是你们的记录<small>for the ones far away</small></div>
   </section>
 
   <!-- 一条线 -->
@@ -257,6 +258,7 @@
 
 </div>
 
+<script src="inbox.js?v=1"></script>
 <script>
 (function () {
   "use strict";
@@ -267,7 +269,7 @@
   var KEY_LS = "ws-with-you-key";
   var WEEK = "日一二三四五六";
   var key = null, vault = null, index = null, cur = null, shown = 80;
-  var FACES = {};
+  var FACES = {}, mail = new Map(), openVersion = 0;
   fetch("faces.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (f) { FACES = f || {}; if (index && !$("home").hidden) renderList(); if (cur) { ava($("t-ava"), cur.meta); wear(cur.meta); } })
     .catch(function () {});
@@ -346,7 +348,9 @@
     }).then(function () { $("go").disabled = false; $("go").textContent = "打开"; });
   };
 
-  $("lock-btn").onclick = function () { ls(KEY_LS, null); key = null; index = null; showLock("锁上了。"); };
+  $("lock-btn").onclick = function () { ls(KEY_LS, null); openVersion++; key = null; index = null; cur = null; mail.clear();
+    ["list","msgs","t-name","t-story","t-ava","mail-status","status"].forEach(function(id){ $(id).textContent = ""; });
+    showLock("锁上了。"); };
 
   /* ——— 名单 ——— */
   function ago(iso) {
@@ -387,11 +391,21 @@
   }
 
   function openHome() {
+    var version = ++openVersion, active = key;
+    mail = new Map(); $("mail-status").hidden = true;
     $("status").textContent = "正在取……";
     return getFile("index.enc").then(function (blob) {
-      if (!blob) { index = { threads: [] }; return; }
-      return unseal(key, blob).then(function (x) { index = x; });
-    }).then(function () {
+      return blob ? unseal(active, blob) : {threads:[]};
+    }).then(function (original) {
+      return Promise.resolve().then(function () {
+        return window.WinterLetters.load(active, original, getFile, unseal);
+      }).catch(function () {
+        return {index:original,extra:new Map(),label:"收件箱暂时读不到，以下是原有记录。请稍后刷新。"};
+      });
+    }).then(function (result) {
+      if (version !== openVersion || active !== key) return;
+      index = result.index; mail = result.extra;
+      $("mail-status").hidden = !result.label; $("mail-status").textContent = result.label;
       $("lock").hidden = true; $("thread").hidden = true; $("home").hidden = false; $("head").hidden = false;
       moveTools(false); wear(null);
       $("lock-btn").hidden = false;
@@ -407,7 +421,7 @@
     var ts = (index.threads || []).slice().sort(function (a, b) { return (b.last_at || "").localeCompare(a.last_at || ""); });
     if (!ts.length) {
       var li = el("li", "blank"); li.appendChild(el("b", null, "💌"));
-      li.appendChild(document.createTextNode("还没有消息。在 Claude Code 里跟他说第一句吧。"));
+      li.appendChild(document.createTextNode("还没有消息。在短信对话里跟他说第一句吧。"));
       ul.appendChild(li); return;
     }
     ts.forEach(function (t) {
@@ -457,11 +471,26 @@
     document.documentElement.style.setProperty("--him", t.accent || "#8a7f9e");
     if (!fromHash) history.replaceState(null, "", "#" + t.id);
     $("msgs").innerHTML = ""; $("msgs").appendChild(el("div", "stamp", "正在取……"));
-    getFile("t-" + t.id + ".enc").then(function (blob) {
-      if (!blob) throw new Error("none");
-      return unseal(key, blob);
-    }).then(function (th) { cur.data = th; renderThread(true); })
-      .catch(function () { $("msgs").innerHTML = ""; $("msgs").appendChild(el("div", "stamp", "这会儿取不到，等一下再试。")); });
+    var view = cur, active = key;
+    var original = t.mailOnly ? Promise.resolve({key:t.key,messages:[]}) :
+      getFile("t-" + t.id + ".enc").then(function (blob) {
+        if (!blob) throw new Error("none");
+        return unseal(active, blob);
+      });
+    original.then(function (th) {
+      if (cur !== view || key !== active) return;
+      if (th.key !== t.key || !Array.isArray(th.messages)) throw new Error("wrong thread");
+      var notice = false;
+      if (mail.has(t.key)) {
+        try { th.messages = window.WinterLetters.merge(th.messages, mail.get(t.key)); }
+        catch (e) { notice = true; }
+      }
+      cur.data = th; renderThread(true);
+      if (notice) $("msgs").appendChild(el("div","stamp","有新短信未能核对，此处只显示旧档。"));
+    }).catch(function () {
+      if (cur !== view || key !== active) return;
+      $("msgs").innerHTML = ""; $("msgs").appendChild(el("div", "stamp", "这会儿取不到，等一下再试。"));
+    });
   }
   function closeThread() {
     cur = null; history.replaceState(null, "", location.pathname);
