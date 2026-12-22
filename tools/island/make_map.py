@@ -218,16 +218,16 @@ def landmarks(a):
     at("johnmoon",use("bloom",31,-7,1.1,"#fffdf2"))
     at("silk",use("auto",58,9,1,"#4b5d6a")+'<path d="M48 -7l10 -4 8 1" stroke="#fff" stroke-width="3"/>')
     at("robert",'<g stroke="#846145" fill="none"><path d="M-30 5v-38m-6 5h12M-51 62V29m-6 5h12M-59 111V78m-6 5h12" stroke-width="2.4"/><path d="M0 -26Q-20 -17 -30 -29Q-30 25 -51 34Q-47 78 -59 83"/></g>')
-    at("greaves",'<path d="M23 -8V-37" stroke="#594e47" stroke-width="2"/><rect x="14" y="-41" width="18" height="13" fill="#f9faf7" stroke="#4c6886"/><path d="M18 -29l3 9h5l3 -9" fill="none" stroke="white" stroke-width="2"/><ellipse cx="23" cy="-29" rx="7" ry="1.7" fill="#c44d40"/>')
+    at("greaves",'<g transform="translate(13 -4)"><path d="M23 -8V-37" stroke="#594e47" stroke-width="2"/><rect x="14" y="-41" width="18" height="13" fill="#f9faf7" stroke="#4c6886"/><path d="M18 -29l3 9h5l3 -9" fill="none" stroke="white" stroke-width="2"/><ellipse cx="23" cy="-29" rx="7" ry="1.7" fill="#c44d40"/></g>')
     a('''<g transform="translate(590 401)"><circle r="10" fill="white" stroke="#86abcd"/><circle cy="-14" r="7" fill="white" stroke="#86abcd"/><path d="M-8 -8H6L9 0" stroke="#d35e53" fill="none" stroke-width="4"/><path d="M-9 -20H9M-4 -21V-26H4V-21" stroke="#30455b" stroke-width="3"/><circle cx="-3" cy="-15" r="1"/><circle cx="3" cy="-15" r="1"/><path d="M0 -13H7" stroke="#dc8443" stroke-width="2"/></g>''')
-    at("sambell",'<path d="M-49 -26v23" stroke="#775546" stroke-width="3"/><rect x="-66" y="-31" width="35" height="13" rx="2" fill="#935e44" stroke="#573f38"/><text x="-48" y="-22" fill="#fff5d1" font-family="Georgia,serif" font-size="9" text-anchor="middle">Sarang</text>')
+    at("sambell",'<g id="wi-sarang"><path d="M-49 -26v23" stroke="#775546" stroke-width="3"/><rect x="-66" y="-31" width="35" height="13" rx="2" fill="#935e44" stroke="#573f38"/><text x="-48" y="-22" fill="#fff5d1" font-family="Georgia,serif" font-size="9" text-anchor="middle">Sarang</text></g>')
     # 高地的机场与雨巷
     a('''<g transform="translate(1316 380) rotate(-8)"><rect x="-79" y="-13" width="158" height="26" rx="4" fill="#869097" stroke="#fffce8" stroke-width="2"/>
     <path d="M-74 0H74" stroke="white" stroke-width="2" stroke-dasharray="10 6"/><path d="M-69 -9V9M69 -9V9" stroke="#eee" stroke-width="5" stroke-dasharray="1 2"/>
     <g transform="translate(10 0) rotate(15)" fill="#e6ebee" stroke="#3e566a" stroke-width="1.5">
     <path d="M-7 0Q-5 -32 2 -32L7 -30L7 -4L25 -2V-10L30 -12L31 0L30 12L25 10V2L7 4L7 30L2 32Q-5 32 -7 0"/><path d="M-22 -4Q-2 -8 30 0Q-3 8 -22 4Z"/><ellipse rx="6" ry="3" fill="#516e81"/><path d="M-24 -11V11" stroke-width="3"/></g>
     <path d="M80 -3V-31" stroke="#7d685e" stroke-width="2"/><path d="M80 -33L106 -29V-25L80 -21Z" fill="#d56551" stroke="#b95349"/><path d="M86 -32V-22M96 -30V-24" stroke="white" stroke-width="4"/></g>''')
-    at("stoppard",use("post",-30,19,1.05))
+    at("stoppard",use("post",-54,5,1.05))
     a('<path d="M1220 213l-4 10m18 -34 -5 12m17 -32 -5 12m37 -11 -4 11m20 10 -5 14m17 9 -4 11m26 -33 -5 13m-7 26 -4 11m28 -6 -5 14m20 -38 -5 13" fill="none" stroke="#709db7" stroke-width="1.6"/>')
     at("hector",'<path d="M-72 3l20 -33 19 33Z M23 -7l14 -28 16 28Z" fill="#d6a275" stroke="#8d573c" stroke-width="1.6"/><path d="M-60 3l8 -18 5 18ZM31 -7l6 -12 4 12" fill="#854d3e"/>'+use("fire",-30,25,1.15)+use("horse",58,19,.72,"#a76447"))
     at("bronco",use("horse",44,1,.8,"#a86f42")+'<path d="M54 -18l3 -9 -3 -5m2 6 4 -3M51 -18l-2 -9 -5 -3m5 3 2 -4" fill="none" stroke="#724c34" stroke-width="2"/>')
@@ -235,7 +235,7 @@ def landmarks(a):
     at("charley",fence(-50,19,6)+use("horse",-45,-11,.85,"#7d939a"))
     at("qiutu",'<g transform="translate(-36 2)" stroke="#41444b" stroke-width="2.5" fill="none"><circle cx="-8" r="5.8"/><circle cx="10" r="5.8"/><path d="M-8 0L-2 -9H6L10 0L4 -15H9M-10 -10H1"/><rect x="-14" y="-15" width="12" height="7" rx="2" fill="#a67c52"/></g>')
     at("trent",'<g transform="translate(-2 36)"><path d="M-24 -5V-15H2V-23H13L19 -15L24 -12V-4Z" stroke="#39566c" stroke-width="1.6" fill="#75bce3"/><path d="M5 -21H12L17 -15H5Z" fill="#e9f8ff"/><circle cy="-4" cx="-16" r="5" fill="#34495e"/><circle cy="-4" cx="15" r="5" fill="#34495e"/><path d="M-20 -16l5 -5 9 4 -12 -14" stroke="#604f45" fill="#e1604b" stroke-width="2"/></g>')
-    at("jerry",use("auto",-34,18,.77,"#d96e51")+use("auto",0,26,.78,"#679ab4")+use("auto",35,13,.83,"#eca755"))
+    at("jerry",use("auto",-37,25,.77,"#d96e51")+use("auto",0,34,.78,"#679ab4")+use("auto",36,26,.83,"#eca755"))
     at("clay",'<g stroke="#8c4341" fill="#dc6254"><path d="M-34 -12v-23h10v23ZM22 0v-23h10V0Z"/><path d="M-32 -31h6v6h-6ZM24 -19h6v6h-6Z" fill="#ffefc8"/></g>')
     at("francis",'''<g transform="translate(48 -10)" stroke="#527879" stroke-width="1.3">
     <path d="M-19 1V-24L0 -41L19 -24V1Z" fill="#cbefeb" fill-opacity=".87"/>
@@ -252,7 +252,7 @@ def landmarks(a):
     a(deck(648,1007,24,75)+deck(1228,995,16,62))
     a('<path d="M631 1071H687" stroke="#735642" stroke-width="14"/><path d="M632 1071H686" stroke="#d3a372" stroke-width="10"/>')
     at("rob",'''<path d="M-50 -9V-69Q0 -45 73 -83V-12" stroke="#735443" stroke-width="2.5" fill="none"/>
-    <g transform="translate(67 -29) rotate(-8)"><rect x="-27" y="-9" width="54" height="16" rx="2" fill="#965035" stroke="#673928"/><text text-anchor="middle" y="2" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#ffecbb">El Rancho</text></g>''')
+    <g id="wi-rancho" transform="translate(67 -29) rotate(-8)"><rect x="-27" y="-9" width="54" height="16" rx="2" fill="#965035" stroke="#673928"/><text text-anchor="middle" y="2" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#ffecbb">El Rancho</text></g>''')
     for j,c in enumerate(["#ef594f","#ffdb60","#70d5e2","#fffed6"]*3):
         t=j/11
         a(f'<circle cx="{880+123*t:.1f}" cy="{949+48*t-62*t*t:.1f}" r="3.2" fill="{c}" stroke="#966445"/>')
@@ -272,20 +272,27 @@ def finishing(a):
         x,y=rng.randrange(331,1430),rng.randrange(9,163)
         a(use("star",x,y,rng.uniform(.13,.69).__round__(2)))
     a('<path d="M680 935L605 1100H737Z" fill="#ffeda8" opacity=".16"/>')
-    for u,v in [(475,488),(688,647),(787,611),(910,609),(916,533),(785,547),(990,619),(1140,631),(1168,359),(1304,253),(1341,267),(1374,277),(1187,499),(733,803),(919,926),(715,971),(679,935),(693,283),(820,352),(252,628),(395,329),(558,860)]:
+    for u,v in [(475,488),(688,647),(787,611),(910,609),(916,533),(785,547),(990,619),(1140,631),(1168,359),(1304,253),(1341,267),(1374,277),(1187,499),(733,803),(919,926),(715,971),(679,935),(693,283),(820,352),(252,628),(395,329)]:
         a(use("glow",u,v,1.75 if u==679 else .94))
     for j in range(12):
         t=j/11
         a(use("glow",round(880+123*t,2),round(949+48*t-62*t*t,2),.68))
     for x,y in [(822,295),(859,318),(878,357),(859,396),(822,413),(785,396),(766,357),(785,318)]:
         a(use("glow",x,y,.9))
+    # 底图招牌在夜幕上重印，灯光跟随水上乐园，留出两行字。
+    if "owen" in HOMES:
+        x,y=HOMES["owen"]
+        a(use("glow",x+58,y-2,.84))
+    for who,sign in [("owen","wizz"),("sambell","sarang"),("rob","rancho")]:
+        if who in HOMES:
+            a(use(sign,*HOMES[who]))
     a('</g>')
     a('''<g transform="translate(867 73)"><circle r="51" fill="url(#wi-haze)" opacity=".6"/><circle r="26" fill="#fffad9" stroke="#f2e7bd" stroke-width="1.6"/>
     <path d="M3 -25A26 26 0 0 1 5 25Q34 -2 3 -25" fill="#efd399" opacity=".6"/><g fill="#edd9ae" opacity=".64"><circle cx="-15" cy="-4" r="5"/><circle cx="11" cy="9" r="6"/><circle cx="-7" cy="12" r="3"/><circle cx="1" cy="-12" r="3"/></g></g>''')
     # 文字最后印，不压住门牌。总览模式用相同地点的放大字。
     for x,y,t in [(333,115,"西北松林"),(711,81,"北境雪山"),(1161,122,"英格兰高地"),(231,716,"红岩荒原"),(160,963,"西岸海滩"),(853,620,"中央小镇"),(1152,734,"住宅区"),(751,982,"夏天的河"),(1421,975,"地中海岸"),(1526,754,"东岸悬崖")]:
         a(f'<text transform="translate({x} {y})" text-anchor="middle" class="c-isle__zone">{t}</text>')
-    a('<text x="679" y="1060" class="c-isle__lbl">码头</text><text x="1320" y="267" class="c-isle__lbl" text-anchor="middle">伦敦小街</text>')
+    a('<text x="679" y="1060" class="c-isle__lbl">码头</text><text x="1324" y="236" class="c-isle__lbl" text-anchor="middle">伦敦小街</text>')
     a('''<g transform="translate(1531 1020)" stroke="#3a6476" stroke-width="1.2">
     <circle r="38" fill="#fff9e7" stroke-width="2"/><circle r="33" stroke-dasharray="1 4" stroke-width="4" fill="none"/>
     <path d="M-20 20L-7 0L-20 -20L0 -7L20 -20L7 0L20 20L0 7Z" fill="#8dbab9"/>
@@ -433,7 +440,7 @@ def build():
               '<circle r="10" fill="#fffdf0" stroke="#b67953"/>'
               '<path d="M0 0L-7 -7A10 10 0 0 1 0 -10ZM0 0L7 -7A10 10 0 0 1 10 0ZM0 0L7 7A10 10 0 0 1 0 10ZM0 0L-7 7A10 10 0 0 1 -10 0Z" fill="#ef7654"/>'
               '<circle r="1.6" fill="#815f48"/></g>')
-        a('<g transform="translate(81 10) rotate(-12)" stroke="#795c42" stroke-width="2">'
+        a('<g id="wi-wizz" transform="translate(81 10) rotate(-12)" stroke="#795c42" stroke-width="2">'
           '<path d="M-7 -1v14M7 -1v14"/>'
           '<rect x="-21" y="-15" width="42" height="23" rx="3" fill="#fffaf2" stroke-width="1.2"/>'
           '<text y="-5.8" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="#216b79" stroke="none">Water<tspan x="0" dy="10">Wizz</tspan></text></g></g>')

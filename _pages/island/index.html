@@ -65,6 +65,7 @@ nav_active: notes
           {%- endfor %}
         </select>
       </label>
+      <button type="button" id="isle-expand" aria-controls="isle-stage" aria-expanded="false" hidden>沉浸</button>
       <button type="button" id="isle-fit" aria-pressed="false">全岛</button>
       <button type="button" id="isle-night" aria-pressed="false">夜游</button>
       <button type="button" id="isle-minus" aria-label="缩小地图">−</button>
@@ -86,6 +87,10 @@ nav_active: notes
   </div>
   <p class="c-isle__hint" id="isle-hint">拖动地图逛一逛，点房子拜访岛民</p>
 
+  <dialog id="isle-stage" aria-label="沉浸看岛"></dialog>
+  <dialog id="isle-reader" aria-label="住户卡片">
+    <button type="button" id="isle-dismiss">收起卡片 · 继续逛岛</button>
+  </dialog>
   <div class="c-isle__cards" id="isle-cards">
     <article class="c-isle__card c-isle__card--intro" id="isle-intro">
       <p class="c-isle__eyebrow">岛主须知</p>
@@ -158,13 +163,17 @@ nav_active: notes
   var btns = document.querySelectorAll('[data-isle]');
   var houses = new Map();
   sc.querySelectorAll('[data-isle]').forEach(function (b) { houses.set(b.dataset.isle, b); });
-  var widths = [0, 1360, 1760, 2240, 2880], zoom = 1, active = '';
-  var reading = false, last = 1, saved = [.53, .5], help = byId('hint');
+  var widths = [1360, 1760, 2240, 2880, 4320], zoom = 1360, active = '';
+  var maxWidth = widths[widths.length-1];
+  var reading = false, last = 1360, saved = [.53, .5], help = byId('hint');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function point(id) {
     var b = houses.get(id);
-    return b ? [parseFloat(b.style.left)/100, parseFloat(b.style.top)/100] : [.53, .5];
+    if (!b) return [.53, .5];
+    // 横屏时给门牌上方的屋顶留出空间。
+    var lift = Math.max(0, map.offsetWidth * .046 - sc.clientHeight / 2);
+    return [parseFloat(b.style.left)/100, parseFloat(b.style.top)/100 - lift/map.offsetHeight];
   }
   function middle() {
     return [(sc.scrollLeft + sc.clientWidth/2) / map.offsetWidth,
@@ -174,16 +183,40 @@ nav_active: notes
     sc.scrollLeft = p[0]*map.offsetWidth - sc.clientWidth/2;
     sc.scrollTop = p[1]*map.offsetHeight - sc.clientHeight/2;
   }
+  function zoomAnchor() {
+    // 只有仍停在选户位置才追踪住户。手动平移后沿用眼前的中心。
+    if (active) {
+      var p = point(active);
+      var x = Math.max(0, Math.min(map.offsetWidth - sc.clientWidth, p[0]*map.offsetWidth - sc.clientWidth/2));
+      var y = Math.max(0, Math.min(map.offsetHeight - sc.clientHeight, p[1]*map.offsetHeight - sc.clientHeight/2));
+      if (Math.abs(sc.scrollLeft-x) <= 1 && Math.abs(sc.scrollTop-y) <= 1) return active;
+    }
+    return middle();
+  }
+  function updateHint() {
+    help.textContent = zoom ? '拖动逛岛 · 双指缩放 · 点房子拜访岛民' : '点地图放大这一带，或再点「全岛」回到原处';
+  }
+  function fitWidth() {
+    return stage.open ? Math.floor(Math.min(sc.clientWidth, sc.clientHeight*16/11)) : sc.clientWidth;
+  }
+  function step(direction) {
+    if (!zoom) return setZoom(widths.find(function(w){ return w > fitWidth(); }) || maxWidth, saved);
+    var n = direction > 0 ? widths.find(function(w){ return w > zoom; }) :
+      widths.slice().reverse().find(function(w){ return w < zoom && w > fitWidth(); });
+    setZoom(n || 0, zoomAnchor());
+  }
   function setZoom(level, p) {
     if (!level && zoom) { last = zoom; saved = middle(); }
     zoom = level;
     sc.classList.toggle('is-wide', zoom === 0);
-    map.style.width = zoom ? widths[zoom] + 'px' : '100%';
+    map.style.width = (zoom || fitWidth()) + 'px';
+    sc.classList.toggle('is-small', zoom > 0 && zoom < 1080);
     fit.setAttribute('aria-pressed', String(!zoom));
     minus.disabled = !zoom;
-    plus.disabled = zoom === widths.length - 1;
-    help.textContent = zoom ? '拖动地图逛一逛，点房子拜访岛民' : '点地图放大这一带，或再点「全岛」回到原处';
-    center(p);
+    plus.disabled = zoom >= maxWidth;
+    if (p === null) return;
+    updateHint();
+    center(typeof p === 'string' ? point(p) : p);
   }
   function reveal(el, block) {
     el.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth', block: block});
@@ -203,24 +236,30 @@ nav_active: notes
   function visit(id, read) {
     select(id);
     reading = read && !!active;
-    if (active) setZoom(zoom || last, point(active));
+    if (active && !(stage.open && read)) setZoom(Math.max(1360,zoom || last), active);
     try { history.replaceState(history.state, '', location.pathname + location.search + (active ? '#' + active : '')); } catch(e) {}
     if (active && read) {
       var card = byId(active);
+      if (stage.open) {
+        reader.appendChild(stack);
+        reader.showModal();
+        reader.scrollTop = 0;
+      }
       card.focus({preventScroll:true});
+      if (stage.open) return;
       reveal(card, 'start');
-    } else if (!read) reveal(byId('tools'), 'start');
+    } else if (!read && !stage.open) reveal(byId('tools'), 'start');
   }
   function follow() {
     reading = false;
     select(location.hash.slice(1));
-    setZoom(zoom || last, point(active));
-    if (active) reveal(byId('tools'), 'start');
+    setZoom(zoom || last, active);
+    if (active && !stage.open) reveal(byId('tools'), 'start');
   }
   function back() {
     reading = false;
     if (active) {
-      setZoom(zoom || last, point(active));
+      setZoom(zoom || last, active);
       houses.get(active).focus({preventScroll:true});
     }
     reveal(byId('tools'), 'start');
@@ -230,7 +269,7 @@ nav_active: notes
       if (dragged && e.detail && sc.contains(b)) return;
       var id = b.dataset.isle;
       // 全景下房子很小，第一次点只放大。键盘仍能直接打开。
-      if (!zoom && sc.contains(b) && e.detail) return;
+      if ((!zoom || zoom < 1080) && sc.contains(b) && e.detail) return;
       if (sc.contains(b) && active === id && reading) visit('', true);
       else visit(id, true);
     });
@@ -242,16 +281,108 @@ nav_active: notes
     night.setAttribute('aria-pressed', String(on));
   });
   fit.addEventListener('click', function(){ setZoom(zoom ? 0 : last, saved); });
-  minus.addEventListener('click', function(){ if (zoom) setZoom(zoom-1,middle()); });
-  plus.addEventListener('click', function(){ if (!plus.disabled) setZoom(zoom+1,zoom ? middle() : saved); });
+  minus.addEventListener('click', function(){ if (zoom) step(-1); });
+  plus.addEventListener('click', function(){ if (!plus.disabled) step(1); });
   map.addEventListener('click', function(e) {
-    if (zoom || !e.detail || dragged) return;
+    if (zoom >= 1080 || !e.detail || dragged) return;
     var r = map.getBoundingClientRect();
-    setZoom(last, [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]);
+    setZoom(Math.max(last,1360), [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]);
   });
-  // 触屏保留原生惯性和浏览器双指缩放。鼠标从屋顶或空地都可以拖动。
+  // 进入顶层对话框，避免固定导航和页面滚动遮住地图。沿用同一张图和卡片。
+  var frame = sc.parentElement, stage = byId('stage'), expand = byId('expand');
+  var reader = byId('reader'), stack = byId('cards');
+  function toggleStage() {
+    var p = zoom ? zoomAnchor() : saved;
+    var opening = !stage.open;
+    reading = false;
+    if (opening) {
+      stage.appendChild(frame);
+      stage.showModal();
+    } else {
+      help.parentNode.insertBefore(frame, help);
+      stage.close();
+    }
+    document.documentElement.classList.toggle('isle-lock', opening);
+    expand.textContent = opening ? '退出' : '沉浸';
+    expand.setAttribute('aria-expanded', String(opening));
+    setZoom(zoom && zoom <= fitWidth() ? 0 : zoom, p);
+    expand.focus({preventScroll:true});
+    if (!opening) reveal(byId('tools'), 'start');
+  }
+  if (typeof stage.showModal === 'function') {
+    expand.hidden = false;
+    expand.addEventListener('click', toggleStage);
+    stage.addEventListener('cancel', function(e){ e.preventDefault(); toggleStage(); });
+    byId('dismiss').addEventListener('click', function(){ reader.close(); });
+    reader.addEventListener('close', function(){
+      var ret = byId('return');
+      ret.parentNode.insertBefore(stack, ret);
+      reading = false;
+      if (active && stage.open) houses.get(active).focus({preventScroll:true});
+    });
+  }
+  // 两指的中点对应岛上固定的一点。每帧只改一次地图尺寸，单指仍有原生惯性。
+  var pinch = null, pending = null, tick = 0;
+  function measure(ts) {
+    var a = ts[0], b = ts[1];
+    return {x:(a.clientX+b.clientX)/2, y:(a.clientY+b.clientY)/2,
+            d:Math.max(1, Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+  }
+  function paintPinch() {
+    tick = 0;
+    if (!pinch || !pending) return;
+    var n = Math.round(pinch.width * pending.d / pinch.d);
+    var next = n <= fitWidth()+1 ? 0 : Math.min(maxWidth,n);
+    if (next !== zoom) setZoom(next, null);
+    var r = sc.getBoundingClientRect();
+    sc.scrollLeft = pinch.u * map.offsetWidth - (pending.x-r.left);
+    sc.scrollTop = pinch.v * map.offsetHeight - (pending.y-r.top);
+    pending = null;
+  }
+  function finishPinch() {
+    if (tick) cancelAnimationFrame(tick);
+    paintPinch();
+    if (pinch) updateHint();
+    pinch = null;
+    sc.classList.remove('is-pinching');
+  }
+  function startPinch(e) {
+    if (e.touches.length !== 2 || !sc.contains(e.touches[0].target) || !sc.contains(e.touches[1].target)) return;
+    if (e.cancelable) e.preventDefault();
+    finishPinch();
+    dragged = true;
+    down = null;
+    var p = measure(e.touches), r = map.getBoundingClientRect();
+    pinch = {width:r.width,d:p.d,u:(p.x-r.left)/r.width,v:(p.y-r.top)/r.height};
+    sc.classList.add('is-pinching');
+  }
+  sc.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) dragged = false;
+    if (e.touches.length > 2) { finishPinch(); return; }
+    startPinch(e);
+  }, {passive:false});
+  sc.addEventListener('touchmove', function(e){
+    if (!pinch || e.touches.length !== 2) return;
+    if (e.cancelable) e.preventDefault();
+    pending = measure(e.touches);
+    if (!tick) tick = requestAnimationFrame(paintPinch);
+  }, {passive:false});
+  sc.addEventListener('touchend', function(e){
+    if (pinch) finishPinch();
+    if (e.touches.length === 2) startPinch(e);
+  }, {passive:false});
+  sc.addEventListener('touchcancel', finishPinch);
+  window.addEventListener('blur', finishPinch);
+  // 手机地址栏收起时只改变高度，不要把已经拖开的视角拉回住户。
+  window.addEventListener('resize', function(){
+    if (pinch) finishPinch();
+    if (!zoom) setZoom(0, saved);
+    else if (zoom <= fitWidth()) setZoom(0, middle());
+  });
+  // 鼠标从屋顶或空地都可以拖动。
   var down, dragged = false;
   sc.addEventListener('pointerdown', function(e) {
+    if (pinch) return;
     dragged = false;
     if (!zoom || e.pointerType !== 'mouse' || e.button !== 0) return;
     down = [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop];

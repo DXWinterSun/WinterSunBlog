@@ -156,6 +156,8 @@
 .c-isle__house[data-isle="clay"] svg { position:relative; left:7%; }
 .c-isle__house[data-isle="doug"] svg { position:relative; left:-12%; }
 .c-isle__house[data-isle="jeremy"] svg { position:relative; left:8%; }
+/* 让车行的小旗避开 Craig 的门牌。 */
+.c-isle__house[data-isle="jerry"] svg { position:relative; left:-21%; }
 .wi-night { display:none; }
 .is-night {
   .wi-night { display:block; }
@@ -180,10 +182,10 @@
   svg { filter:none; }
 }
 @container (max-width: 1080px) {
-  .is-wide .c-isle__house:not(:focus-visible) .c-isle__name { opacity:0; }
-  .is-wide .c-isle__house:focus-visible .c-isle__name { font-size:13px; }
-  .is-wide .c-isle__zone { font-size:24px; stroke-width:6px; letter-spacing:.02em; }
-  .is-wide .c-isle__lbl { display:none; }
+  :is(.is-wide,.is-small) .c-isle__house:not(:focus-visible) .c-isle__name { opacity:0; }
+  :is(.is-wide,.is-small) .c-isle__house:focus-visible .c-isle__name { font-size:13px; }
+  :is(.is-wide,.is-small) .c-isle__zone { font-size:24px; stroke-width:6px; letter-spacing:.02em; }
+  :is(.is-wide,.is-small) .c-isle__lbl { display:none; }
 }
 @media (max-width:600px) {
   .c-isle__frame { padding:0 5px 5px; }
@@ -458,3 +460,85 @@
   span { font-size: 13px; line-height: 1.6; color: #4b6578; }
 }
 .c-lobby-bday__go { font-size: 26px; color: #2f7aa3; }
+
+/* 仅在地图内接管双指。单指拖动交给浏览器，页面其余部分照常缩放。 */
+.c-isle__scroll { touch-action:pan-x pan-y; overflow-anchor:none; }
+.c-isle__scroll.is-pinching .c-isle__house svg { filter:none; transition:none; }
+#isle-expand[hidden], #isle-stage:not([open]), #isle-reader:not([open]) { display:none; }
+html.isle-lock, html.isle-lock body { overflow:hidden; overscroll-behavior:none; }
+#isle-stage, #isle-reader {
+  box-sizing:border-box;
+  position:fixed;
+  border:0;
+  padding:0;
+  color:inherit;
+  background:transparent;
+}
+#isle-stage {
+  inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  overflow:hidden;
+}
+#isle-stage::backdrop { background:#12283d; }
+#isle-stage .c-isle__frame {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  box-sizing:border-box;
+  max-width:none;
+  margin:0;
+  border:0;
+  border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#isle-stage .c-isle__tools { flex:none; margin:0 6px; }
+#isle-stage .c-isle__pick { max-width:none; }
+#isle-stage .c-isle__scroll { background:#a6dce3; }
+#isle-stage .is-night .c-isle__scroll { background:#193459; }
+#isle-stage .c-isle__scroll {
+  display:flex;
+  flex:1 1 0;
+  min-height:0;
+  max-height:none;
+  border-radius:0;
+  overscroll-behavior:contain;
+}
+#isle-stage .c-isle__map { margin:auto; flex:none; min-width:0; }
+#isle-reader {
+  inset:auto 0 0;
+  margin:auto auto 0;
+  width:100%;
+  max-width:44rem;
+  max-height:72vh;
+  max-height:72dvh;
+  overscroll-behavior:contain;
+  border-radius:18px 18px 0 0;
+  background:$paper;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+#isle-reader::backdrop { background:rgba(9,26,43,.38); }
+#isle-reader .c-isle__cards { margin:0; }
+#isle-dismiss {
+  position:sticky;
+  top:0;
+  z-index:4;
+  width:100%;
+  min-height:44px;
+  border:0;
+  background:$paper;
+  color:$ink;
+  cursor:pointer;
+  font:600 15px/1.3 $wn-cn;
+}
+@media (max-width:480px) {
+  .c-isle__tools { gap:3px; }
+  .c-isle__tools button { padding:0 5px; }
+  .c-isle__pick svg { display:none; }
+  .c-isle__pick select { padding-left:4px; }
+  #isle-plus, #isle-minus { width:34px; }
+}
