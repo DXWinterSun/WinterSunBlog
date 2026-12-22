@@ -430,7 +430,7 @@
       var main = el("span", "row__main"), top = el("span", "row__top");
       top.appendChild(el("span", "row__name", t.who || t.key));
       top.appendChild(el("span", "row__story", t.story || ""));
-      top.appendChild(el("span", "row__time", t.last_at && t.last_time_source !== "captured_at" ? ago(t.last_at) : ""));
+      top.appendChild(el("span", "row__time", t.last_at && !t.last_time_source ? ago(t.last_at) : ""));
       main.appendChild(top);
       main.appendChild(el("span", "row__last", lastLine(t)));
       b.appendChild(main);
@@ -538,7 +538,7 @@
       if (m.img && !m.img.data_url && replacements.has(m.img.desc)) return;
       if (m.text && anchors.has(m.text) && !attached.has(m.text)) {
         anchors.get(m.text).forEach(function (photo) {
-          result.push(Object.assign({}, photo, { t: m.t }));
+          result.push(Object.assign({}, photo, { t: m.t, time_source: m.time_source }));
         });
         attached.add(m.text);
       }
@@ -594,7 +594,12 @@
     list.forEach(function (m) {
       if (m.time_source !== "captured_at") {
         var d = new Date(m.t);
-        if (!prev || d - prev > 20 * 60000) box.appendChild(el("div", "stamp", stampText(d, prev)));
+        if (!prev || d - prev > 20 * 60000) {
+          var label = m.time_source === "backup"
+            ? (d.getMonth() + 1) + "月" + d.getDate() + "日"
+            : stampText(d, prev);
+          box.appendChild(el("div", "stamp", label));
+        }
         prev = d;
       }
       bubbles(m).forEach(function (b) { box.appendChild(b); });
