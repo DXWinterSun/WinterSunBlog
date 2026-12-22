@@ -35,6 +35,28 @@
     if (r.time_source==="backup" || r.time_source==="captured_at") m.time_source=r.time_source;
     return m;
   }
+  // A catch-up batch may arrive days after the conversation. Keep its
+  // undated replies with the last dated message in that same source.
+  function chronological(rows) {
+    const groups=new Map(), rank=new Map();
+    for(const m of rows) {
+      if(!m.source_chat || !Number.isSafeInteger(m.source_seq)) continue;
+      if(!groups.has(m.source_chat)) groups.set(m.source_chat,[]);
+      groups.get(m.source_chat).push(m);
+    }
+    for(const group of groups.values()) {
+      let anchor=null;
+      for(const m of group.sort((a,b)=>a.source_seq-b.source_seq)) {
+        if(m.time_source!=="captured_at") anchor=Date.parse(m.t);
+        else if(anchor!==null) rank.set(m,anchor);
+      }
+    }
+    const time=m=>rank.has(m)?rank.get(m):Date.parse(m.t);
+    const groupKey=m=>m.time_source==="backup" ? "" : (m.source_chat || " ");
+    return rows.sort((a,b)=>time(a)-time(b) ||
+      groupKey(a).localeCompare(groupKey(b)) ||
+      (a.source_chat && a.source_chat===b.source_chat ? a.source_seq-b.source_seq : 0));
+  }
   function merge(original, extra) {
     const seen=new Map(), rows=original.slice();
     for(const m of original) if(m.source_chat && m.source_seq) seen.set(eventKey(m),m);
@@ -45,7 +67,7 @@
       if(prior) { check(same(prior,m)); continue; }
       seen.set(id,m); rows.push(m);
     }
-    return rows.sort((a,b)=>Date.parse(a.t)-Date.parse(b.t));
+    return chronological(rows);
   }
   async function load(key, old, get, unseal) {
     const cfg=await get("postbox.json");
@@ -89,11 +111,17 @@
           if(knownRows.has(id)) {check(same(knownRows.get(id),m)); continue;}
           knownRows.set(id,m);
           extra.get(who).push(m);
-          if(!t.last_at || Date.parse(m.t)>=Date.parse(t.last_at)) {
-            t.last_at=m.t; t.last_from=m.from; t.last_text=m.text||"［图片］";
-          }
           if(!index.updated || Date.parse(m.t)>Date.parse(index.updated)) index.updated=m.t;
         }
+      }
+    }
+    for (const [who,rows] of extra) {
+      const t=byRole.get(who);
+      chronological(rows);
+      const m=rows[rows.length-1];
+      if(!t.last_at || Date.parse(m.t)>=Date.parse(t.last_at)) {
+        t.last_at=m.t; t.last_from=m.from; t.last_text=m.text||"［图片］";
+        t.last_time_source=m.time_source;
       }
     }
     return {index,extra,label:"收件箱已同步"};

@@ -258,7 +258,7 @@
 
 </div>
 
-<script src="inbox.js?v=1"></script>
+<script src="inbox.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -430,7 +430,7 @@
       var main = el("span", "row__main"), top = el("span", "row__top");
       top.appendChild(el("span", "row__name", t.who || t.key));
       top.appendChild(el("span", "row__story", t.story || ""));
-      top.appendChild(el("span", "row__time", t.last_at ? ago(t.last_at) : ""));
+      top.appendChild(el("span", "row__time", t.last_at && t.last_time_source !== "captured_at" ? ago(t.last_at) : ""));
       main.appendChild(top);
       main.appendChild(el("span", "row__last", lastLine(t)));
       b.appendChild(main);
@@ -592,10 +592,12 @@
     box.innerHTML = "";
     var prev = null;
     list.forEach(function (m) {
-      var d = new Date(m.t);
-      if (!prev || d - prev > 20 * 60000) box.appendChild(el("div", "stamp", stampText(d, prev)));
+      if (m.time_source !== "captured_at") {
+        var d = new Date(m.t);
+        if (!prev || d - prev > 20 * 60000) box.appendChild(el("div", "stamp", stampText(d, prev)));
+        prev = d;
+      }
       bubbles(m).forEach(function (b) { box.appendChild(b); });
-      prev = d;
     });
     if (scrollEnd) window.scrollTo(0, document.body.scrollHeight);
   }
