@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "由 tools/hotline_mine.py 从各 AU 正文筛出、再经 tools/hotline_review.json 人审过的「他说过的话」（中文正文即译文，无英文原句）。每句带 series / ch / title 出处，b = 这句接得上的情境（可多个）。新章节上线后重跑脚本即可，不要手改。",
-  "count": 159
+  "count": 161
  },
  "chars": {
   "youngsam": {
@@ -839,6 +839,28 @@
      "ch": 5,
      "title": "Chapter 5 · One More Day",
      "series": "Everybody's Home"
+    }
+   ]
+  },
+  "hammer": {
+   "default": [
+    {
+     "cn": "我好像，不用假装了。",
+     "b": [
+      "love"
+     ],
+     "ch": 11,
+     "title": "Chapter 11 · 第四分钟",
+     "series": "Good Enough"
+    },
+    {
+     "cn": "我也没干嘛，就是……在这儿想点大事。改变世界那种。你懂的。",
+     "b": [
+      "greet"
+     ],
+     "ch": 2,
+     "title": "Chapter 2 · 没有观众",
+     "series": "Good Enough"
     }
    ]
   },

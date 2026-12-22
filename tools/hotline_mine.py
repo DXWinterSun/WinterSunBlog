@@ -37,6 +37,7 @@ NAME = {c['id']: c['name'] for c in LINES['characters']}
 # 角色 → 系列（series_name）。有两个 AU 的角色按 au key 分开存。
 # 大多数能按系列首页 byline 的角色名自动对上；对不上的（byline 用全名）在这里点名。
 MANUAL = {
+  'hammer': 'Good Enough',  # 既有热线保留公关线的已审台词。Priceless 女伴线独立。
   'rob': 'Everything in Transit', 'doug': 'Better Living Through You',
   'wildbill': 'Tuning the Devil', 'garyguitar': 'Just Go Ahead Now',
   'sambell': "Everybody's Home", 'dixon': 'Only I Know',
