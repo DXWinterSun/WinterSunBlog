@@ -165,7 +165,7 @@ function dailyPick(characters) {
 function mergeQ(c, q) {
   return {
     charId: c.id, name: c.name, film: c.film, filmCN: c.filmCN, year: c.year,
-    accent: c.accent, bg: c.bg, text: c.text, muted: c.muted, auLink: c.auLink,
+    accent: c.accent, bg: c.bg, text: c.text, muted: c.muted, auLink: c.auLink, stories: c.stories,
     label: q.label, line: q.line, lineCN: q.lineCN, kind: q.kind,
   };
 }
@@ -330,12 +330,12 @@ function Hero({ c, onDraw, mfHref, theme, quotePin, charPin, wallpaperHref }) {
           background: "transparent", border: "1px solid " + c.accent + "88", borderRadius: 999,
           padding: "11px 22px", letterSpacing: 1,
         }}>再抽一句 &rarr;</button>
-        {c.auLink && (
-          <a href={c.auLink} style={{
+        {c.auLink && (c.stories || [[c.auLink, ""]]).map(([url, title]) => (
+          <a key={url} href={url} style={{
             fontFamily: SERIF, fontSize: 13, color: c.accent, textDecoration: "none",
             borderBottom: "1px solid " + c.accent + "55", paddingBottom: 2,
-          }}>读他的 AU &rarr;</a>
-        )}
+          }}>{title || "读他的 AU"} &rarr;</a>
+        ))}
         {mfHref && (
           <a href={mfHref} style={{
             fontFamily: SERIF, fontSize: 13, color: c.muted, textDecoration: "none",

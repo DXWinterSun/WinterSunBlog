@@ -88,6 +88,22 @@
   muted_cn: "提案青灰"
   muted_en: "Boardroom Slate"
 
+"Priceless":              # Justin Hammer
+  mf_id: hammer                # → Many Faces 画册锚点 /sam/many-faces/#hammer
+  accent: "#4a87ee"
+  accent_ink: "#2f63c0"
+  bg: "#13151c"
+  text: "#dbe2ee"
+  muted: "#8b94a6"
+  accent_cn: "电光钴蓝"
+  accent_en: "Spotlight Sapphire"
+  bg_cn: "落幕玄黑"
+  bg_en: "After-Curtain Onyx"
+  text_cn: "展厅冷白"
+  text_en: "Expo White"
+  muted_cn: "提案青灰"
+  muted_en: "Boardroom Slate"
+
 "The Most Powerful Man":      # George W. Bush · 色卡同源画册 id: bush
   mf_id: bush                # → Many Faces 画册锚点 /sam/many-faces/#bush
   accent: "#bf9d5e"
