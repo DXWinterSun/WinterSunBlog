@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "由 tools/hotline_mine.py 从各 AU 正文筛出、再经 tools/hotline_review.json 人审过的「他说过的话」（中文正文即译文，无英文原句）。每句带 series / ch / title 出处，b = 这句接得上的情境（可多个）。新章节上线后重跑脚本即可，不要手改。",
-  "count": 161
+  "count": 157
  },
  "chars": {
   "youngsam": {
@@ -1504,48 +1504,12 @@
    ],
    "the-one-i-kept": [
     {
-     "cn": "就别走了。跟我回家。我娶你。",
-     "b": [
-      "love"
-     ],
-     "ch": 14,
-     "title": "Chapter 14 · 说给你听",
-     "series": "The One I Kept"
-    },
-    {
      "cn": "往后，这是你的家。",
      "b": [
       "meet"
      ],
      "ch": 16,
      "title": "Chapter 16 · 配你",
-     "series": "The One I Kept"
-    },
-    {
-     "cn": "我这个人，你是最清楚的。",
-     "b": [
-      "tease"
-     ],
-     "ch": 16,
-     "title": "Chapter 16 · 配你",
-     "series": "The One I Kept"
-    },
-    {
-     "cn": "你是我千挑万选、倾其所有，也非要追回来的，唯一的那一件。",
-     "b": [
-      "love"
-     ],
-     "ch": 16,
-     "title": "Chapter 16 · 配你",
-     "series": "The One I Kept"
-    },
-    {
-     "cn": "我这副德行……你也不嫌。",
-     "b": [
-      "love"
-     ],
-     "ch": 6,
-     "title": "Chapter 6 · 伺候",
      "series": "The One I Kept"
     },
     {
