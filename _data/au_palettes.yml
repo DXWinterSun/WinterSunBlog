@@ -1083,3 +1083,18 @@
   muted_en: "Crimson Cape"
   text_cn: "故里麦香"
   text_en: "Kansas Wheat"
+
+"She's Not Even Mine":      # Carl Morck · Dept. Q · 独立 AU 色卡
+  bg: "#0B1C20"
+  accent: "#D1E267"
+  accent_ink: "#596319"
+  text: "#F2F5F1"
+  muted: "#CDAB91"
+  bg_cn: "闪回墨青"
+  bg_en: "Flashback Teal"
+  accent_cn: "诊室网球"
+  accent_en: "Off-Court Lime"
+  muted_cn: "病房咖啡"
+  muted_en: "Bedside Coffee"
+  text_cn: "隔街致意"
+  text_en: "A Proper Wave"
