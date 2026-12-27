@@ -558,6 +558,17 @@
   card: "50% 26%"
   banner: "50% 17%"
   banner_m: "50% 0%"
+"she-s-not-even-mine.webp":
+  x: 38.2
+  y: 34
+  w: 1360
+  h: 765
+  fs: 44
+  sq: "23% 50%"
+  card: "0% 50%"
+  banner: "50% 0%"
+  banner_m: "0% 50%"
+  manual: true
 "silas-groves.jpg":
   x: 40.8
   y: 38.4
