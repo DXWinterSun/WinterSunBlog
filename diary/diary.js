@@ -94,7 +94,20 @@ $("unlockform").addEventListener("submit",async ev=>{
   const manifest=await jsonFile("entries.json",true);const results=[];
   for(const f of (manifest?.files||[])){
    if(!/^entries\/[a-z0-9-]{1,100}\.json$/.test(f))throw Error("Bad manifest");
-   const e=await jsonFile(f);results.push(...await decryptEntry(vault,key,e));
+   const e=await jsonFile(f);
+   if(Array.isArray(e.parts)){
+    if(!e.parts.length||e.parts.length>1000)throw Error("Bad segments");
+    const base=f.slice(0,-5), segments=[];
+    for(let i=0;i<e.parts.length;i++){
+     const part=e.parts[i], expected=base+"-p"+String(i).padStart(2,"0")+".json";
+     if(part!==expected)throw Error("Bad segment path");
+     const packet=await jsonFile(part);
+     if(typeof packet.data!=="string"||!(/^[A-Za-z0-9+/]+={0,2}$/).test(packet.data))throw Error("Bad segment");
+     segments.push(packet.data);
+    }
+    e.ciphertext=segments.join("");
+   }
+   results.push(...await decryptEntry(vault,key,e));
   }
   if(thisGen!==generation)return;
   data=results.sort((a,b)=>String(b.date).localeCompare(String(a.date)));opened=true;$("search").value="";show(data);mode("reading");$("unlockstatus").textContent="";
