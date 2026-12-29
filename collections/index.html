@@ -11,7 +11,7 @@ description: 冬的收藏总览，所有珍藏各有自己的位置。
   <div class="c-hero__byline"><span class="c-hero__byline-rule"></span><span class="c-hero__byline-text">一点一点收起来的喜欢</span><span class="c-hero__byline-rule"></span></div>
 </section>
 <style>
-  .collections-shelf { max-width: 820px; margin: 0 auto; }
+  .collections-shelf { max-width: 820px; margin: 0 auto; padding: 8px 0 44px; }
   .collections-shelf .c-wn-covers { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .collections-shelf .c-wn-cover__desc { color: var(--c-ink-soft); }
   .collections-shelf .c-wn-cover__stand { padding-inline: 9%; }
@@ -24,7 +24,7 @@ description: 冬的收藏总览，所有珍藏各有自己的位置。
     .collections-shelf .c-wn-cover { gap: 13px; }
   }
 </style>
-<section class="c-winters collections-shelf" aria-label="收藏总览">
+<section class="collections-shelf" aria-label="收藏总览">
   {% comment %}一个收藏主题占一本。Sam 的影碟和卡牌仍是藏品架内的分类。{% endcomment %}
   {% capture disc_total %}{{ site.data.discs.items | size }} 张{% endcapture %}
   <ul class="c-wn-covers">

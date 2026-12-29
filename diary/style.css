@@ -34,7 +34,8 @@
 }
 .diary .lockbox { max-width: 570px; padding-block: 26px; font-size: 15px; }
 .diary .lockbox h2 { margin: 0 0 6px; font: 600 22px/1.5 var(--writing); }
-.diary .lockbox p { margin: 0; }
+.diary .lockbox p { margin: 0; text-wrap: pretty; }
+.diary .lockbox .muted, .diary-end { text-wrap: balance; }
 .diary .muted, .diary .status, .diary-end, .diary #entrycount, .diary figcaption { color: var(--c-ink-soft); font-size: 14px; }
 .diary .lockbox .status:not(:empty) { margin-top: 10px; color: var(--c-accent-dark); }
 .diary form { margin: 0; }
@@ -106,3 +107,17 @@
   .diary .leaf-nav { font-size: 14px; }
 }
 @media(prefers-reduced-motion:reduce) { .diary .c-post { transition:none; } }
+
+/* The private page does not load remote fonts. Allow for wider local serif letters. */
+@media(max-width:460px) {
+  .diary .c-nav__item { font-family: Georgia, 'Times New Roman', serif; }
+  .diary .c-nav__item > a { padding-inline: 4px; }
+  .diary .c-nav .c-nav__list { gap: 3px; }
+  .diary .lockbox .muted { font-size: 13px; }
+  .diary-end { padding-bottom: 22px; }
+}
+@media(max-width:365px) {
+  .diary .c-nav__item > a { padding-inline: 2px; }
+  .diary .c-nav__item { font-size: 10px; }
+  .diary .c-nav .c-nav__list { gap: 2px; }
+}

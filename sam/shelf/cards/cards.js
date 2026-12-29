@@ -157,7 +157,7 @@
     try {
       const im=await loadImage(url), cv=document.createElement('canvas');
       const scale=Math.min(1,1600/Math.max(im.width,im.height)); cv.width=Math.round(im.width*scale);cv.height=Math.round(im.height*scale);
-      const ctx=cv.getContext('2d');ctx.fillStyle='#f5f0e7';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);
+      const ctx=cv.getContext('2d');ctx.fillStyle='#eef4fa';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height);
       return cv.toDataURL('image/jpeg',.9).split(',')[1];
     } finally {URL.revokeObjectURL(url);}
   }
@@ -197,8 +197,8 @@
     return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('卡面图片未加载，暂时无法保存拼图。请刷新重试。'));im.src=url;});
   }
   function drawFit(ctx,im,x,y,w,h){const scale=Math.min(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*scale)/2,y+(h-im.height*scale)/2,im.width*scale,im.height*scale);}
-  function drawText(ctx,s,x,y,max,font=26,color='#302c29') {
-    ctx.fillStyle=color;let size=font;ctx.font=size+'px sans-serif';while(ctx.measureText(s).width>max&&size>15){size--;ctx.font=size+'px sans-serif';}ctx.fillText(s,x,y,max);
+  function drawText(ctx,s,x,y,max,font=26,color='#192836') {
+    ctx.fillStyle=color;let size=font;ctx.font=size+'px Georgia, "Noto Serif SC", "Songti SC", serif';while(ctx.measureText(s).width>max&&size>15){size--;ctx.font=size+'px Georgia, "Noto Serif SC", "Songti SC", serif';}ctx.fillText(s,x,y,max);
   }
   async function exportImages(list, counts=false, single=false) {
     if(!list.length)return;
@@ -208,32 +208,38 @@
       savedURLs.forEach(URL.revokeObjectURL);savedURLs=[];$('saved-images').replaceChildren();$('saved-actions').replaceChildren();
       const pages=Math.ceil(list.length/9);
       for(let page=0;page<pages;page++) {
-        const entries=list.slice(page*9,page*9+9), images=ims.slice(page*9,page*9+9), cols=single?1:3, rows=Math.ceil(entries.length/cols), W=single?1080:1440, cell=single?(counts?1250:1180):(counts?600:525);
+        const entries=list.slice(page*9,page*9+9), images=ims.slice(page*9,page*9+9), solo=single || entries.length===1;
+        const cols=solo?1:(entries.length===2 || entries.length===4 ? 2 : 3);
+        const rows=Math.ceil(entries.length/cols), W=solo?1080:cols*452+84, cell=solo?(counts?1250:1180):(counts?600:525);
         const cv=document.createElement('canvas');cv.width=W;cv.height=240+rows*cell+85;
-        const ctx=cv.getContext('2d');ctx.fillStyle='#f5f0e7';ctx.fillRect(0,0,W,cv.height);
-        ctx.fillStyle='#965e37';ctx.fillRect(54,58,42,3);drawText(ctx,'WINTER SUN / THE CARD COLLECTION',112,68,W-170,19,'#965e37');
+        const ctx=cv.getContext('2d');ctx.fillStyle='#eef4fa';ctx.fillRect(0,0,W,cv.height);
+        ctx.fillStyle='#37577f';ctx.fillRect(54,58,42,3);drawText(ctx,'WINTER SUN / THE CARD COLLECTION',112,68,W-170,19,'#37577f');
         drawText(ctx,counts?'Justin Hammer · 收藏数量':'Justin Hammer · 卡牌图鉴',54,138,W-108,42);
-        drawText(ctx,counts?'在手 '+list.reduce((n,c)=>n+(stock(c).hand||0),0)+' 张 · '+(data.in_transit_pending?'在途待核对':'在途 '+list.reduce((n,c)=>n+(stock(c).transit||0),0)+' 张')+' · '+new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'}):'系列 · 卡号 · 版本',54,188,W-108,24,'#726d65');
-        const pad=single?54:42,cw=(W-pad*2)/cols;
+        drawText(ctx,counts?'在手 '+list.reduce((n,c)=>n+(stock(c).hand||0),0)+' 张 · '+(data.in_transit_pending?'在途待核对':'在途 '+list.reduce((n,c)=>n+(stock(c).transit||0),0)+' 张')+' · '+new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'}):'系列 · 卡号 · 版本',54,188,W-108,24,'#57687b');
+        const pad=solo?54:42,cw=(W-pad*2)/cols;
         entries.forEach((c,i)=>{
-          const x=pad+(i%cols)*cw,y=230+Math.floor(i/cols)*cell;
-          ctx.fillStyle='#fffdf8';ctx.fillRect(x+8,y,cw-16,cell-20);
+          const row=Math.floor(i/cols), rowSize=Math.min(cols,entries.length-row*cols);
+          const x=pad+((cols-rowSize)/2+i%cols)*cw,y=230+row*cell;
+          ctx.fillStyle='#ffffff';ctx.fillRect(x+8,y,cw-16,cell-20);
+          ['#37577f','#9eb6d4','#f6e8c9','#cf9e59'].forEach((color,j)=>{
+            ctx.fillStyle=color;ctx.fillRect(x+8+j*(cw-16)/4,y+cell-26,(cw-16)/4,6);
+          });
           if(counts) {
             const s=stock(c), w=(cw-62)/2;
             ctx.fillStyle='#e8f0e9';ctx.fillRect(x+24,y+20,w,48);
             ctx.fillStyle='#f4e8d4';ctx.fillRect(x+38+w,y+20,w,48);
             drawText(ctx,'在手 '+(s.hand===null?'待核对':s.hand+' 张'),x+35,y+52,w-20,25,'#42614e');
-            drawText(ctx,'在途 '+(s.transit===null?'待核对':s.transit+' 张'),x+49+w,y+52,w-20,25,'#965e37');
+            drawText(ctx,'在途 '+(s.transit===null?'待核对':s.transit+' 张'),x+49+w,y+52,w-20,25,'#37577f');
           }
-          drawFit(ctx,images[i],x+30,y+(counts?92:20),cw-60,single?900:335);
-          const ty=y+(single?(counts?1030:960):(counts?450:380));
-          drawText(ctx,c.name,x+25,ty,cw-50,single?33:25);
-          drawText(ctx,c.series,x+25,ty+37,cw-50,20,'#726d65');
-          drawText(ctx,[c.number?'#'+c.number:'',c.kind,c.variant].filter(Boolean).join(' · '),x+25,ty+71,cw-50,20,'#965e37');
+          drawFit(ctx,images[i],x+30,y+(counts?92:20),cw-60,solo?900:335);
+          const ty=y+(solo?(counts?1030:960):(counts?450:380));
+          drawText(ctx,c.name,x+25,ty,cw-50,solo?33:25);
+          drawText(ctx,c.series,x+25,ty+37,cw-50,20,'#57687b');
+          drawText(ctx,[c.number?'#'+c.number:'',c.kind,c.variant].filter(Boolean).join(' · '),x+25,ty+71,cw-50,20,'#37577f');
         });
         ctx.strokeStyle='#ddd5c7';ctx.beginPath();ctx.moveTo(54,cv.height-66);ctx.lineTo(W-54,cv.height-66);ctx.stroke();
-        drawText(ctx,'Winter 的收藏馆 · 卡面版权归各发行方所有',54,cv.height-30,W-210,18,'#726d65');
-        drawText(ctx,(page+1)+' / '+pages,W-130,cv.height-30,90,18,'#726d65');
+        drawText(ctx,'Winter 的收藏馆 · 卡面版权归各发行方所有',54,cv.height-30,W-210,18,'#57687b');
+        drawText(ctx,(page+1)+' / '+pages,W-130,cv.height-30,90,18,'#57687b');
         const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));if(!blob)throw Error('图片生成失败，请重试。');
         const url=URL.createObjectURL(blob);savedURLs.push(url);
         const img=document.createElement('img');img.alt=(counts?'收藏数量图':'卡面图')+' 第'+(page+1)+'页';img.src=url;$('saved-images').append(img);
@@ -246,7 +252,7 @@
       }
       notice('');$('saved').showModal();
     }catch(e){notice(e.message);}
-    finally{render();}
+    finally{selectionSummary(current());}
   }
   const forExport=()=>selected.size?data.cards.filter(c=>selected.has(c.id)):current();
   $('export-public').onclick=()=>exportImages(forExport());
