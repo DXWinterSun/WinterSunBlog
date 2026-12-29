@@ -10,20 +10,27 @@ description: "冬的碟柜，记录这些年攒下来的唱片和不同版本。
 <link rel="stylesheet" href="{{ '/discs/shelf.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script defer src="{{ '/discs/shelf.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
 
-<section class="disc-shelf" id="js-discs">
-  <nav class="disc-shelf__links" aria-label="碟柜相关页面">
-    <a href="{{ '/notes/' | relative_url }}">‹ 回书桌</a>
-    <a href="{{ '/collections/' | relative_url }}">冬的收藏</a>
-    <a href="{{ '/discs/materials/' | relative_url }}">电子物料 ›</a>
+<section class="disc-shelf c-wn-page" id="js-discs">
+  <nav class="kept-nav" aria-label="碟柜相关页面">
+    <a href="{{ site.baseurl }}/notes/">‹ 回书桌</a>
+    <a href="{{ site.baseurl }}/collections/">冬的收藏</a>
+    <a href="{{ site.baseurl }}/discs/materials/">电子物料 ›</a>
   </nav>
-  <header class="disc-shelf__header">
-    <h1>冬的碟柜</h1>
-    <p id="disc-shelf-count" aria-live="polite">{{ items.size }} 张收藏 · {{ artists.size }} 位艺人</p>
+  {% capture disc_total %}{{ items.size }} 张{% endcapture %}
+  <header class="c-wn-page__head kept-discs kept-front">
+    <div class="c-wn-page__book">{% include kept-book.html key="discs" name="Discs" line=disc_total %}</div>
+    <div class="c-wn-page__intro">
+      <div class="c-wn-page__eyebrow">Winter’s Desk</div>
+      <h1 class="c-wn-page__title"><i aria-hidden="true">💿</i>冬的碟柜</h1>
+      <p class="c-wn-page__en">Discs</p>
+      <p class="c-wn-page__meta" id="disc-shelf-count" aria-live="polite">{{ items.size }} 张收藏 · {{ artists.size }} 位艺人</p>
+    </div>
+    <p class="c-wn-page__desc">这些年攒下来的唱片　<a href="{{ site.baseurl }}/songs/">冬的歌单 ›</a></p>
   </header>
 
   {%- unless items == empty %}
-  <div class="disc-shelf__controls" hidden>
-    <form class="disc-shelf__search" role="search" aria-label="搜索碟柜">
+  <div class="disc-shelf__controls kept-tools" hidden>
+    <form class="disc-shelf__search kept-query" role="search" aria-label="搜索碟柜">
       <label class="disc-shelf__sr-only" for="disc-shelf-query">搜索专辑、艺人或版本</label>
       <input id="disc-shelf-query" type="search" placeholder="搜专辑、艺人、版本" autocomplete="off" spellcheck="false">
     </form>
@@ -65,12 +72,15 @@ description: "冬的碟柜，记录这些年攒下来的唱片和不同版本。
     {%- assign edition = site.data.disc_edition_labels[d.id] -%}
     <article class="disc-shelf__record" id="d-{{ d.id | escape }}" data-band="band-{{ d.artist | slugify }}">
       <button type="button" class="disc-shelf__open" aria-haspopup="dialog">
-        <span class="disc-shelf__cover">
+        <span class="disc-jewel">
+          <span aria-hidden="true" class="disc-foil"></span>
+          <span class="disc-shelf__cover">
           {%- if d.cover %}
           <img src="{{ '/discs/covers/' | append: d.cover | relative_url }}" alt="" loading="lazy" decoding="async" width="300" height="300">
           {%- else %}
           <span class="disc-shelf__missing-art">{{ d.album | escape }}</span>
           {%- endif %}
+          </span>
         </span>
         <span class="disc-shelf__label">
           <span class="disc-shelf__album" title="{{ d.album | escape }}">{{ d.album | escape }}</span>
@@ -92,12 +102,14 @@ description: "冬的碟柜，记录这些年攒下来的唱片和不同版本。
 <dialog class="disc-shelf-detail" id="js-disc-view" aria-labelledby="js-disc-view-title">
   <div class="disc-shelf-detail__panel">
     <form method="dialog"><button type="submit" class="disc-shelf-detail__close" aria-label="关上">×</button></form>
-    <img id="js-disc-view-img" alt="" hidden>
+    <div class="disc-jewel"><span class="disc-foil" aria-hidden="true"></span><img id="js-disc-view-img" alt="" hidden></div>
     <div class="disc-shelf-detail__body">
+      <span class="c-wn-page__eyebrow">Winter’s Discs</span>
       <h2 id="js-disc-view-title"></h2>
       <p id="js-disc-view-who"></p>
       <dl id="js-disc-view-dl"></dl>
       <p class="disc-shelf-detail__memo" id="js-disc-view-memo" hidden></p>
+      <div class="disc-editions" id="js-disc-editions" hidden></div>
       <p id="js-disc-view-links" hidden></p>
     </div>
   </div>

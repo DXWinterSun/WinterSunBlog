@@ -592,3 +592,85 @@ $wn-cn: 'Noto Serif SC', 'Songti SC', 'EB Garamond', Georgia, serif;
 @media (prefers-reduced-motion: reduce) {
   .c-wn-cover .c-wn-book, .c-wn-page__others .c-wn-book, .c-wn-notebook { transition: none; }
 }
+
+/* 书桌、藏品和扉页共用的封面。锁扣只在浏览器成功打开日记后才抬起。 */
+.kept-diary { --cv-bg: #243754; --cv-spine: #944960; --cv-ink: #fffaf1; }
+.kept-discs { --cv-bg: #22354e; --cv-spine: #ebcc79; --cv-ink: #17283d; }
+.kept-cards { --cv-bg: #c8dbee; --cv-spine: #37577f; --cv-ink: #fff; }
+.kept-shelf { --cv-bg: #f7efdc; --cv-spine: #ad5543; --cv-ink: #fff; }
+.kept-library { --cv-bg: #d9ede7; --cv-spine: #316965; --cv-ink: #fff; }
+.kept-shackle { transform-origin: 215px 129px; }
+.diary-open .kept-shackle { transform: translateY(-2px) rotate(-37deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .kept-plane, .kept-shackle, .kept-topcard, .kept-foil { transition: transform .5s ease; }
+  .kept-foil { transform-origin: 0 0; }
+  :hover > .c-wn-book__art .kept-foil, .c-wn-cover:hover .kept-foil,
+  .c-wn-notebook:hover .kept-foil { transform: rotate(100deg); }
+  .kept-cards:hover .kept-topcard { transform: translateY(-12px); }
+  .kept-diary:hover .kept-plane, .c-wn-notebook--diary:hover .kept-plane { transform: translate(10px,-9px); }
+}
+.c-wn-notebook--diary { --nb-spine: #bd6d7e; --nb-bg: #2c4060; }
+.c-wn-notebook.kept-note {
+  overflow: hidden;
+  isolation: isolate;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  align-content: stretch;
+  background: var(--nb-bg);
+  .c-wn-notebook__label { align-self: start; }
+  .c-wn-notebook__meta { font-size: 12px; align-self: end; color: #fff; }
+  .kept-note__art { position: relative; min-height: 66px; }
+  .kept-note__art svg { position: absolute; inset: 0; margin: auto; height: 100%; width: 100%; }
+}
+.c-wn-notebook--diary .kept-note__art svg { border-radius: 2px; }
+.c-wn-notebook--discs.kept-note { --nb-bg: #22354e; --nb-spine: #ebcc79; }
+.c-wn-notebook.kept-note .kept-note__art svg { width: auto; max-width: 100%; transform: rotate(-4deg); }
+.c-wn-notebook--diary.kept-note .kept-note__art svg {
+  box-shadow: 0 2px 5px rgba(0,0,0,.24);
+  background: #fffdf7;
+  padding: 3px 3px 8px;
+}
+.c-wn-notebook--diary .kept-note__art::after {
+  content: ''; position: absolute; left: 50%; top: -1px; transform: translateX(-50%) rotate(4deg);
+  width: 32px; height: 9px; background: rgba(252,222,179,.76);
+}
+.kept-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 16px; font: 14px/1.65 $wn-cn; }
+.kept-nav a { color: $accent-dark; text-decoration: none; }
+.kept-nav a:hover { text-decoration: underline; }
+.kept-nav > :last-child { margin-left: auto; }
+.kept-tools {
+  input[type="search"], select {
+    background-color: $paper;
+    border: 1px solid $line-strong;
+    border-radius: 24px;
+    color: $ink;
+    font: 14px/1.4 $wn-cn;
+    padding: 8px 14px;
+    min-height: 40px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  input[type="search"] { padding-left: 37px; }
+  input::placeholder { color: $ink-soft; opacity: .8; }
+  select { cursor: pointer; }
+  .kept-query { min-width: 0; position: relative; display: block; }
+  .kept-query::before, .kept-query::after {
+    content: ''; position: absolute; pointer-events: none; color: $muted;
+  }
+  .kept-query::before { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid; top: calc(50% - 9px); left: 14px; }
+  .kept-query::after { height: 1.5px; width: 7px; background: currentColor; top: calc(50% + 5px); left: 24px; transform: rotate(45deg); }
+  .kept-query input { display: block; width: 100%; margin: 0; }
+}
+@media (max-width: 760px) {
+  .kept-nav { gap: 6px 12px; font-size: 13px; }
+  .kept-tools input[type="search"] { font-size: 16px; }
+  .c-wn-page__head.kept-front { grid-template-columns: 30% minmax(0,1fr); gap: 12px 15px; }
+  .kept-front .c-wn-page__title { font-size: 23px; gap: 5px; }
+  .kept-front .c-wn-page__title i { font-size: 18px; }
+  .kept-front .c-wn-page__en { line-height: 1.2; }
+}
+@media (max-width: 370px) {
+  .kept-front .c-wn-page__title { font-size: 20px; }
+  .kept-front .c-wn-page__title i { display: none; }
+  .kept-front .c-wn-page__eyebrow { letter-spacing: .1em; }
+}

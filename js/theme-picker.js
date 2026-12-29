@@ -231,9 +231,10 @@
     if (!container) return;
     var favs = loadFavs();
     container.innerHTML = favs.map(function (f) {
-      return '<button class="c-palette-fav" data-hue="' + f.hue + '" title="应用此色" style="background:' + f.hex + '"></button>';
+      return '<button class="c-palette-fav" data-hue="' + f.hue + '" title="应用此色"></button>';
     }).join('');
-    container.querySelectorAll('.c-palette-fav').forEach(function (btn) {
+    container.querySelectorAll('.c-palette-fav').forEach(function (btn, i) {
+      btn.style.background = favs[i].hex;
       btn.addEventListener('click', function () {
         var hue = parseInt(this.getAttribute('data-hue'), 10);
         applyCustomHue(hue, true);
@@ -284,7 +285,7 @@
     var cards =
       '<button class="c-palette-card c-palette-card--winter" data-theme-id="' + WINTER_ID + '"' +
         ' aria-label="' + WINTER.cn + ' \u00b7 ' + WINTER.name + '"' +
-        ' style="--card-bg:' + WINTER.bg + ';--card-ac:' + WINTER.accent + '">' +
+        '>' +
         '<span class="c-palette-card__perfs">' + PERFS + '</span>' +
         '<span class="c-palette-card__body">' +
           '<span class="c-palette-card__dot"></span>' +
@@ -295,12 +296,12 @@
           '<span class="c-palette-card__bg-en">' + WINTER.bg_en + '</span>' +
           '<span class="c-palette-card__minis">' +
             '<span class="c-palette-card__mini">' +
-              '<i style="background:' + WINTER.text + '"></i>' +
+              '<i></i>' +
               '<span class="c-palette-card__mini-cn">' + WINTER.text_cn + '</span>' +
               '<span class="c-palette-card__mini-en">' + WINTER.text_en + '</span>' +
             '</span>' +
             '<span class="c-palette-card__mini">' +
-              '<i style="background:' + WINTER.muted + '"></i>' +
+              '<i></i>' +
               '<span class="c-palette-card__mini-cn">' + WINTER.muted_cn + '</span>' +
               '<span class="c-palette-card__mini-en">' + WINTER.muted_en + '</span>' +
             '</span>' +
@@ -313,7 +314,7 @@
       var charHref = baseurl + '/sam/many-faces/#' + (t.anchor || t.id);
       cards +=
         '<button class="c-palette-card" data-theme-id="' + t.id + '" aria-label="' + t.cn + ' · ' + t.name + '"' +
-          ' style="--card-bg:' + t.bg + ';--card-ac:' + t.accent + '">' +
+          '>' +
           '<span class="c-palette-card__perfs">' + PERFS + '</span>' +
           '<span class="c-palette-card__body">' +
             '<span class="c-palette-card__dot"></span>' +
@@ -326,12 +327,12 @@
             (t.text_cn && t.muted_cn
               ? '<span class="c-palette-card__minis">' +
                   '<span class="c-palette-card__mini">' +
-                    '<i style="background:' + t.text + '"></i>' +
+                    '<i></i>' +
                     '<span class="c-palette-card__mini-cn">' + t.text_cn + '</span>' +
                     '<span class="c-palette-card__mini-en">' + t.text_en + '</span>' +
                   '</span>' +
                   '<span class="c-palette-card__mini">' +
-                    '<i style="background:' + t.muted + '"></i>' +
+                    '<i></i>' +
                     '<span class="c-palette-card__mini-cn">' + t.muted_cn + '</span>' +
                     '<span class="c-palette-card__mini-en">' + t.muted_en + '</span>' +
                   '</span>' +
@@ -375,6 +376,17 @@
         '</div>' +
       '</div>';
 
+    // The private diary forbids inline style attributes in HTML. Paint only
+    // the same four swatches through CSS properties, without relaxing its policy.
+    var palette = [WINTER].concat(THEMES);
+    overlay.querySelectorAll('.c-palette-card').forEach(function (card, i) {
+      var t = palette[i];
+      card.style.setProperty('--card-bg', t.bg);
+      card.style.setProperty('--card-ac', t.accent);
+      card.querySelectorAll('.c-palette-card__mini i').forEach(function (dot, j) {
+        dot.style.background = j ? t.muted : t.text;
+      });
+    });
     document.body.appendChild(overlay);
     return { trigger: trigger, overlay: overlay };
   }
@@ -431,12 +443,16 @@
   function updateCurrentIndicator() {
     var pair = document.getElementById('js-palette-current-pair');
     if (!pair) return;
-    pair.innerHTML = currentSwatches().map(function (sw) {
+    var swatches = currentSwatches();
+    pair.innerHTML = swatches.map(function (sw) {
       return '<span class="c-palette-current__swatch">' +
-               '<span class="c-palette-current__dot" style="background-color:' + sw.color + '"></span>' +
+               '<span class="c-palette-current__dot"></span>' +
                '<span class="c-palette-current__name">' + sw.name + '</span>' +
              '</span>';
     }).join('');
+    pair.querySelectorAll('.c-palette-current__dot').forEach(function (dot, i) {
+      dot.style.backgroundColor = swatches[i].color;
+    });
   }
 
   function updateSwatchStates() {

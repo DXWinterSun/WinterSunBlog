@@ -1,197 +1,95 @@
-/* Page-local layout. Keep modern grid and subgrid syntax out of the shared Sass build. */
-.disc-shelf,
-.disc-shelf-detail {
-  color: var(--c-ink);
-  font: 400 1rem/1.4 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+/* Keep the compact 6 / 5 / 4 / 3 rows. The physical case sits on the ledge, the catalogue label below. */
+.disc-shelf,.disc-shelf-detail { --disc-font: 'EB Garamond','Noto Serif SC','Songti SC',Georgia,serif; }
+.disc-shelf[hidden],.disc-shelf [hidden],.disc-shelf-detail [hidden] { display:none!important; }
+.disc-shelf a,.disc-shelf-detail a { color:var(--c-accent-dark); }
+.disc-shelf a:focus-visible,.disc-shelf :is(button,input,select):focus-visible,.disc-shelf-detail button:focus-visible { outline:2px solid var(--c-accent); outline-offset:3px; }
+.disc-shelf .c-wn-page__head { margin-bottom: 26px; }
+.disc-shelf__controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:0 auto 14px; }
+.disc-shelf__search { flex:1 1 240px; max-width:360px; margin:0; }
+.disc-shelf__filters { display:flex; gap:8px; min-width:0; }
+.disc-shelf__filters label { min-width:0; }
+.disc-shelf__filters select { max-width:min(13rem,100%); }
+.disc-shelf__sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.disc-shelf__grid { --cols:6; --gutter:22px; display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:var(--gutter); }
+.disc-shelf__grid--rows { display:block; }
+.disc-shelf__row { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:var(--gutter); padding:15px 0 13px; }
+.disc-shelf__record { min-width:0; scroll-margin-top:6rem; }
+.disc-shelf__open { width:100%; min-width:0; border:0; background:transparent; margin:0; text-align:left; padding:0; display:block; cursor:pointer; color:var(--c-ink); }
+.disc-jewel { position:relative; display:block; margin:auto; width:92%; aspect-ratio:1; isolation:isolate; }
+/* One shelf segment per CD, as on the Winter's bookshelf. */
+.disc-shelf__row .disc-jewel::after {
+  content:""; position:absolute; top:100%; left:calc(-4.35% - var(--gutter)/2); right:calc(-4.35% - var(--gutter)/2);
+  height:9px; border-radius:1px;
+  background:linear-gradient(color-mix(in srgb,var(--c-ink) 11%,var(--c-paper)) 0 20%,color-mix(in srgb,var(--c-ink) 26%,var(--c-paper)));
+  box-shadow:0 7px 12px -5px rgba(var(--rgb-shadow),.32);
 }
-
-.disc-shelf { max-width: 76rem; margin: 0 auto; padding: clamp(12px, 2.7vw, 38px); }
-.disc-shelf [hidden], .disc-shelf-detail [hidden] { display: none !important; }
-.disc-shelf a, .disc-shelf-detail a { color: var(--c-accent-dark); }
-.disc-shelf a:focus-visible, .disc-shelf button:focus-visible,
-.disc-shelf input:focus-visible, .disc-shelf select:focus-visible,
-.disc-shelf-detail a:focus-visible, .disc-shelf-detail button:focus-visible {
-  outline: 2px solid var(--c-accent);
-  outline-offset: 3px;
+.disc-shelf__row .disc-shelf__record:first-child .disc-jewel::after { border-radius:4px 0 0 4px; }
+.disc-shelf__row .disc-shelf__record:last-child .disc-jewel::after { border-radius:0 4px 4px 0; }
+.disc-foil {
+  position:absolute; inset:4%; border-radius:50%; z-index:-1; border:1px solid #a6b9d2; transform:translateX(8%) rotate(var(--glint,0deg));
+  background:radial-gradient(circle,transparent 0 7%,#f4faff 7.5% 9%,#96a2b9 10% 13%,#dae0ea 14% 21%,#a1afc1 21.5% 22%,transparent 22.5% 67%,#eff9ff 68% 69%,#c6ccdf 70%),
+   repeating-conic-gradient(from -35deg,#c4ccdc 0deg,#fcfcff 24deg,#ced7e3 45deg,#b2f0f6 57deg,#f4d1ef 68deg,#fff3b2 80deg,#caf6d5 89deg,#cfceed 100deg,#fbf9fa 134deg,#bcc6d7 160deg,#c4ccdc 180deg);
+  mask-image:radial-gradient(circle,transparent 0 7%,black 7.5%); box-shadow:0 3px 8px #14212e38;
 }
-.disc-shelf__links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 14px; font-size: 13px; }
-.disc-shelf__header { margin-bottom: 14px; }
-.disc-shelf__header h1 {
-  margin: 0 0 6px;
-  color: var(--c-ink);
-  font: 700 clamp(2rem, 4.2vw, 3.125rem)/1.16 "Noto Serif SC", "Songti SC", serif;
-  letter-spacing: -.015em;
+.disc-shelf__cover,.disc-shelf-detail .disc-jewel img {
+  display:block; position:absolute; inset:0; width:100%; height:100%; border-radius:3px; box-sizing:border-box;
+  padding:2px 2px 2px 6%; border:1px solid #2d3741;
+  background:linear-gradient(90deg,#18212c 0%,#455463 1%,#14181f 3.5%,#586270 5%,#1f2730 6%);
+  box-shadow:0 5px 10px -3px rgba(var(--rgb-shadow),.38),1px 0 0 #ddd;
 }
-.disc-shelf__header p { margin: 0; color: var(--c-ink-soft); font-size: 13px; }
-.disc-shelf__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.disc-shelf__search { flex: 1 1 230px; min-width: 0; margin: 0; }
-.disc-shelf__search input,
-.disc-shelf__filters select {
-  box-sizing: border-box;
-  min-height: 37px;
-  border: 1px solid var(--c-line-strong);
-  border-radius: 7px;
-  background: var(--c-bg-soft);
-  color: var(--c-ink);
-  padding: 6px 10px;
-  font: inherit;
-  font-size: 14px;
+.disc-shelf__cover::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(111deg,#ffffff40,transparent 23%,transparent 66%,#ffffff24 80%,transparent); border:1px solid #ffffff45; }
+.disc-shelf__cover img { display:block; width:100%; height:100%; object-fit:contain; margin:0; background:#1b2025; }
+.disc-shelf__missing-art { display:grid; place-items:center; height:100%; color:#fff7e5; font:italic 16px/1.3 var(--disc-font); padding:6px; text-align:center; overflow-wrap:anywhere; }
+.disc-shelf__open:is(:hover,:focus-visible) .disc-foil { transform:translateX(29%) rotate(var(--glint,64deg)); }
+.disc-shelf__open:is(:hover,:focus-visible) .disc-shelf__cover { transform:translate(-4%,-5%) rotate(-3deg); }
+.disc-shelf__open:is(:hover,:focus-visible) .disc-shelf__album { color:var(--c-accent-dark); }
+.disc-shelf__label { display:grid; gap:3px; margin-top:19px; text-align:center; overflow-wrap:anywhere; }
+.disc-shelf__album { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font:600 17px/1.16 var(--disc-font); }
+.disc-shelf__artist { color:var(--c-ink-soft); font:italic 15px/1.18 var(--disc-font); }
+.disc-shelf__edition { color:var(--c-accent-dark); font:500 12px/1.4 var(--disc-font); }
+.disc-shelf__empty,.disc-shelf__foot { text-align:center; font:14px/1.65 var(--disc-font); color:var(--c-ink-soft); margin:28px auto 0; }
+.disc-shelf-detail { position:fixed; inset:0; margin:auto; padding:0; width:min(760px,calc(100% - 28px)); max-height:86vh; overflow:auto; border:1px solid var(--c-line-strong); border-radius:6px; color:var(--c-ink); background:var(--c-paper); box-shadow:0 18px 50px rgba(var(--rgb-shadow),.32); }
+.disc-shelf-detail::backdrop { background:#0c1425a8; backdrop-filter:blur(4px); }
+.disc-shelf-detail__panel { position:relative; display:grid; grid-template-columns:42% minmax(0,1fr); gap:32px; align-items:start; padding:34px 32px; font:15px/1.65 var(--disc-font); }
+.disc-shelf-detail__panel:has(img#js-disc-view-img[hidden]) { grid-template-columns:1fr; }
+.disc-shelf-detail .disc-jewel:has(img[hidden]) { display:none; }
+.disc-shelf-detail .disc-jewel { width:75%; margin:16px 0; }
+.disc-shelf-detail .disc-jewel img { object-fit:contain; transform:rotate(-3deg); }
+.disc-shelf-detail .disc-foil { transform:translateX(45%) rotate(var(--glint,28deg)); }
+.disc-shelf-detail form { position:absolute; top:6px; right:7px; margin:0; z-index:1; }
+.disc-shelf-detail__close { width:38px; height:38px; border:0; background:transparent; color:var(--c-ink-soft); font:400 28px/1 sans-serif; cursor:pointer; }
+.disc-shelf-detail__body { min-width:0; overflow-wrap:anywhere; }
+.disc-shelf-detail__body h2 { margin:7px 12px 5px 0; color:var(--c-ink); font:600 27px/1.1 var(--disc-font); }
+#js-disc-view-who { font-size:18px; font-style:italic; color:var(--c-accent-dark); }
+.disc-shelf-detail__body p { margin:7px 0; }
+.disc-shelf-detail__body dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 12px; margin:16px 0; font-size:14px; }
+.disc-shelf-detail__body dt { color:var(--c-ink-soft); }
+.disc-shelf-detail__body dd { margin:0; }
+.disc-shelf-detail__body .disc-shelf-detail__memo { margin:22px 0; background:color-mix(in srgb,#eec378 15%,var(--c-bg-soft)); padding:16px; white-space:pre-wrap; position:relative; transform:rotate(-1deg); }
+.disc-shelf-detail__memo::before { content:""; width:54px; height:15px; background:#eab66672; position:absolute; top:-7px; left:30%; transform:rotate(5deg); }
+.disc-editions { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0 0; }
+.disc-editions strong { flex-basis:100%; font-size:13px; font-weight:500; color:var(--c-ink-soft); }
+.disc-editions button { display:flex; align-items:center; gap:6px; padding:4px 7px 4px 4px; color:var(--c-accent-dark); background:var(--c-bg-soft); border:1px solid var(--c-line); font:13px/1.35 var(--disc-font); border-radius:3px; text-align:left; cursor:pointer; }
+.disc-editions button:hover { border-color:var(--c-accent); }
+.disc-editions img { width:32px; height:32px; object-fit:contain; }
+@media(prefers-reduced-motion:no-preference) {
+  .disc-foil,.disc-shelf__cover { transition:transform .38s ease; }
+  .disc-shelf-detail[open] .disc-foil { animation:disc-out .52s ease; }
+  @keyframes disc-out { from { transform:translateX(0) rotate(-32deg); } }
 }
-.disc-shelf__search input { width: 100%; }
-.disc-shelf__search input::placeholder { color: var(--c-ink-soft); }
-.disc-shelf__filters { display: flex; gap: 6px; }
-.disc-shelf__filters select { max-width: 11rem; }
-.disc-shelf__sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+@media(max-width:1000px) { .disc-shelf__grid { --cols:5; } }
+@media(max-width:780px) { .disc-shelf__grid { --cols:4; --gutter:16px; } }
+@media(max-width:570px) {
+  .disc-shelf__grid { --cols:3; --gutter:12px; }
+  .disc-shelf__row { padding:10px 0; }
+  .disc-shelf__album { font-size:15px; }
+  .disc-shelf__artist { font-size:13px; }
+  .disc-shelf__edition { font-size:11.5px; }
+  .disc-shelf__search { flex-basis:100%; max-width:none; }
+  .disc-shelf__filters { width:100%; }
+  .disc-shelf__filters label:first-child { flex:1; }
+  .disc-shelf__filters select { max-width:100%; width:100%; }
+  .disc-shelf-detail__panel { grid-template-columns:1fr; padding:20px; gap:8px; }
+  .disc-shelf-detail .disc-jewel { width:min(47vw,194px); margin:10px auto 15px; left:-8%; }
 }
-.disc-shelf__grid {
-  --cols: 6;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: 17px;
-}
-.disc-shelf__grid--rows { display: block; }
-.disc-shelf__row {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: 17px;
-  padding: 15px 0 10px;
-  border-bottom: 4px solid color-mix(in srgb, var(--c-accent) 56%, var(--c-line));
-}
-.disc-shelf__record { min-width: 0; scroll-margin-top: 5rem; }
-.disc-shelf__open {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
-}
-.disc-shelf__cover {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  aspect-ratio: 1;
-  width: 100%;
-  background: var(--c-bg-soft);
-  border: 1px solid var(--c-line);
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 2px 5px rgba(var(--rgb-shadow), .09);
-}
-.disc-shelf__cover img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; }
-.disc-shelf__open:hover .disc-shelf__cover { border-color: var(--c-accent-soft); }
-.disc-shelf__missing-art { padding: 8px; overflow-wrap: anywhere; text-align: center; }
-.disc-shelf__label {
-  display: grid;
-  grid-template-rows: 2.4em auto;
-  gap: 2px;
-  width: 100%;
-  min-width: 0;
-  font-size: 1.02rem;
-}
-.disc-shelf__album {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  font: 600 1em/1.2 "EB Garamond", "Noto Serif SC", Georgia, serif;
-}
-.disc-shelf__artist {
-  color: var(--c-ink-soft);
-  font-size: clamp(.5625rem, 3vw, .75rem);
-  line-height: 1.2;
-}
-.disc-shelf__edition {
-  color: var(--c-accent-dark);
-  font-size: clamp(.5625rem, 2.85vw, .7rem);
-  font-weight: 650;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-.disc-shelf__empty, .disc-shelf__foot { color: var(--c-ink-soft); font-size: 14px; margin: 16px 0 0; }
-
-@supports (grid-template-rows: subgrid) {
-  .disc-shelf__row { grid-template-rows: repeat(3, auto); row-gap: 0; }
-  .disc-shelf__row:has(.disc-shelf__edition:not([hidden])) { grid-template-rows: repeat(4, auto); }
-  .disc-shelf__row .disc-shelf__record,
-  .disc-shelf__row .disc-shelf__open {
-    display: grid;
-    grid-row: 1 / -1;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
-  .disc-shelf__row .disc-shelf__label {
-    grid-row: 2 / -1;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    margin-top: 6px;
-  }
-  .disc-shelf__row .disc-shelf__artist { padding-top: 3px; }
-  .disc-shelf__row .disc-shelf__edition { padding-top: 2px; }
-}
-
-.disc-shelf-detail {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  width: min(620px, calc(100% - 28px));
-  max-height: min(80vh, 650px);
-  overflow: auto;
-  border: 1px solid var(--c-line-strong);
-  border-radius: 10px;
-  background: var(--c-paper);
-  box-shadow: 0 18px 50px rgba(var(--rgb-shadow), .25);
-}
-.disc-shelf-detail::backdrop { background: rgba(var(--rgb-shadow), .52); }
-.disc-shelf-detail__panel { position: relative; display: grid; grid-template-columns: 160px 1fr; gap: 18px; align-items: start; padding: 22px; }
-.disc-shelf-detail__panel:has(> img[hidden]) { grid-template-columns: 1fr; }
-.disc-shelf-detail__panel > img { display: block; width: 100%; border-radius: 4px; border: 1px solid var(--c-line); }
-.disc-shelf-detail form { position: absolute; top: 5px; right: 7px; margin: 0; }
-.disc-shelf-detail__close { width: 38px; height: 38px; border: 0; background: transparent; color: var(--c-ink-soft); font: 400 28px/1 system-ui, sans-serif; cursor: pointer; }
-.disc-shelf-detail__body { min-width: 0; overflow-wrap: anywhere; }
-.disc-shelf-detail__body h2 { margin: 0 25px 5px 0; color: var(--c-ink); font: 600 1.55rem/1.12 "EB Garamond", "Noto Serif SC", Georgia, serif; }
-.disc-shelf-detail__body p { margin: 7px 0; font-size: 14px; }
-.disc-shelf-detail__body dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 10px 0; font-size: 14px; }
-.disc-shelf-detail__body dt { font-weight: 650; color: var(--c-ink-soft); }
-.disc-shelf-detail__body dd { margin: 0; }
-.disc-shelf-detail__memo { padding: 9px 0 1px 10px; border-left: 2px solid var(--c-accent-soft); white-space: pre-wrap; }
-
-@media (max-width: 1000px) {
-  .disc-shelf__grid { --cols: 5; }
-}
-@media (max-width: 780px) {
-  .disc-shelf__grid { --cols: 4; }
-}
-@media (max-width: 570px) {
-  .disc-shelf { padding: 12px 10px 22px; }
-  .disc-shelf__grid { --cols: 3; gap: 9px; }
-  .disc-shelf__row { column-gap: 9px; padding: 12px 0 9px; border-bottom-width: 3px; }
-  .disc-shelf__label { font-size: .98rem; }
-  .disc-shelf__search { flex-basis: 100%; }
-  .disc-shelf__search input { font-size: 16px; }
-  .disc-shelf__filters { width: 100%; }
-  .disc-shelf__filters label:first-child { flex: 1 1 auto; min-width: 0; }
-  .disc-shelf__filters select { min-height: 32px; max-width: 100%; }
-  .disc-shelf-detail__panel { grid-template-columns: 1fr; padding: 17px; gap: 13px; }
-  .disc-shelf-detail__panel > img { width: min(48vw, 210px); }
-}
-@media (max-width: 340px) {
-  .disc-shelf { padding-inline: 8px; }
-  .disc-shelf__row { column-gap: 7px; }
-  .disc-shelf__label { font-size: .92rem; }
-}
+@media(max-width:360px) { .disc-shelf__grid { --gutter:10px; } .disc-shelf__album { font-size:14px; } }

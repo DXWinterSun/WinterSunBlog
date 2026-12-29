@@ -129,6 +129,30 @@
       link.textContent = '去唱片墙看摘录和翻译 ›';
       details.links.appendChild(link);
     }
+    // Allow comparing physical editions of the same album without losing the shelf filter.
+    const editions = document.getElementById('js-disc-editions');
+    editions.replaceChildren();
+    editions.hidden = copies.get(albumKey(disc)) < 2;
+    if (!editions.hidden) {
+      const heading = document.createElement('strong');
+      heading.textContent = '柜里的其他版本';
+      editions.append(heading);
+      records.filter(r => r !== record && albumKey(r.disc) === albumKey(disc)).forEach(r => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        const img = r.card.querySelector('img');
+        if (img) button.append(img.cloneNode());
+        const edition = r.card.querySelector('.disc-shelf__edition').textContent;
+        button.append(edition || r.disc.ver || r.disc.album);
+        button.title = r.disc.ver || r.disc.album;
+        button.addEventListener('click', () => {
+          open(r, true);
+          view.scrollTop = 0;
+          view.querySelector('.disc-shelf-detail__close').focus({preventScroll:true});
+        });
+        editions.append(button);
+      });
+    }
     active = card;
     if (!view.open) view.showModal();
     if (updateHash) history.replaceState(null, '', '#' + card.id);
@@ -147,6 +171,18 @@
     }
   }
 
+  // Catch the direction of the light on the disc, never on the printed cover.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function glint(event) {
+    if (still.matches || event.pointerType === 'touch') return;
+    const surface = event.target.closest('.disc-shelf__open, .disc-shelf-detail__panel');
+    if (!surface) return;
+    const box = surface.getBoundingClientRect();
+    const angle = Math.atan2(event.clientY - box.top - box.height/2, event.clientX - box.left - box.width/2);
+    surface.style.setProperty('--glint', (angle * 0.65) + 'rad');
+  }
+  grid.addEventListener('pointermove', glint);
+  view.addEventListener('pointermove', glint);
   root.addEventListener('click', event => {
     const button = event.target.closest('.disc-shelf__open');
     if (button) open(byAnchor.get(button.closest('.disc-shelf__record').id), true);

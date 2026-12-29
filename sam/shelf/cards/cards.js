@@ -44,6 +44,31 @@
     $('series-names').innerHTML = [...new Set(data.cards.map(c=>c.series))].map(s=>'<option value="'+esc(s)+'">').join('');
   }
   function badges(c) { return '<span class="badge" data-kind="'+esc(c.kind)+'">'+esc(c.kind)+'</span><span class="badge">'+esc(c.variant || '版本待核对')+'</span>' + (c.number ? '<span class="badge">#'+esc(c.number)+'</span>' : ''); }
+  function pocket(c, owner) {
+    const id = esc(c.id), name = esc(c.name);
+    const variety = /橙/.test(c.variant) ? 'orange' :
+      ({'衣料卡':'fabric','异形卡':'cut','闪卡':'foil','编号卡':'gold','签名卡':'gold'}[c.kind] || 'story');
+    // The real reverse always wins. A note on ruled paper is explicitly not a card scan.
+    const reverse = c.backImage
+      ? '<img loading="lazy" alt="'+name+'背面" src="'+esc(c.backImage)+'">'
+      : '<span class="reverse-note"><b>收藏笔记</b><span>'+esc(c.note || [c.series,c.kind,c.variant].filter(Boolean).join(' · '))+'</span></span>';
+    return '<article class="card'+(selected.has(c.id)?' selected':'')+'" data-id="'+id+'" data-trim="'+variety+'">'+
+      '<div class="card-top">'+stockBadge(c)+'</div>'+
+      '<div class="sleeve"><button type="button" class="art" data-detail="'+id+'" aria-label="查看'+name+'详情">'+
+        '<span class="art-front"><img loading="lazy" src="'+esc(c.image)+'" alt="'+name+' · '+esc(c.variant)+'"></span>'+
+        '<span class="art-back" aria-hidden="true">'+reverse+'</span></button>'+
+        '<button type="button" class="turn" data-turn="'+id+'" aria-label="'+(c.backImage?'翻看背面':'翻看收藏笔记')+'" aria-pressed="false" title="'+(c.backImage?'翻看背面':'翻看收藏笔记')+'">↻</button></div>'+
+      '<div class="card-body"><p class="card-series">'+esc(c.series)+'</p><h2>'+name+'</h2><div class="badges">'+badges(c)+'</div>'+
+        '<p class="photo-source">'+esc(c.photo || '卡面图')+'</p>'+
+        '<div class="card-foot"><label class="select-card"><input type="checkbox" data-select="'+id+'" '+(selected.has(c.id)?'checked':'')+'>选入拼图</label><button data-save="'+id+'">保存单张</button></div>'+
+        (owner?'<div class="quantity-edit"><button data-receive="'+id+'" '+(!(stock(c).transit>0)||busy?'disabled':'')+'>收货1张</button><button data-order="'+id+'" '+(busy?'disabled':'')+'>新增在途</button><button class="edit" data-edit="'+id+'">编辑</button></div>':'')+
+      '</div></article>';
+  }
+  function selectionSummary(list) {
+    $('result').textContent = list.length+' 款卡面'+(selected.size ? ' · 已选 '+selected.size+' 款' : '');
+    $('clear-selection').hidden = !selected.size;
+    $('export-public').disabled = $('export-private').disabled = !list.length && !selected.size;
+  }
   function render() {
     const owned = data.cards.filter(c => c.quantity > 0), list = current(), owner = !!token();
     $('styles').textContent = owned.length;
@@ -51,11 +76,10 @@
     $('series-count').textContent = data.in_transit_pending ? '待核对' : owned.reduce((n,c) => n+(stock(c).transit||0),0);
     $('curator').textContent = owner ? '馆长模式 · 已开门' : '馆长入口';
     $('add').hidden = !owner;
-    $('result').textContent = list.length+' 款卡面'+(selected.size ? ' · 已选 '+selected.size+' 款' : '');
-    $('clear-selection').hidden = !selected.size;
-    $('export-public').disabled = $('export-private').disabled = !list.length && !selected.size;
+    selectionSummary(list);
+    document.querySelectorAll('[data-scope]').forEach(b => b.setAttribute('aria-pressed',String(scope===b.dataset.scope)));
     $('updated').textContent = '最近登记 '+data.updated;
-    $('grid').innerHTML = list.length ? list.map(c => '<article class="card'+(selected.has(c.id)?' selected':'')+'" data-id="'+esc(c.id)+'"><div class="card-top">'+stockBadge(c)+'</div><button class="art" data-detail="'+esc(c.id)+'" aria-label="查看'+esc(c.name)+'详情"><img loading="lazy" src="'+esc(c.image)+'" alt="'+esc(c.name+' · '+c.variant)+'"></button><div class="card-body"><p class="card-series">'+esc(c.series)+'</p><h2>'+esc(c.name)+'</h2><div class="badges">'+badges(c)+'</div><p class="photo-source">'+esc(c.photo || '卡面图')+'</p><div class="card-foot"><label class="select-card"><input type="checkbox" data-select="'+esc(c.id)+'" '+(selected.has(c.id)?'checked':'')+'>选入拼图</label><button data-save="'+esc(c.id)+'">保存单张</button></div>'+(owner?'<div class="quantity-edit"><button data-receive="'+esc(c.id)+'" '+(!(stock(c).transit>0)||busy?'disabled':'')+'>收货1张</button><button data-order="'+esc(c.id)+'" '+(busy?'disabled':'')+'>新增在途</button><button class="edit" data-edit="'+esc(c.id)+'" '+(busy?'disabled':'')+'>编辑</button></div>':'')+'</div></article>').join('') : '<p class="empty">这一页暂时没有卡，换个筛选看看。</p>';
+    $('grid').innerHTML = list.length ? list.map(c => pocket(c,owner)).join('') : '<p class="empty">这一页暂时没有卡，换个筛选看看。</p>';
     $('legacy-list').innerHTML = data.legacy.map(c => '<article class="legacy-item"><h3>'+esc(c.name)+'</h3><p>'+esc(c.spec)+'</p><p><strong>原记录 '+c.quantity+' 张</strong> · 待补卡面'+(c.shelfId==='seed-topps'?'；2/5是限编，不是两张。':'')+'</p></article>').join('');
   }
   function detailSides(c) {
@@ -66,7 +90,7 @@
     });
     return sides;
   }
-  function openDetail(c) {
+  function openDetail(c, side = 'front') {
     const sides = detailSides(c);
     const sideButtons = sides.length > 1
       ? '<div class="detail-sides" role="group" aria-label="卡片照片">'+sides.map((side,index)=>'<button type="button" data-detail-side="'+esc(side.key)+'" aria-pressed="'+(index===0?'true':'false')+'">'+esc(side.label)+'</button>').join('')+'</div>'
@@ -76,7 +100,7 @@
       : '';
     $('detail').dataset.cardId = c.id;
     $('detail-content').innerHTML = '<div class="detail-collection">'+stockBadge(c)+'</div><div class="detail-photo-controls">'+sideButtons+'<a id="detail-large" target="_blank" rel="noopener">查看大图 ↗</a></div><img id="detail-photo"><div class="eyebrow">'+esc(c.series)+'</div><h2>'+esc(c.name)+'</h2><div class="badges">'+badges(c)+'</div><p>'+esc(c.note)+'</p><p class="hint">'+esc(c.photo || '卡面图')+'</p><div class="detail-actions"><button data-detail-save="'+esc(c.id)+'">保存卡面图片</button>'+(token()?'<button data-detail-edit="'+esc(c.id)+'">修改记录</button>':'')+shelfLink+'</div>';
-    showDetailSide(c, 'front');
+    showDetailSide(c, side);
     $('detail').showModal();
   }
   function showDetailSide(c, side) {
@@ -230,8 +254,31 @@
   $('clear-selection').onclick=()=>{selected.clear();render();};
   $('search').oninput=render;$('series').onchange=render;$('kind').onchange=render;
   document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;document.querySelectorAll('[data-scope]').forEach(t=>t.classList.toggle('on',t===b));render();});
-  $('grid').addEventListener('change',e=>{const id=e.target.dataset.select;if(!id)return;e.target.checked?selected.add(id):selected.delete(id);render();});
-  $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const [action,id]of Object.entries(b.dataset)){if(action==='detail')openDetail(cardById(id));if(action==='save')exportImages([cardById(id)],false,true);if(action==='edit')edit(cardById(id));if(action==='receive')changeStock(id,'receive');if(action==='order')changeStock(id,'order');}});
+  $('grid').addEventListener('change',e=>{const id=e.target.dataset.select;if(!id)return;e.target.checked?selected.add(id):selected.delete(id);
+    e.target.closest('.card').classList.toggle('selected',e.target.checked);
+    selectionSummary(current());});
+  $('grid').addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const card=b.closest('.card');
+    for(const [action,id] of Object.entries(b.dataset)){
+      if(action==='turn') {
+        const back = card.classList.toggle('turned');
+        b.setAttribute('aria-pressed',String(back));
+        card.querySelector('.art-front').setAttribute('aria-hidden',String(back));
+        card.querySelector('.art-back').setAttribute('aria-hidden',String(!back));
+        const c = cardById(id);
+        b.title = back ? '翻回正面' : (c.backImage?'翻看背面':'翻看收藏笔记');
+        b.setAttribute('aria-label',b.title);
+        card.querySelector('.photo-source').textContent = back ? (c.backImage?'背面':'收藏笔记') : (c.photo || '卡面图');
+      }
+      if(action==='detail')openDetail(cardById(id),card.classList.contains('turned')?'back':'front');
+      if(action==='save')exportImages([cardById(id)],false,true);
+      if(action==='edit')edit(cardById(id));
+      if(action==='receive')changeStock(id,'receive');
+      if(action==='order')changeStock(id,'order');
+    }
+  });
   $('detail').addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(!b)return;

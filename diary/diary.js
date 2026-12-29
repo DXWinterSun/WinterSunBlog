@@ -43,29 +43,175 @@ function mode(name){for(const id of ["loading","setup","unlock","reading"])$(id)
 async function jsonFile(path,optional=false){
  const r=await fetch(path,{cache:"no-store",credentials:"omit"});if(r.status===404&&optional)return null;if(!r.ok)throw Error("Read failed");return r.json();
 }
-function show(entries){
- const dest=$("entries");dest.replaceChildren();
- const needle=$("search").value.toLocaleLowerCase().trim();
- let n=0;
- for(const e of entries){
-  if(!e||typeof e.title!=="string"||typeof e.date!=="string")continue;
-  const paras=Array.isArray(e.paragraphs)?e.paragraphs.filter(p=>typeof p==="string"):[];
-  if(needle&&!([e.date,e.title,...paras].join(" ").toLocaleLowerCase().includes(needle)))continue;
-  n++;
-  const card=element("article",undefined,"entry"), time=element("time",e.date);card.append(time,element("h2",e.title));
-  for(const p of paras)card.append(element("p",p,"body"));
-  for(const p of (e.photos||[])){
-   if(!p||!["image/jpeg","image/png","image/webp","image/gif"].includes(p.mime)||typeof p.data!=="string"||!(/^[A-Za-z0-9+/]+={0,2}$/).test(p.data))continue;
-   const fig=element("figure",undefined,"journal-photo"), img=element("img");img.src="data:"+p.mime+";base64,"+p.data;img.alt=String(p.alt||"日记照片");img.loading="lazy";fig.append(img);
-   if(p.alt)fig.append(element("figcaption",String(p.alt)));card.append(fig);
-  }
-  const links=element("p",undefined,"journal-links");
-  for(const link of (e.links||[])){try{const u=new URL(link.url);if(u.protocol!=="https:")continue;const a=element("a",String(link.label||"来源"));a.href=u.href;a.rel="noopener noreferrer";a.target="_blank";links.append(a);}catch{}}
-  if(links.childNodes.length)card.append(links);dest.append(card);
- }
- $("entrycount").textContent=n+" 篇";
- if(!n)dest.append(element("p",needle?"没有找到相符的片段。":"日记本刚刚打开，还没有新的日子。","empty"));
+// These references, thumbnails and filters belong to the current unlock only.
+// History marks a reader view without recording an entry id, title, date or query.
+let matches = [], cursor = -1, listY = 0, lastCard = null;
+const closedMeta = $("book-meta").textContent;
+const parasOf = e => Array.isArray(e.paragraphs) ? e.paragraphs.filter(p => typeof p === "string") : [];
+const validPhotos = e => Array.isArray(e.photos) ? e.photos.filter(p => p &&
+  ["image/jpeg","image/png","image/webp","image/gif"].includes(p.mime) &&
+  typeof p.data === "string" && /^[A-Za-z0-9+/]+={0,2}$/.test(p.data)) : [];
+const photoURL = p => "data:" + p.mime + ";base64," + p.data;
+const monthOf = e => /^\d{4}-\d{2}/.test(e.date) ? e.date.slice(0,7) : "";
+const sourceLine = s => /^根据.{0,42}(?:聊天|对话)(?:内容|记录)?整理[。.]?$/.test(s.trim());
+function weekday(date) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(date)) return "";
+  const d = new Date(date + "T12:00:00");
+  return isNaN(d) ? "" : "星期" + "日一二三四五六"[d.getDay()];
 }
+function indexBook() {
+  const months = [...new Set(data.map(monthOf).filter(Boolean))];
+  for (const m of months) $("month").add(new Option(m.replace("-", " 年 ") + " 月",m));
+  $("month").hidden = months.length < 2;
+  const years = months.map(m => m.slice(0,4));
+  const range = [...new Set([years[years.length-1], years[0]])].filter(Boolean).join("—");
+  $("book-meta").textContent = [data.length + " 篇", range].filter(Boolean).join(" · ");
+  document.body.classList.add("diary-open");
+  show(data);
+}
+function vignette(e, position) {
+  const art = $("vignettes").content;
+  const subjects = [
+    ["night", /月球|月亮|行星|宇宙|星空|航天|太阳|土卫|星球/i],
+    ["music", /专辑|音乐|旋律|唱片|歌|演唱会|CD|Goo Goo|The Fray/i],
+    ["letter", /信封|写信|邮件|心愿|喜欢|圣诞|生日/],
+    ["story", /故事|读书|阅读|小说|童年|小虎队|书店/],
+    ["shelf", /蓝光|电影|影碟|卡牌|收藏|DVD/i],
+    ["phone", /手机|电话|短信|通话|语音/]
+  ];
+  const subject = subjects.find(([,re]) => re.test(e.title));
+  const key = subject ? subject[0] : ["winter","story","letter","phone","shelf","music"][position % 6];
+  const drawing = art.querySelector('[data-art="' + key + '"]').cloneNode(true);
+  drawing.setAttribute("aria-hidden","true");
+  const sky = drawing.querySelector("#kept-sky");
+  if (sky) {
+    sky.id = "diary-sky-" + position;
+    drawing.querySelector('[fill="url(#kept-sky)"]').setAttribute("fill", "url(#" + sky.id + ")");
+  }
+  return drawing;
+}
+function action(label, cls, fn) {
+  const btn = element("button",label,cls);
+  btn.type = "button";
+  btn.addEventListener("click",fn);
+  return btn;
+}
+function show(entries) {
+  const dest = $("entries");
+  dest.replaceChildren();
+  const needle = $("search").value.toLocaleLowerCase().trim();
+  matches = [];
+  entries.forEach((e, position) => {
+    if ($("month").value && monthOf(e) !== $("month").value) return;
+    const paras = parasOf(e);
+    if (needle && ![e.date, e.title, ...paras].join(" ").toLocaleLowerCase().includes(needle)) return;
+    const index = matches.push(e)-1;
+    const card = action(undefined,"c-post",() => {
+      lastCard = card;
+      listY = window.scrollY;
+      try { history.pushState({diaryLeaf:true},""); } catch {}
+      openPage(index);
+    });
+    const media = element("span",undefined,"c-post__image-wrap");
+    const photos = validPhotos(e);
+    if (photos.length) {
+      const img = element("img");
+      img.alt = ""; img.loading = "lazy"; img.src = photoURL(photos[0]);
+      media.append(img);
+      media.append(element("span",photos.length + " 张","photo-count"));
+    } else media.append(vignette(e,position));
+    const text = element("span",undefined,"c-post__body");
+    const date = element("time",e.date.replaceAll("-","."),"c-post__meta");
+    const summary = paras.find(p => p.trim() && !sourceLine(p));
+    text.append(element("span",weekday(e.date),"c-post__eyebrow"), element("span",e.title,"c-post__title"));
+    if (summary) text.append(element("span",summary,"c-post__summary"));
+    text.append(date);
+    card.append(media,text);
+    dest.append(card);
+  });
+  $("entrycount").textContent = matches.length + " 篇";
+  if (!matches.length) dest.append(element("p",entries.length ? "没有找到相符的片段。" : "日记本刚刚打开，还没有新的日子。","empty"));
+}
+function openPage(index) {
+  if (!opened || !matches[index]) return;
+  cursor = index;
+  const e = matches[index], leaf = $("leaf");
+  $("catalogue").hidden = $("front").hidden = true;
+  $("return").hidden = leaf.hidden = false;
+  const article = element("article",undefined,"diary-paper");
+  const time = element("time",[e.date.replaceAll("-","."), weekday(e.date)].filter(Boolean).join("　"));
+  const title = element("h1",e.title);
+  title.tabIndex = -1;
+  article.append(time, title);
+  parasOf(e).forEach((p,i) => article.append(element("p",p,i === 0 && sourceLine(p) ? "diary-credit" : "diary-body")));
+  for (const p of validPhotos(e)) {
+    const fig = element("figure",undefined,"journal-photo"), img = element("img");
+    img.src = photoURL(p); img.alt = String(p.alt || "日记照片"); img.loading = "lazy";
+    const enlarge = action(undefined,"photo-open",() => {
+      const big = element("img");
+      big.alt = img.alt; big.src = img.src;
+      const close = action("×","close-photo",() => $("photo-view").close());
+      close.setAttribute("aria-label","收好照片");
+      $("photo-view").replaceChildren(close,big);
+      $("photo-view").showModal();
+    });
+    enlarge.append(img); fig.append(enlarge);
+    if (p.alt) fig.append(element("figcaption",String(p.alt)));
+    article.append(fig);
+  }
+  const links = element("p",undefined,"journal-links");
+  for (const link of (Array.isArray(e.links) ? e.links : [])) {
+    try {
+      const u = new URL(link.url);
+      if (u.protocol !== "https:") continue;
+      const a = element("a",String(link.label || "来源"));
+      a.href = u.href; a.rel = "noopener noreferrer"; a.target = "_blank"; links.append(a);
+    } catch {}
+  }
+  if (links.childNodes.length) article.append(links);
+  const nav = element("nav",undefined,"leaf-nav");
+  nav.setAttribute("aria-label","翻页");
+  const prev = action("‹ 上一篇","",() => openPage(index-1));
+  const next = action("下一篇 ›","",() => openPage(index+1));
+  prev.disabled = !index; next.disabled = index === matches.length-1;
+  if (!prev.disabled) prev.title = matches[index-1].title;
+  if (!next.disabled) next.title = matches[index+1].title;
+  nav.append(prev,action("目录 · " + (index+1) + " / " + matches.length,"",backToIndex),next);
+  leaf.replaceChildren(article,nav);
+  title.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function catalogue() {
+  $("leaf").replaceChildren();
+  $("return").hidden = $("leaf").hidden = true;
+  $("front").hidden = $("catalogue").hidden = false;
+  cursor = -1;
+  if (lastCard) {
+    lastCard.focus({preventScroll:true});
+    window.scrollTo(0,listY);
+    lastCard = null;
+  }
+}
+function backToIndex() {
+  if (history.state?.diaryLeaf) history.back();
+  else catalogue();
+}
+$("return").addEventListener("click",backToIndex);
+$("month").addEventListener("change",() => show(data));
+$("photo-view").addEventListener("close",() => $("photo-view").replaceChildren());
+$("photo-view").addEventListener("click",ev => { if (ev.target === $("photo-view")) $("photo-view").close(); });
+window.addEventListener("popstate",() => {
+  if (!opened) return;
+  if ($("photo-view").open) $("photo-view").close();
+  if (cursor !== -1) catalogue();
+});
+document.addEventListener("keydown",ev => {
+  if (cursor === -1 || ev.defaultPrevented || ev.altKey || ev.metaKey || ev.ctrlKey ||
+      $("photo-view").open || $("js-palette-overlay")?.getAttribute("aria-hidden") === "false") return;
+  if (ev.key === "Escape") backToIndex();
+  if (ev.key === "ArrowLeft") openPage(cursor-1);
+  if (ev.key === "ArrowRight") openPage(cursor+1);
+}, true);
 async function start(){
  if(!crypto.subtle){$("loadingtext").textContent="需要使用支持安全加密的现代浏览器。";return;}
  try{vault=await jsonFile("vault.json",true);if(!vault){mode("setup");return;}validateVault(vault);mode("unlock");}
@@ -110,11 +256,31 @@ $("unlockform").addEventListener("submit",async ev=>{
    results.push(...await decryptEntry(vault,key,e));
   }
   if(thisGen!==generation)return;
-  data=results.sort((a,b)=>String(b.date).localeCompare(String(a.date)));opened=true;$("search").value="";show(data);mode("reading");$("unlockstatus").textContent="";
+  data=results.filter(e=>e && typeof e.title==="string" && typeof e.date==="string").sort((a,b)=>String(b.date).localeCompare(String(a.date)));opened=true;$("search").value="";indexBook();mode("reading");$("unlockstatus").textContent="";
  }catch{$("unlockstatus").textContent="已开锁，但有日记暂时读取失败。请刷新重试，不会覆盖任何内容。";}
  finally{btn.disabled=false;}
 });
 $("search").addEventListener("input",()=>show(data));
-function lock(){generation++;opened=false;data=[];$("entries").replaceChildren();$("search").value="";$("password").value="";mode("unlock");}
-$("lock").addEventListener("click",lock);window.addEventListener("pagehide",()=>{if(opened)lock();});
+function lock() {
+  generation++;
+  opened = false;
+  try { if (history.state?.diaryLeaf) history.replaceState(null,""); } catch {}
+  data = []; matches = []; lastCard = null; listY = 0;
+  if ($("photo-view").open) $("photo-view").close();
+  $("photo-view").replaceChildren();
+  catalogue();
+  $("entries").replaceChildren();
+  $("month").options.length = 1;
+  $("month").value = "";
+  $("entrycount").textContent = $("search").value = $("password").value = "";
+  $("book-meta").textContent = closedMeta;
+  document.body.classList.remove("diary-open");
+  mode("unlock");
+  window.scrollTo(0,0);
+}
+$("lock").addEventListener("click",lock);
+window.addEventListener("pagehide",() => {
+  if (opened) lock();
+  else { generation++; $("password").value = ""; $("unlockstatus").textContent = ""; }
+});
 start();

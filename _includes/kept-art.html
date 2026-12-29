@@ -1,0 +1,109 @@
+{%- comment -%} 沿用 wn-cover-art 的正方形画幅。小物件在入口、扉页和书桌共用。 {%- endcomment -%}
+{% case include.key %}
+{% when 'shelf' %}
+  {% include sam-toy-art.html key='shelf' %}
+{% when 'diary' %}
+<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kept-sky" x2="0" y2="1">
+      <stop stop-color="#233453"/><stop offset=".56" stop-color="#466692"/><stop offset=".87" stop-color="#d99793"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#kept-sky)" d="M0 0h240v240H0z"/>
+  <g fill="#fff9ed">
+    <circle cx="30" cy="32" r="1.6"/><circle cx="108" cy="31" r="1.4"/><circle cx="156" cy="18" r="1"/><circle cx="76" cy="75" r="1.4"/><circle cx="216" cy="80" r="1.7"/>
+    <circle cx="30" cy="117" r="2"/><circle cx="127" cy="109" r="1"/><circle cx="184" cy="139" r="2"/><circle cx="218" cy="35" r="1"/><circle cx="144" cy="149" r="1.2"/><circle cx="56" cy="142" r="1"/>
+    <path d="M58 40l2 7 6 2-6 2-2 7-2-7-6-2 6-2zm136 58 1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z"/>
+  </g>
+  <g transform="translate(157 64) rotate(-22)">
+    <ellipse rx="56" ry="12" fill="none" stroke="#eda967" stroke-width="4"/>
+    <circle r="32" fill="#ffc773"/>
+    <path d="M-31-8a32 32 0 0 1 62 0Q0-2-31-8" fill="#ffe0a3"/>
+    <path d="M-32 3q32 5 64 0a32 32 0 0 1-64 0" fill="#ee9c67"/>
+    <path d="M-56 0a56 12 0 0 0 112 0" fill="none" stroke="#fff0c6" stroke-width="5"/>
+    <path d="M-60 0a60 15 0 0 0 120 0" fill="none" stroke="#fff0c6" stroke-width="1.5"/>
+  </g>
+  <path d="M88 169q33-30 2-32c-22-1-8 30 21 2s22-32 34-41" stroke="#fff4dd" stroke-dasharray="3 5" stroke-linecap="round" stroke-width="1.5" fill="none"/>
+  <g class="kept-plane"><path d="M103 104l29 4-18 20-1-14z" fill="#fff"/><path d="M113 114l19-6-16 10-2 10z" fill="#afc8da"/></g>
+  <path d="M0 184q47-38 105-9t135-16v81H0z" fill="#c4d7e6"/>
+  <path d="M0 176q50 26 110 15t130-14v63H0z" fill="#e7f2f8"/>
+  <g fill="#294967"><path d="M47 143l-12 28h5l-11 21h36l-11-21h5zm120 17-10 24h5l-9 18h28l-9-18h5zm22-19-14 32h6l-11 24h38l-11-24h6z"/></g>
+  <path d="M63 197v-26l25-21 25 21v26" fill="#b4595e"/><path fill="#773e4c" d="M113 171l-25-21h34l19 21v26h-28z"/>
+  <path fill="#fff9f0" d="M54 172l34-30h34l26 30h-38l-22-20-22 20z"/>
+  <path fill="#663f4b" d="M77 194v-16a5 5 0 0 1 11 0v16z"/><path fill="#ffdc84" d="M84 160h7v8h-7zm12 16h9v10h-9zm24 0h12v10h-12z"/>
+  <path d="M0 205q71-21 147-5t93-2v42H0" fill="#fffdf5"/>
+  <path d="M83 194q30 5 20 12t12 34h32q-49-20-35-29t-29-17" fill="#dcebf3"/>
+  <g class="kept-clasp"><path d="M240 116h-19a14 14 0 0 0 0 28h19" fill="#bf6876" stroke="#913f57"/>
+    <path class="kept-shackle" d="M215 129v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#ffe5a0" stroke-width="2.8" stroke-linecap="round"/>
+    <rect x="211" y="127" width="18" height="13" rx="3" fill="#f4c56c"/>
+    <path fill="#76445a" d="M219 134a2 2 0 1 1 2 0l1 3h-4z"/>
+  </g>
+</svg>
+{% when 'discs' %}
+<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kept-foil" x2=".95" y2=".65">
+      <stop stop-color="#d4e0ed"/><stop offset=".22" stop-color="#fff"/><stop offset=".39" stop-color="#b2c7e6"/><stop offset=".58" stop-color="#e8fbf6"/><stop offset="1" stop-color="#a2b5d6"/>
+    </linearGradient>
+    <linearGradient id="kept-iris"><stop stop-color="#f1accb"/><stop offset=".32" stop-color="#ffea9a"/><stop offset=".6" stop-color="#8ceacb"/><stop offset="1" stop-color="#ae9cef"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="#22354e"/>
+  <g fill="white" opacity=".85"><circle cx="30" cy="36" r="2"/><circle cx="80" cy="50" r="1"/><circle cx="202" cy="55" r="2"/><circle cx="206" cy="196" r="2"/><circle cx="164" cy="210" r="1.5"/><circle cx="25" cy="205" r="1.5"/><circle cx="62" cy="222" r="1"/></g>
+  <g transform="translate(153 126)">
+    <g class="kept-foil">
+      <circle r="65" fill="url(#kept-foil)" stroke="#f4faff" stroke-width="2"/>
+      <path d="M0 0L-5-64a64 64 0 0 1 42 12zm0 0L5 64a64 64 0 0 1-42-12z" fill="url(#kept-iris)"/>
+      <path d="M0 0L64-8a64 64 0 0 1-3 27z" fill="#fff" opacity=".75"/>
+      <circle r="59" fill="none" stroke="#8795bc" stroke-width="1"/>
+      <circle r="21" fill="#a3b8ce" stroke="#fff" stroke-width="3"/><circle r="12" fill="#22354e" stroke="#ddebf9" stroke-width="4"/>
+    </g>
+  </g>
+  <g transform="rotate(-6 87 128)">
+    <rect x="28" y="69" width="121" height="121" rx="3" fill="#132236" opacity=".55"/>
+    <rect x="25" y="65" width="120" height="120" fill="#5591b0" stroke="#c0d4e5" stroke-width="2" rx="2"/>
+    <path d="M34 66h109v118H34z" fill="#a1d3d3"/><circle cx="90" cy="112" r="27" fill="#ffe293"/>
+    <path fill="#5086a1" d="M34 153l36-38 12 12 21-31 40 48v40H34"/>
+    <path fill="#fff" d="M88 119l15-23 17 21-12-5-5 5-6-5z"/>
+    <path fill="#284566" d="M34 137q51 30 109-2v49H34"/>
+    <path d="M62 164h58m-44 7h29" stroke="#fae2a0" stroke-width="3"/><path d="M35 66v118m-6-118v118" stroke="#e7fbff" opacity=".6"/>
+  </g>
+  <path d="M160 54V28l25-6v23a7 5 0 1 1-4-4V30l-17 4v20a7 5 0 1 1-4-4zM48 24l3 9 8 3-8 2-3 9-3-9-8-2 8-3z" fill="#f4ce6d"/>
+</svg>
+{% when 'cards' %}
+<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" fill="#c8dbee"/>
+  <g fill="#fff"><circle cx="27" cy="35" r="2.5"/><circle cx="110" cy="25" r="2"/><circle cx="211" cy="70" r="2"/><circle cx="24" cy="191" r="1.6"/><circle cx="196" cy="210" r="2.5"/></g>
+  <g transform="rotate(-16 120 180)"><rect x="57" y="58" width="103" height="137" rx="7" fill="#325581"/><rect x="64" y="65" width="89" height="123" rx="3" fill="none" stroke="#b1d5f1" stroke-width="2"/></g>
+  <g transform="rotate(17 120 180)"><rect x="93" y="58" width="102" height="137" rx="7" fill="#c46273"/><rect x="100" y="65" width="88" height="123" rx="3" fill="none" stroke="#f5b0ac" stroke-width="2"/></g>
+  <g class="kept-topcard">
+    <rect x="69" y="42" width="111" height="155" rx="6" fill="#182c48"/>
+    <rect x="73" y="46" width="103" height="147" rx="4" fill="#fffaf0"/>
+    <rect x="81" y="54" width="87" height="105" rx="3" fill="#e9b451"/>
+    <path d="M86 154V59h77v95z" fill="#d8e7ef"/>
+    <path d="M89 154v-20l27-12h16l28 12v20z" fill="#c2a078"/><path d="M110 125l14 29 15-29-7-5h-16z" fill="#fff"/>
+    <path d="M119 126h10l-2 6 3 11-6 11-6-11 3-11z" fill="#aa5259"/>
+    <path d="M103 94q-1-22 20-22t22 22v9q-4 18-21 19t-21-21z" fill="#efc596"/>
+    <path d="M103 102q-8-19 2-27 9-10 30-6 13 4 10 26l-6-11q-17 6-31-1z" fill="#724931"/>
+    <path d="M103 94h17v9h-17zm24 0h17v9h-17zm-7 3h7" fill="#fff" fill-opacity=".6" stroke="#20324a" stroke-width="2.6"/>
+    <path d="M120 111q6 4 11-1" stroke="#aa6253" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <path d="M99 171h51m-41 8h31" stroke="#6f8197" stroke-width="2.5"/>
+    <path d="M159 44l4 11 12 1-10 7 3 12-9-7-10 7 4-12-10-7 12-1z" fill="#edb038"/>
+  </g>
+  <path fill="#fff" d="M49 39l3 9 9 3-9 3-3 9-3-9-9-3 9-3zm148-17 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+</svg>
+{% when 'library' %}
+<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" fill="#d9ede7"/>
+  <g fill="#fff"><circle cx="38" cy="45" r="2"/><circle cx="215" cy="32" r="2"/><circle cx="28" cy="161" r="1.6"/><circle cx="205" cy="193" r="2.5"/><circle cx="156" cy="219" r="1.5"/></g>
+  <g transform="rotate(-8 120 140)">
+    <rect x="47" y="137" width="155" height="46" rx="6" fill="#316965"/><path d="M197 143H62q-16 17 0 34h135z" fill="#fff7df"/>
+    <path d="M77 154h119m-112 11h112" stroke="#e1d4b7" stroke-width="2"/><path d="M157 142v51l11-9 11 9v-51z" fill="#c05f56"/>
+    <rect x="62" y="97" width="123" height="40" rx="6" fill="#ca7662"/><path d="M67 103h106q13 14 0 28H67z" fill="#fff8e7"/>
+    <path d="M95 104v17l8-6 8 6v-17z" fill="#e9b451"/>
+    <rect x="43" y="67" width="144" height="32" rx="4" fill="#3e6381"/><path d="M67 68v30m94-30v30" stroke="#f1bf72" stroke-width="4"/><path d="M89 83h52" stroke="#fff" stroke-width="3"/>
+  </g>
+  <g transform="rotate(14 140 61)" fill="none" stroke="#805837" stroke-width="4">
+    <circle cx="119" cy="52" r="17"/><circle cx="165" cy="52" r="17"/><path d="M136 52q6-5 12 0m-46 0h-7m87 0h6"/>
+  </g>
+</svg>
+{% endcase %}

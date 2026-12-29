@@ -1,0 +1,8 @@
+{%- comment -%}
+  书桌与收藏沿用 Winter's 的实物书封、书脊、搁板。封面的颜色固定，书外跟随「换个心情」。
+  key 为 diary / discs / cards / shelf / library，line 是名牌第二行（锁上时不印日记篇数）。
+{%- endcomment -%}
+<span class="c-wn-book kept-{{ include.key }}" aria-hidden="true">
+  <span class="c-wn-book__art">{% include kept-art.html key=include.key %}</span>
+  <span class="c-wn-book__plate"><i>{{ include.name }}</i><b>{{ include.line }}</b></span>
+</span>
