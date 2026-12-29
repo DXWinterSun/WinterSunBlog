@@ -69,7 +69,27 @@
     width: 100%;
     text-overflow: ellipsis;
     font-size: 16px;
-    padding: 0 3px 0 32px;
+    padding: 0 3px 0 34px;
+  }
+  // macOS 原生下拉框可能忽略左内边距。仅在显示定位图标时自绘箭头。
+  @media not all and (max-width:480px) {
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 26px;
+    }
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      width: 7px;
+      height: 7px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      pointer-events: none;
+    }
+    &::before { transform: translateY(-2px) rotate(225deg); }
+    &::after { transform: translateY(2px) rotate(45deg); }
   }
   option, optgroup { color: #22384a; background: #fffaf1; }
 }
