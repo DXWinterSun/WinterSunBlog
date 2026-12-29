@@ -155,68 +155,77 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
   span { font-family: $lb-cn; font-size: 14px; line-height: 1.6; }
 }
 
-/* ── 常去的地方：一排小方块 ── */
-/* ── 冬的口袋：三个内袋（2026-10-14 Winter 选的「装满、分三个内袋」＋「随心情上色」）──
-   标记在 _includes/pocket.html，门厅和「关于我」页共用。三个内袋各染一点颜色：翻一翻、玩一玩从主题色调，
-   记一记从冬阳金调（都极淡，只够分得开）；用 color-mix 接 $accent / $gold，所以 AU 系列页、换个心情都跟着走。 */
-.c-pocket { display: grid; gap: 16px; min-width: 0; }
-.c-pocket__bag {
-  --pk-tint: #{$accent};
-  --pk-mix: 7%;
-  display: grid;
-  gap: 8px;
+/* 口袋像一本有分色索引的手册。文字与搜索来自同一张表。 */
+.c-pocket {
+  --sheet: color-mix(in srgb, var(--c-paper) 96%, var(--c-gold));
+  position: relative;
   min-width: 0;
-  padding: 10px 10px 10px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--pk-tint) var(--pk-mix), $paper);
-  border: 1px solid color-mix(in srgb, var(--pk-tint) 28%, $line);
-}
-.c-pocket__bag--play { --pk-mix: 13%; }
-.c-pocket__bag--note { --pk-tint: #{$gold}; --pk-mix: 11%; }
-.c-pocket__name {
-  margin: 0 2px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   font-family: $lb-cn;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  color: color-mix(in srgb, var(--pk-tint) 72%, $ink);
-  i { font-style: normal; font-family: $lb-emoji; font-size: 13px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid $accent; outline-offset: 1px; }
+  [hidden] { display: none !important; }
 }
-.c-pocket__tiles {
+.c-pocket__tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  a {
-    display: grid;
-    justify-items: center;
-    gap: 3px;
-    min-width: 0;
-    padding: 10px 2px 8px;
-    border-radius: 11px;
-    border: 1px solid color-mix(in srgb, var(--pk-tint) 22%, $line);
-    background: $paper;
-    font-family: $lb-cn;
-    font-size: 13px;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  align-items: end;
+  gap: 3px;
+  padding: 0 5px;
+  button {
+    --flag: var(--c-accent);
     color: $ink-soft;
-    text-decoration: none;
-    text-align: center;
-    line-height: 1.3;
-    transition: transform .2s ease, border-color .2s ease, color .2s ease;
-    &:hover { transform: translateY(-2px); border-color: var(--pk-tint); color: color-mix(in srgb, var(--pk-tint) 80%, $ink); }
-    &:focus-visible { outline: 3px solid $accent; outline-offset: 2px; }
+    font: 500 14px/1.4 $lb-cn;
+    background: color-mix(in srgb,var(--flag) 14%, $paper);
+    border: 1px solid color-mix(in srgb,var(--flag) 25%, $line);
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    padding: 9px 0 8px;
+    cursor: pointer;
+    min-width: 0;
+    &:nth-child(2) { --flag: #d78c56; }
+    &:nth-child(3) { --flag: #b45270; }
+    &:nth-child(4) { --flag: #28817a; }
+    &:nth-child(5) { --flag: #7d68ac; }
+    &:nth-child(6) { --flag: #c79227; }
+    &:hover { color: $ink; background: color-mix(in srgb,var(--flag) 24%,$paper); }
+    &[aria-pressed=true] {
+      background: var(--sheet); color: $ink; font-weight: 600; border-color: $line;
+      box-shadow: inset 0 3px color-mix(in srgb,var(--flag) 75%, $accent);
+      padding: 12px 0 10px; position:relative; z-index:1; bottom:-1px;
+    }
   }
-  i { font-style: normal; font-family: $lb-emoji; font-size: 22px; line-height: 1.2; }
 }
-/* 「关于我」页上同一只口袋：页面宽，三个内袋并排 */
-.c-about__map { margin: 0 0 56px; }
-.c-about__map .c-pocket { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-.c-about__map .c-pocket__tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media only screen and (max-width: 900px) {
-  .c-about__map .c-pocket { grid-template-columns: 1fr; }
-  .c-about__map .c-pocket__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.c-pocket__sheet {
+  background: var(--sheet); padding: 17px 19px 13px;
+  border: 1px solid $line; border-radius: 6px 6px 12px 7px;
+  box-shadow: 1px 3px 0 $paper,1px 4px 0 $line,2px 6px 0 $paper,2px 7px 0 $line,0 14px 25px -16px rgba(var(--rgb-shadow),.28);
+}
+.c-pocket__sheet + .c-pocket__sheet { margin-top: 18px; }
+.c-pocket__tabs:not([hidden]) ~ .c-pocket__sheet { margin-top: 0; }
+.c-pocket__label {
+  display: flex; align-items: center; gap: 16px; padding: 0 0 13px 2px; border-bottom: 1px solid $line-strong;
+  h3 { color: $ink; font: 600 19px/1.4 $lb-cn; letter-spacing:.045em; margin:0; }
+  h3 i { display:block; font: italic 16px/1.25 'EB Garamond', Georgia, serif; color: $accent-dark; letter-spacing:.035em; margin-bottom:3px; }
+}
+.c-pocket__photo {
+  width: 58px; flex:none; transform:rotate(-5deg); border-radius:2px; background:white;
+  padding: 3px 3px 7px; position:relative; box-shadow:0 2px 6px rgba(25,34,63,.24);
+  &::before { content:""; position:absolute; top:-3px; width:26px; height:9px; background:rgba(219,191,140,.7); left:16px; transform:rotate(8deg); }
+  svg { width:100%; height:auto; display:block; }
+}
+.c-pocket__page { margin-left:auto; font:italic 23px/1 'EB Garamond', Georgia, serif; color:$muted; }
+.c-pocket__links {
+  display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px;
+  a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; padding:12px 4px; border-bottom:1px dashed $line-strong; color:$ink; text-decoration:none; }
+  a:nth-child(odd):nth-last-child(2), a:last-child { border-bottom:0; }
+  a:hover b { color:$accent-dark; }
+  a:hover b::after { transform:translateX(3px); }
+  b { font: 600 16px/1.4 $lb-cn; letter-spacing:.08em; }
+  b::after { content:"›"; display:inline-block; font:400 17px/1 Georgia,serif; margin-left:8px; color:$accent; transition: transform .18s; }
+  span { font: 400 13px/1.45 $lb-cn; color:$ink-soft; }
+}
+.c-about__map { margin:0 auto 56px; max-width:680px; }
+.c-lobby__pocket { scroll-margin-top:115px; }
+@media(max-width:560px){
 }
 
 /* ── 关于我：小卡 + 写信 ── */
@@ -296,11 +305,6 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
   .c-lobby-resume { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 7px; }
   .c-lobby-resume__chapter { font-size: 15.5px; }
   .c-lobby-upd__day { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
-  .c-pocket { gap: 12px; }
-  .c-pocket__bag { padding: 8px; gap: 6px; }
-  .c-pocket__tiles { gap: 6px; }
-  .c-pocket__tiles a { font-size: 12px; padding: 9px 2px 7px; border-radius: 10px; }
-  .c-pocket__tiles i { font-size: 20px; }
   /* 手机上两本一行：字收一档，书脊线圈也收窄一点 */
   .c-notes__grid { gap: 14px; }
   .c-notes__grid .c-wn-notebook { min-height: 196px; padding: 14px 10px 12px 26px; box-shadow: inset 11px 0 0 var(--nb-spine), 0 8px 20px rgba(var(--rgb-shadow), 0.16); }
@@ -313,7 +317,7 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
   .c-notes__grid .c-wn-notebook__meta b { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .c-lobby-resume, .c-pocket__tiles a, .c-lobby-upd__stamp { transition: none; }
+  .c-lobby-resume, .c-pocket__links b::after, .c-lobby-upd__stamp { transition: none; }
 }
 
 /* ── 🪑 书桌：本子都摊在一张桌子上（2026-10-14，Winter：「desk 是不是可以做一个整体的桌面的感觉，正好上面都是笔记本呢」）──
@@ -409,4 +413,76 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
 }
 @media (prefers-reduced-motion: reduce) {
   .c-desk__steam path { animation: none; opacity: .5; }
+}
+
+/* 手机先看到目录；书签与生日特辑保留在前面。 */
+.c-lobby__news { scroll-margin-top:118px; }
+.c-lobby__pocket .c-shelf__count { display: none; }
+.c-hero[data-hero-id="all"], .c-hero.c-desk-hero {
+  padding: 45px 0 38px;
+  .c-hero__portrait { width:76px; height:76px; margin-bottom:20px; }
+  .c-hero__eyebrow { margin-bottom:14px; }
+  .c-hero__title { margin-bottom:17px; }
+  .c-hero__byline { margin-bottom:0; }
+  .c-hero__lede { margin-top:16px; font-size:19px; }
+  .c-hero__role { margin-top:12px; }
+}
+.c-desk .c-notes__label {
+  position:relative; z-index:2; margin:0 auto 19px; padding:5px 16px; width:fit-content;
+  font:600 16px/1.5 $lb-cn; letter-spacing:.08em; color:#4f3a27;
+  background:#fff3d6; box-shadow: 1px 2px 4px rgba(43,20,6,.19);
+  transform:rotate(-1deg);
+  i { margin-left:9px; color:#865538; font:italic 15px/1.4 Georgia,serif; letter-spacing:.025em; }
+  &::before, &::after { content:""; display:block; position:absolute; width:13px; height:101%; top:0; opacity:.58; background:repeating-linear-gradient(45deg,#d3b979,#d3b979 2px,#ffe9a8 2px,#ffe9a8 4px); }
+  &::before { left:-6px; transform:rotate(-9deg); }
+  &::after { right:-5px; transform:rotate(7deg); }
+}
+.c-desk .c-notes__grid + .c-notes__label { margin-top:38px; transform:rotate(.7deg); }
+.c-notes .c-desk { padding-bottom:110px; }
+.desk-drawer {
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 22px;
+  margin:30px auto 0; color:$ink-soft; font:14px/1.8 $lb-cn;
+  h2 { font:600 16px/1.6 $lb-cn; margin:0; }
+  span { display:flex; gap:16px; }
+  a { color:$accent-dark; text-decoration:none; border-bottom:1px dotted $accent-soft; }
+}
+@media(max-width:900px) {
+  .c-lobby .c-lobby__main, .c-lobby .c-lobby__side { display:contents; }
+  .c-lobby__pocket .c-shelf__count { display:inline-flex; }
+  .c-lobby__pocket { order:1; }
+  .c-lobby__news { order:2; }
+  .c-lobby__side > .c-lobby__block:last-child { order:3; }
+}
+@media(max-width:720px) {
+  .c-hero[data-hero-id="all"], .c-hero.c-desk-hero {
+    padding:26px 0 25px;
+    .c-hero__portrait { width:58px; height:58px; margin-bottom:14px; }
+    .c-hero__eyebrow { font-size:10.5px; margin-bottom:9px; }
+    .c-hero__title { font-size:36px; margin-bottom:12px; text-wrap:balance; }
+    .c-hero__lede { margin-top:12px; font-size:15px; }
+    .c-hero__role { font-size:10px; margin-top:10px; letter-spacing:.12em; }
+  }
+  .c-notes .c-desk { padding-bottom:82px; }
+  .c-desk .c-notes__label { font-size:14px; padding:4px 10px; }
+  .c-desk .c-notes__label i { font-size:13px; }
+  .desk-drawer { display:grid; max-width:330px; gap:9px; }
+  .desk-drawer span { display:grid; grid-template-columns:1fr 1fr; text-align:center; gap:24px; }
+  .desk-drawer h2 { text-align:center; }
+}
+
+.c-desk .c-wn-notebook--backs .c-wn-notebook__meta { color:#493b30; }
+#desk-life .c-wn-notebook { gap:6px; grid-template-rows:auto minmax(68px,1fr) auto; }
+#desk-life .book-sticker { display:grid; justify-items:center; align-items:center; position:relative; }
+#desk-life .book-sticker svg {
+  position:absolute; display:block; height:100%; width:100%; max-height:96px; max-width:160px;
+  filter:drop-shadow(0 3px 3px rgba(35,24,16,.14)); transition:transform .35s;
+}
+#desk-life .c-wn-notebook--trip .book-sticker svg { transform:translateY(-9px) rotate(-4deg); max-height:82px; }
+#desk-life .c-wn-notebook--trip { background-position:0 16px,0 16px,0 0; background-color:#2c6f97; background-repeat:no-repeat; }
+@media(max-width:560px) {
+  #desk-life .c-wn-notebook--trip .book-sticker svg { transform:translateY(-6px); max-height:64px; }
+  #desk-life .c-wn-notebook--trip { background-position:0 20px,0 20px,0 0; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #desk-life .c-wn-notebook:hover .book-sticker svg { transform:translateY(-5px) rotate(4deg); }
 }

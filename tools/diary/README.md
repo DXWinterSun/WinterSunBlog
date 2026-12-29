@@ -1,6 +1,18 @@
-# Winter diary
+## Current diary — /diary/
 
-The reader is `diary/`. It deliberately stays uninitialized and keeps password input hidden until `public.json`, `vault.json`, and `manifest.json` all pass structural checks. No personal diary entries or real keys are included in this implementation.
+The active reader uses `diary/diary.js`, `diary/entries.json` and the existing vault.
+For each approved write via `tools/diary/seal.py`, keep timing **inside** the encrypted payload.
+
+- For a dated conversation or photo use `occurred_at` with the source offset or Z. It becomes Shanghai `date` and `time` (24-hour HH:MM). Alternatively supply the verified Shanghai date and time directly.
+- For an entry being made right now, use `--now` on that single entry. Never use it for a batch, a past event, or a delayed sync.
+- Write separate items for separate moments on one day. If only a period is known, use `period` (e.g. 午间). If only a date is known, omit both time and period. Never infer these from file or publication times.
+- Preserve all existing files. Do not put real dates or times in public filenames, the manifest, search, URLs, logs or commit messages.
+
+## Separate initializer and tests
+
+The following notes concern the alternative initializer and reader. Do not initialize or replace the active vault to add timing.
+
+That reader deliberately stays uninitialized and keeps password input hidden until `public.json`, `vault.json`, and `manifest.json` all pass structural checks. No personal diary entries or real keys are included in this implementation.
 
 ## Local checks
 

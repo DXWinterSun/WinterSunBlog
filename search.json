@@ -7,6 +7,15 @@ layout: null
 约 300 KB，并且改成点进搜索框才加载（js/main.js）。
 {%- endcomment -%}
 [
+  {% for group in site.data.places %}{% for place in group.items %}
+    {
+      "title"    : {{ place.name | append: " · " | append: place.note | jsonify }},
+      "series"   : "冬的口袋",
+      "chapter"  : {{ group.tab | jsonify }},
+      "tags"     : {{ place.terms | jsonify }},
+      "url"      : {{ place.path | prepend: site.baseurl | jsonify }}
+    }{% unless forloop.last and forloop.parentloop.last and site.posts.size == 0 %},{% endunless %}
+  {% endfor %}{% endfor %}
   {% for post in site.posts %}
     {
       "title"    : {{ post.title | split: " — " | first | jsonify }},

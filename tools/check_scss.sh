@@ -11,6 +11,9 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+# 首页和地图共用的口袋也一起验收，避免入口字数和名称跑偏。
+python3 tools/check_places.py || exit 1
+
 export PATH="$PATH:$(ruby -e 'print Gem.bindir' 2>/dev/null)"
 export RUBYOPT="-EUTF-8"
 

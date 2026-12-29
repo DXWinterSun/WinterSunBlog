@@ -193,9 +193,10 @@
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="/WinterSunBlog/css/desk-gates.css?v=1229a">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap desk-wrap">
 
   <div class="topbar">
     <a class="back" id="back" href="/WinterSunBlog/notes/">← 回书桌</a>
@@ -218,20 +219,25 @@
   </div>
 
   <!-- 锁 -->
-  <section class="card lock" id="lock">
-    <svg class="lock__icon" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="6" y="14" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/>
-      <path d="M8 18l24 18 24-18" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/>
-      <circle cx="46" cy="44" r="11" fill="var(--c-accent)"/>
-      <rect x="41" y="43" width="10" height="7.5" rx="1.6" fill="var(--c-paper)"/>
-      <path d="M43.3 43v-2.4a2.7 2.7 0 0 1 5.4 0V43" fill="none" stroke="var(--c-paper)" stroke-width="1.8"/>
-    </svg>
-    <p class="lock__title">这本是上了锁的</p>
-    <p class="lock__hint">密码跟你在云端环境里存的那一个一样。<br>它只在这台设备上用来开锁，不会传到任何地方。</p>
+  <section class="card lock desk-gate" id="lock">
+    <div class="gate-art" aria-hidden="true"><svg viewBox="0 0 218 130" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#e5b460"><path d="M28 33l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM186 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="171" cy="32" r="2"/><circle cx="39" cy="93" r="2"/></g><g transform="rotate(-6 108 65)">
+<path fill="#d28993" d="M38 49L98 9q10-6 20 0l62 40v60H38z"/>
+<path fill="#b65e74" d="M38 49h142v60H38z"/>
+<g class="gate-move gate-letter">
+<rect x="51" y="29" width="114" height="71" rx="3" fill="#fff8ec"/>
+<text x="108" y="48" text-anchor="middle" font-family="Baskerville, Georgia, serif" font-size="13" font-style="italic" fill="#944b5f">Dear Winter,</text>
+<path d="M69 58h77m-77 8h70m-70 8h43" stroke="#b7827c" opacity=".56"/></g>
+<path d="M38 49l75 39 67-39v65H38z" fill="#f6cfd1"/>
+<path d="M38 114l59-37q12-7 23 0l60 37z" fill="#fce2df"/>
+<path d="M38 114l59-37q12-7 23 0l60 37" fill="none" stroke="#e5abae"/>
+<circle cx="108" cy="81" r="14" fill="#c45168"/><circle cx="108" cy="81" r="11" stroke="#9d3f52" fill="none"/>
+<path d="M108 88C95 81 103 74 108 79 114 74 121 81 108 88Z" fill="#fff3e1"/></g></svg></div>
+    <h2 class="gate-title">Winter 亲启</h2>
+    <p class="gate-hint">给你的来信，凭「冬的陪伴」的密码拆封。</p>
     <form id="lock-form" autocomplete="off">
-      <input type="password" id="pw" placeholder="密码" aria-label="密码" autocomplete="current-password">
+      <input type="password" id="pw" placeholder="For your eyes only…" aria-label="密码" autocomplete="current-password">
       <label><input type="checkbox" id="remember" checked> 这台设备记住我</label>
-      <button type="submit" class="lock__go" id="go">打开</button>
+      <button type="submit" class="lock__go" id="go">拆开来信</button>
       <p class="lock__err" id="err" role="alert"></p>
     </form>
   </section>
@@ -345,7 +351,7 @@
       return openHome();
     }).catch(function () {
       $("err").textContent = "密码不对。再试一次？";
-    }).then(function () { $("go").disabled = false; $("go").textContent = "打开"; });
+    }).then(function () { $("go").disabled = false; $("go").textContent = "拆开来信"; });
   };
 
   $("lock-btn").onclick = function () { ls(KEY_LS, null); openVersion++; key = null; index = null; cur = null; mail.clear();

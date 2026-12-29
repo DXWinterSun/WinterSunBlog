@@ -1,53 +1,54 @@
 {%- comment -%}
-  🎒 冬的口袋（2026-10-14 Winter 挑的「口袋装满、分三个内袋」方案）：站里全部 25 个去处（2026-10-27 加了「电台」，10-28 加了「行程」，11-02 加了「魔法」，11-03 加了「岛屿」，11-04 加了「碟柜」），一个不落，
-  分三个内袋——📖 翻一翻 / 🎲 玩一玩 / 📓 记一记。名字照她定的「两个字」规矩（「波语」是她 10-14 选的，别改回「错题」）。
-  两处共用这一份：门厅（_includes/lobby.html）和「关于我」页的「冬的地图」（_pages/about/index.html，同日她选的「地图合一」），
-  以后站里新开一个去处，只在这里加一行。五个大格子（Home / Winter's / AU / Sam / Desk）和「一封信」不进口袋（一封信只有放映室那一个入口）。
-  三个内袋各带一点颜色（她点的「口袋随心情上色」）：样式在 _sass/5-components/_lobby.scss 的 .c-pocket，
-  颜色用 color-mix 从当前主题色调出来，所以「换个心情」换什么颜色，口袋就跟着什么颜色。
+  门厅和「关于我」同用一只口袋。新增去处只改 _data/places.json。
+  name 固定两个字，note 说明点进去能做什么，terms 留给站内搜索。
+  无脚本时所有分组自然排列，所有去处仍是普通链接。
 {%- endcomment -%}
 <nav class="c-pocket" aria-label="冬的口袋">
-  <div class="c-pocket__bag c-pocket__bag--read">
-    <h3 class="c-pocket__name"><i aria-hidden="true">📖</i>翻一翻</h3>
-    <div class="c-pocket__tiles">
-      <a href="{{ site.baseurl }}/archive/"><i aria-hidden="true">🗓️</i>日历</a>
-      <a href="{{ site.baseurl }}/radio/"><i aria-hidden="true">📻</i>电台</a>
-      <a href="{{ site.baseurl }}/collections/" aria-label="冬的收藏"><i aria-hidden="true">🗃️</i>冬的收藏</a>
-      <a href="{{ site.baseurl }}/?view=gallery"><i aria-hidden="true">🖼️</i>画廊</a>
-      <a href="{{ site.baseurl }}/sam/many-faces/"><i aria-hidden="true">🎭</i>画册</a>
-      <a href="{{ site.baseurl }}/sky/"><i aria-hidden="true">✨</i>星图</a>
-      <a href="{{ site.baseurl }}/fog-city/playbill/"><i aria-hidden="true">🎟️</i>节目</a>
-      <a href="{{ site.baseurl }}/sam/palettes/"><i aria-hidden="true">🎨</i>配色</a>
-    </div>
+  <div class="c-pocket__tabs" hidden aria-label="按用途翻找" role="group">
+    {% for group in site.data.places %}
+    <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="pocket-{{ group.art }}">{{ group.tab }}</button>
+    {% endfor %}
   </div>
-  <div class="c-pocket__bag c-pocket__bag--play">
-    <h3 class="c-pocket__name"><i aria-hidden="true">🎲</i>玩一玩</h3>
-    <div class="c-pocket__tiles">
-      <a href="{{ site.baseurl }}/songs/"><i aria-hidden="true">🎧</i>歌单</a>
-      <a href="{{ site.baseurl }}/jukebox/"><i aria-hidden="true">📼</i>磁带</a>
-      <a href="{{ site.baseurl }}/sam/today/"><i aria-hidden="true">☀️</i>语录</a>
-      <a href="{{ site.baseurl }}/sam/wall/"><i aria-hidden="true">🖋️</i>台词</a>
-      <a href="{{ site.baseurl }}/sam/hotline/"><i aria-hidden="true">☎️</i>热线</a>
-      <a href="{{ site.baseurl }}/sam/arcade/"><i aria-hidden="true">🕹️</i>街机</a>
-      <a href="{{ site.baseurl }}/sam/quiz/"><i aria-hidden="true">🎯</i>测验</a>
-      <a href="{{ site.baseurl }}/sam/spectrum/"><i aria-hidden="true">🌈</i>光谱</a>
-      <a href="{{ site.baseurl }}/sam/projector/"><i aria-hidden="true">🎞️</i>放映</a>
-      <a href="{{ site.baseurl }}/island/"><i aria-hidden="true">🏝️</i>岛屿</a>
+  {% for group in site.data.places %}
+  <section class="c-pocket__sheet" id="pocket-{{ group.art }}" aria-label="{{ group.tab }}">
+    <div class="c-pocket__label">
+      <span class="c-pocket__photo" aria-hidden="true">
+        {% if group.art == 'diary' or group.art == 'discs' %}{% include kept-art.html key=group.art %}
+        {% elsif group.art == 'hotline' %}{% include sam-toy-art.html key=group.art %}
+        {% else %}{% include wn-cover-art.html key=group.art %}{% endif %}
+      </span>
+      <h3><i>{{ group.en }}</i>{{ group.label }}</h3>
+      <span class="c-pocket__page" aria-hidden="true">0{{ forloop.index }}</span>
     </div>
-  </div>
-  <div class="c-pocket__bag c-pocket__bag--note">
-    <h3 class="c-pocket__name"><i aria-hidden="true">📓</i>记一记</h3>
-    <div class="c-pocket__tiles">
-      <a href="{{ site.baseurl }}/memo/"><i aria-hidden="true">💡</i>灵感</a>
-      <a href="{{ site.baseurl }}/notes/backs/"><i aria-hidden="true">↩️</i>背面</a>
-      <a href="{{ site.baseurl }}/with-you/"><i aria-hidden="true">🔒</i>陪伴</a>
-      <a href="{{ site.baseurl }}/snow/"><i aria-hidden="true">⛄</i>雪地</a>
-      <a href="{{ site.baseurl }}/diary/" aria-label="冬的日记"><i aria-hidden="true">📔</i>日记</a>
-      <a href="{{ site.baseurl }}/magic/"><i aria-hidden="true">🪄</i>魔法</a>
-      <a href="{{ site.baseurl }}/trip/"><i aria-hidden="true">🧳</i>行程</a>
-      <a href="{{ site.baseurl }}/polish/"><i aria-hidden="true">🇵🇱</i>波语</a>
-      <a href="{{ site.baseurl }}/polski.html"><i aria-hidden="true">🔤</i>变格</a>
-      <a href="{{ site.baseurl }}/reading/"><i aria-hidden="true">📚</i>原著</a>
+    <div class="c-pocket__links">
+    {% for place in group.items %}
+      <a href="{{ site.baseurl }}{{ place.path }}"><b>{{ place.name }}</b><span>{{ place.note }}</span></a>
+    {% endfor %}
     </div>
-  </div>
+  </section>
+  {% endfor %}
 </nav>
+<script>
+(function (book) {
+  var row = book.querySelector('.c-pocket__tabs');
+  var tabs = Array.from(row.querySelectorAll('button'));
+  var leaves = book.querySelectorAll('.c-pocket__sheet');
+  function turn(index) {
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      leaves[i].hidden = i !== index;
+    });
+  }
+  tabs.forEach(function (tab,i) {
+    tab.addEventListener('click', function () { turn(i); });
+    tab.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      ev.preventDefault();
+      var next = (i + (ev.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+      turn(next); tabs[next].focus();
+    });
+  });
+  turn(0);
+  row.hidden = false;
+})(document.currentScript.previousElementSibling);
+</script>

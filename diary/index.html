@@ -15,41 +15,79 @@ sitemap: false
 <script src="mode.js?v={{ diary_rev }}"></script>
 <script defer src="{{ site.baseurl }}/js/sam-themes-data.js?v={{ diary_rev }}"></script>
 <script defer src="{{ site.baseurl }}/js/theme-picker.js?v={{ diary_rev }}"></script>
-<script defer src="{{ site.baseurl }}/js/snow.js?v={{ diary_rev }}"></script>
+
 <script defer src="diary.js?v={{ diary_rev }}"></script>
+<link rel="stylesheet" href="{{ site.baseurl }}/css/desk-gates.css?v={{ diary_rev }}">
 </head>
 <body class="diary">
-{% include header.html diary=true %}
-<main class="o-container">
-<div class="c-wn-page">
-  <nav class="kept-nav" aria-label="日记导航">
-    <a href="{{ site.baseurl }}/notes/">‹ 冬的书桌</a>
-    <button type="button" class="index-link" id="return" hidden>‹ 日记目录</button>
-  </nav>
-  <header class="c-wn-page__head kept-diary kept-front" id="front">
-    <div class="c-wn-page__book">{% include kept-book.html key="diary" name="A Little of Today" line="Winter Sun" %}</div>
-    <div class="c-wn-page__intro">
-      <div class="c-wn-page__eyebrow">Winter’s Desk</div>
-      <h1 class="c-wn-page__title"><i aria-hidden="true">📔</i>冬的日记</h1>
-      <p class="c-wn-page__en">A Little of Today</p>
-      <p class="c-wn-page__meta" id="book-meta">上了锁的私人日记</p>
-    </div>
-    <p class="c-wn-page__desc">聊天之后，还留在心里的几句话。</p>
-  </header>
-<section class="card lockbox" id="loading"><p id="loadingtext" role="status">正在翻开日记本……</p></section>
-<section class="card lockbox" id="setup" hidden><div class="seal" aria-hidden="true">✎</div><h2>给日记本加一把锁</h2><p class="muted">这一步只需要做一次。你可以沿用“冬的陪伴”的密码。密码只在你现在的浏览器中使用，不会上传，也不用告诉 Aldo。</p>
+<div class="desk-wrap">
+  <div class="topbar">
+    <a href="{{ site.baseurl }}/notes/" class="back">← 回书桌</a>
+    <span class="topbar__right">
+      <button type="button" id="lock" hidden>锁好日记</button>
+      <button class="c-palette-trigger" type="button" id="js-palette-trigger" aria-label="换个心情 · 配色主题" title="换个心情" data-baseurl="{{ site.baseurl }}">
+      <svg class="c-palette-trigger__heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+
+    <button class="iconbtn c-theme-toggle" type="button" id="js-theme-toggle" aria-label="白天或夜里">
+      <span class="c-theme-toggle__icon c-theme-toggle__icon--light" aria-hidden="true">🌕</span>
+      <span class="c-theme-toggle__icon c-theme-toggle__icon--dark" aria-hidden="true">🌑</span>
+    </button>
+  </span>
+  </div>
+<main>
+<button type="button" class="index-link" id="return" hidden>‹ 日记目录</button>
+<header class="head" id="front">
+  <span class="head__eyebrow"><i></i>Kept by Winter Sun<i></i></span>
+  <h1>A Little of Today<b>冬的日记</b></h1>
+  <p>聊天之后，还留在心里的几句话。</p>
+</header>
+<section class="card desk-gate" id="loading"><p id="loadingtext" role="status">正在翻开日记本……</p></section>
+<section class="card desk-gate" id="setup" hidden><div class="seal" aria-hidden="true">✎</div><h2>给日记本加一把锁</h2><p class="muted">这一步只需要做一次。你可以沿用“冬的陪伴”的密码。密码只在你现在的浏览器中使用，不会上传，也不用告诉 Aldo。</p>
 <form id="setupform"><label for="newpw">日记密码</label><input id="newpw" type="password" autocomplete="new-password" required><label for="confirm">再输入一次</label><input id="confirm" type="password" autocomplete="new-password" required><button type="submit">生成加密设置文件</button></form>
 <p class="status" id="setupstatus" role="status"></p><div id="finishedsetup" hidden><p>设置文件已生成。请点击下载，再将 <b>diary-vault.json</b> 文件发给 Aldo。文件只含公开写入钥匙和已加密的解锁资料；不含密码、日记正文或照片。以后不用重复设置。</p><button id="saveconfig">下载设置文件</button></div>
 </section>
-<section class="card lockbox" id="unlock" hidden><h2>翻开自己的日记</h2><p class="muted">用日记密码打开。内容和照片都在你的浏览器里解密。</p><form id="unlockform"><label for="password">密码</label><div class="form-row"><input id="password" type="password" autocomplete="current-password" required><button type="submit">翻开</button></div></form><p id="unlockstatus" class="status" role="status"></p></section>
+<section class="card desk-gate" id="unlock" hidden><div class="gate-art" aria-hidden="true"><svg viewBox="0 0 218 130" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#e5b460"><path d="M28 33l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM186 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="171" cy="32" r="2"/><circle cx="39" cy="93" r="2"/></g><ellipse cx="113" cy="117" rx="74" ry="5" fill="#10293f" opacity=".10"/>
+<g transform="rotate(-8 98 61)">
+  <rect x="60" y="12" width="82" height="104" rx="5" fill="#162a43"/>
+  <rect x="63" y="11" width="79" height="102" rx="4" fill="#f1dec2"/>
+  <rect x="58" y="8" width="82" height="103" rx="4" fill="#92465e"/>
+  <svg x="58" y="8" width="82" height="82" viewBox="0 0 240 240">{% include kept-art.html key="diary" %}</svg>
+  <path fill="#0e1b34" opacity=".33" d="M58 8h6v103h-6z"/>
+  <path stroke="#fff" opacity=".35" d="M64 8v103"/>
+  <path d="M118 112v11l4-3 4 3v-11" fill="#c85976"/>
+  <text x="101" y="103" text-anchor="middle" fill="#fff1d8" font-size="10" font-family="Baskerville,Georgia,serif" font-style="italic">Winter Sun</text>
+</g>
+<path d="M122 113q9-13 12-4t11-1c-2 7 6 4 10 0" stroke="#a87552" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+<g class="gate-move gate-pen"><g transform="translate(124 110) rotate(30)">
+  <path d="M0 0l-5-15 5-7 5 7z" fill="#edc875"/><path d="M0 0v-11" stroke="#694c36"/><circle cy="-11" r="1.3" fill="#694c36"/>
+  <rect x="-5" y="-83" width="10" height="65" rx="4" fill="#1f304b"/>
+  <path d="M-5-77h10m-10 46h10m-10 10h10" stroke="#eac16c" stroke-width="2"/>
+  <path d="M-2-69v33" stroke="#577498" stroke-width="2"/>
+</g></g></svg></div>
+    <h2 class="gate-title">请日记的主人落款</h2>
+    <p class="gate-hint">用日记密码签名，翻开今天这一页。</p>
+    <form id="unlockform">
+      <input id="password" type="password" autocomplete="current-password" aria-label="日记密码" placeholder="Sign here, Winter…" required>
+      <button type="submit">落笔翻页</button>
+    </form>
+    <p id="unlockstatus" class="status" role="status"></p></section>
 <section id="reading" hidden>
   <div id="catalogue">
+    <div class="diary-views" role="group" aria-label="日记排版">
+      <button type="button" id="by-time" aria-pressed="true">时间轴</button>
+      <button type="button" id="by-day" aria-pressed="false">月历</button>
+      <button type="button" id="by-photo" aria-pressed="false">拍立得</button>
+    </div>
     <div class="reading-tools kept-tools">
-      <label class="kept-query"><span class="u-screen-reader-text">翻找日记</span><input id="search" type="search" autocomplete="off" placeholder="搜索日期、标题或片段"></label>
+      <label class="kept-query"><span class="u-screen-reader-text">翻找日记</span><input id="search" type="search" autocomplete="off" placeholder="找日期、时间、标题或片段"></label>
       <select id="month" aria-label="按月份翻找"><option value="">全部月份</option></select>
       <span id="entrycount" role="status"></span>
     </div>
-    <div class="c-post-grid c-post-grid--small c-wn-grid" id="entries"></div>
+    <div id="calendar" hidden></div>
+    <div id="entries"></div>
   </div>
   <div id="leaf" hidden></div>
 </section>
@@ -63,6 +101,6 @@ sitemap: false
   <span data-art="phone">{% include sam-toy-art.html key="hotline" %}</span>
   <span data-art="shelf">{% include sam-toy-art.html key="shelf" %}</span>
 </template>
-<footer class="diary-end">✦ 私人的日子，慢慢记。✦<br>每篇日记与照片均以加密形式保存。关闭或锁好页面后需要重新解锁。</footer>
-</div>
-</main></body></html>
+<footer class="diary-end">日记和照片只在此页解密，关上后要重新落款。</footer>
+</main>
+</div></body></html>

@@ -153,7 +153,8 @@ a{color:inherit}.topbar{display:flex;align-items:center;justify-content:space-be
     } catch (e) {}
   })();
 </script>
-</head><body><div class="wrap">  <div class="topbar">
+<link rel="stylesheet" href="/WinterSunBlog/css/desk-gates.css?v=1229a">
+</head><body><div class="wrap desk-wrap">  <div class="topbar">
     <a class="back" id="back" href="/WinterSunBlog/notes/">← 回书桌</a>
     <span class="topbar__right">
       <button type="button" class="iconbtn" id="lock-now" title="锁上这本记录" aria-label="锁上" hidden>🔒</button>
@@ -168,7 +169,25 @@ a{color:inherit}.topbar{display:flex;align-items:center;justify-content:space-be
   </div>
 
 <header class="head"><span class="head__eyebrow"><i></i>Kept by Winter Sun<i></i></span><h1>Snow Journal<b>冬的雪地</b></h1><p>雪地里，每一天的小脚印</p></header>
-<section id="lock" class="card lockbox"><div class="lock-icon" aria-hidden="true">⛄</div><h2>这本是上了锁的</h2><p>密码跟「冬的陪伴」那一个一样。<br>只在当前页面用来开锁，不会传到任何地方。</p><form id="lock-form"><input id="password" type="password" placeholder="密码" autocomplete="current-password" aria-label="密码" required><button class="btn" id="unlock">打开</button></form><p id="error" role="status" aria-live="polite"></p></section>
+<section class="card lockbox desk-gate" id="lock">
+    <div class="gate-art" aria-hidden="true"><svg viewBox="0 0 218 130" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#e5b460"><path d="M28 33l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM186 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="171" cy="32" r="2"/><circle cx="39" cy="93" r="2"/></g><path d="M52 106a59 59 0 1 1 111 0z" fill="#8db3d1" transform="translate(0 -12) scale(1 .97)"/>
+<circle cx="107" cy="62" r="55" fill="#b4d3e7"/>
+<path d="M53 70q31-15 61 0t47 0a55 55 0 0 1-108 0" fill="#e1edf4"/>
+<path d="M56 80q25 12 54 0t48 0a54 54 0 0 1-102 0" fill="#fffdf7"/>
+<path d="M72 83V46m-11 31l11-25 11 25M133 81V35m-14 40l14-36 14 36" stroke="#417079" stroke-width="3" fill="#417079"/>
+<path d="M63 66l9-20 8 20-8-4zM122 57l11-25 11 25-11-3z" fill="#fff"/>
+<g transform="translate(96 54)">
+<circle cy="18" r="15" fill="#fff"/><circle r="12" fill="#fff"/>
+<path d="M-10-9h20M-6-11v-7H6v7" stroke="#293f5c" stroke-width="4" fill="#293f5c" stroke-linecap="round"/>
+<path d="M-10 8q10 3 20 0l4 12" stroke="#c45a61" fill="none" stroke-width="5"/>
+<circle cx="-3" cy="-1" r="1.4" fill="#233954"/><circle cx="5" cy="-1" r="1.4" fill="#233954"/><path d="M1 1l7 2-7 1" fill="#e6a52f"/>
+<circle cy="17" r="1.4" fill="#233954"/><circle cy="23" r="1.4" fill="#233954"/></g>
+<g class="gate-move gate-flake" fill="#fff"><circle cx="76" cy="32" r="2"/><circle cx="116" cy="38" r="2.5"/><circle cx="120" cy="65" r="1.6"/><circle cx="63" cy="54" r="2"/><circle cx="140" cy="31" r="2"/><circle cx="150" cy="55" r="2.5"/><circle cx="108" cy="23" r="2"/></g>
+<g fill="#739bbd" transform="rotate(-21 118 96)"><ellipse class="gate-step" cx="109" cy="81" rx="2" ry="3"/><ellipse class="gate-step" cx="115" cy="85" rx="2" ry="3"/><ellipse class="gate-step" cx="110" cy="91" rx="2.3" ry="3.3"/><ellipse class="gate-step" cx="117" cy="96" rx="2.5" ry="3.5"/></g>
+<path d="M68 104h79l8 14H60z" fill="#865a48"/><rect x="60" y="115" width="96" height="6" rx="3" fill="#5a3e3b"/><rect x="84" y="107" width="47" height="9" rx="2" fill="#ddb771"/><path d="M96 112h23" stroke="#966334" stroke-width="1.5"/></svg></div>
+    <h2 class="gate-title">认得这串脚印吗？</h2>
+    <p class="gate-hint">用「冬的陪伴」的密码，沿着脚印往前走。</p>
+    <form id="lock-form"><input id="password" type="password" placeholder="Leave a footprint…" autocomplete="current-password" aria-label="密码" required><button class="btn" id="unlock">走进雪地</button></form><p id="error" role="status" aria-live="polite"></p></section>
   <div id="main" hidden style="display:contents">
     <!-- 现在 -->
     <section class="card">

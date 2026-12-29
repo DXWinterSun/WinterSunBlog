@@ -235,9 +235,10 @@
     } catch (e) {}
   })();
 </script>
+<link rel="stylesheet" href="/WinterSunBlog/css/desk-gates.css?v=1229a">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap desk-wrap">
 
   <div class="topbar">
     <a class="back" id="back" href="/WinterSunBlog/notes/">← 回书桌</a>
@@ -260,22 +261,25 @@
   </div>
 
   <!-- 锁 -->
-  <section class="card lock" id="lock">
-    <svg class="lock__icon" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="8" y="12" width="40" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".55"/>
-      <circle cx="28" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
-      <path d="M20 30h16M28 22c-3 3-3 13 0 16M28 22c3 3 3 13 0 16" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-      <path d="M17 46h22" stroke="currentColor" stroke-width="2" opacity=".55"/>
-      <circle cx="46" cy="44" r="11" fill="var(--c-accent)"/>
-      <rect x="41" y="43" width="10" height="7.5" rx="1.6" fill="var(--c-paper)"/>
-      <path d="M43.3 43v-2.4a2.7 2.7 0 0 1 5.4 0V43" fill="none" stroke="var(--c-paper)" stroke-width="1.8"/>
-    </svg>
-    <p class="lock__title">这本是上了锁的</p>
-    <p class="lock__hint">密码跟「冬的陪伴」那一个一样。<br>它只在这台设备上用来开锁，不会传到任何地方。</p>
+  <section class="card lock desk-gate" id="lock">
+    <div class="gate-art" aria-hidden="true"><svg viewBox="0 0 218 130" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#e5b460"><path d="M28 33l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM186 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="171" cy="32" r="2"/><circle cx="39" cy="93" r="2"/></g><g transform="rotate(-11 88 72)">
+<rect x="35" y="12" width="87" height="100" rx="5" fill="#245265"/><rect x="39" y="15" width="81" height="94" rx="4" stroke="#cdae68" fill="none"/>
+<circle cx="76" cy="52" r="15" stroke="#edcf8b" fill="none"/><ellipse cx="76" cy="52" rx="7" ry="15" stroke="#edcf8b" fill="none"/>
+<path d="M61 52h30M65 44h22M65 60h22" stroke="#edcf8b"/><text x="76" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="9" letter-spacing="1" fill="#f7db9d">PASSPORT</text></g>
+<g transform="rotate(7 128 80)">
+<rect x="55" y="52" width="140" height="56" rx="4" fill="#ffefd0"/><path fill="#cd6752" d="M55 66V56q0-4 4-4h132q4 0 4 4v10z"/>
+<text x="64" y="62" font-size="8" letter-spacing="1" fill="#fff" font-family="Georgia,serif">BOARDING PASS</text>
+<path d="M155 52v56" stroke="#906f48" stroke-dasharray="2 2"/><path d="M65 76h72m-72 6h41" stroke="#c2a781" stroke-width="2"/>
+<text x="65" y="99" font-size="10" fill="#29475a" font-family="Georgia,serif">WINTER SUN</text>
+<path d="M164 74v25m5-25v25m3-25v25m3-25v25m7-25v25m4-25v25" stroke="#254153" stroke-width="1.7"/><path d="M178 74v25" stroke="#254153" stroke-width="3"/></g>
+<path d="M119 32q20-12 23 1c1 10-18 8-11 1l31-7" stroke="#d09c56" fill="none" stroke-dasharray="3 3"/>
+<g class="gate-move gate-flight"><path d="M159 26l-6-8 3-1 8 5 10-3-11-12 4-1 15 11 9-2q10 1 1 5l-9 2-8 15-4 2 3-15-10 2-6 6-3 1z" fill="#e3ab4b"/></g></svg></div>
+    <h2 class="gate-title">旅客 Winter，请登机</h2>
+    <p class="gate-hint">用「冬的陪伴」的密码，检票出发。</p>
     <form id="lock-form" autocomplete="off">
-      <input type="password" id="pw" placeholder="密码" aria-label="密码" autocomplete="current-password">
+      <input type="password" id="pw" placeholder="Your boarding pass…" aria-label="密码" autocomplete="current-password">
       <label><input type="checkbox" id="remember" checked> 这台设备记住我</label>
-      <button type="submit" class="lock__go" id="go">打开</button>
+      <button type="submit" class="lock__go" id="go">检票登机</button>
       <p class="lock__err" id="err" role="alert"></p>
     </form>
   </section>
@@ -385,7 +389,7 @@
       return openHome();
     }).catch(function () {
       $("err").textContent = "密码不对。再试一次？";
-    }).then(function () { $("go").disabled = false; $("go").textContent = "打开"; });
+    }).then(function () { $("go").disabled = false; $("go").textContent = "检票登机"; });
   };
   $("lock-btn").onclick = function () { ls(KEY_LS, null); key = null; index = null; cur = null; showLock("锁上了。"); };
 

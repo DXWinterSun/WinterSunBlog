@@ -1,0 +1,248 @@
+[
+  {
+    "tab": "日常",
+    "label": "冬的手记",
+    "en": "Little Things",
+    "art": "diary",
+    "items": [
+      {
+        "name": "日记",
+        "note": "按时间翻日记",
+        "path": "/diary/",
+        "terms": "冬的日记 碎碎念 随笔 私人日记 时间轴"
+      },
+      {
+        "name": "陪伴",
+        "note": "看聊天记录",
+        "path": "/with-you/",
+        "terms": "冬的陪伴 短信 消息 对话"
+      },
+      {
+        "name": "雪地",
+        "note": "饮食和体重打卡",
+        "path": "/snow/",
+        "terms": "冬的雪地 饮食记录"
+      },
+      {
+        "name": "行程",
+        "note": "签证、戏票与待办",
+        "path": "/trip/",
+        "terms": "出行 旅行 机票 冬的行程"
+      },
+      {
+        "name": "灵感",
+        "note": "想法与计划",
+        "path": "/memo/",
+        "terms": "冬的灵感本 备忘录"
+      },
+      {
+        "name": "背面",
+        "note": "读批注和手记",
+        "path": "/notes/backs/",
+        "terms": "记忆碎片 冬的背面 给自己的信 吐槽 幸运三件 底片匣 票根 照片 划线"
+      }
+    ]
+  },
+  {
+    "tab": "收藏",
+    "label": "冬的收藏",
+    "en": "Collections",
+    "art": "discs",
+    "items": [
+      {
+        "name": "收藏",
+        "note": "影碟、唱片和书",
+        "path": "/collections/",
+        "terms": "冬的收藏 收藏馆 总览"
+      },
+      {
+        "name": "卡牌",
+        "note": "Sam 卡牌图鉴",
+        "path": "/sam/shelf/cards/",
+        "terms": "卡牌图鉴 集卡 卡册 Justin Hammer UD"
+      },
+      {
+        "name": "碟柜",
+        "note": "音乐 CD 与版本",
+        "path": "/discs/",
+        "terms": "唱片 CD收藏 冬的碟柜 音乐专辑 Goo Goo Dolls"
+      },
+      {
+        "name": "影碟",
+        "note": "电影蓝光与 DVD",
+        "path": "/sam/shelf/?type=disc",
+        "terms": "蓝光 BD DVD 电影光盘 Sam"
+      },
+      {
+        "name": "藏书",
+        "note": "实体书与版本",
+        "path": "/books/",
+        "terms": "冬的藏书馆 实体书 书库 作者"
+      },
+      {
+        "name": "藏品",
+        "note": "Sam 藏品总览",
+        "path": "/sam/shelf/",
+        "terms": "Sam 的藏品架 收藏馆 书刊 原声带 海报"
+      }
+    ]
+  },
+  {
+    "tab": "故事",
+    "label": "冬的故事",
+    "en": "Story Trails",
+    "art": "story",
+    "items": [
+      {
+        "name": "日历",
+        "note": "按日期翻更新",
+        "path": "/archive/",
+        "terms": "AU 时间轴 年份 月历 归档 Archive"
+      },
+      {
+        "name": "星图",
+        "note": "点星星读章节",
+        "path": "/sky/",
+        "terms": "AU 星座 星图"
+      },
+      {
+        "name": "抽签",
+        "note": "按心情抽一章",
+        "path": "/jukebox/",
+        "terms": "情绪磁带机 随机故事 磁带 AU"
+      },
+      {
+        "name": "岛屿",
+        "note": "逛角色住的小岛",
+        "path": "/island/",
+        "terms": "小岛 地图 岛民 冬的岛屿 住户"
+      },
+      {
+        "name": "魔法",
+        "note": "杂志里的小剧场",
+        "path": "/magic/",
+        "terms": "冬的魔法 平行时空 杂志 收藏番外"
+      },
+      {
+        "name": "画廊",
+        "note": "插画与跨年烟花",
+        "path": "/?view=gallery",
+        "terms": "Gallery 插画 图集 图片 新年 烟花"
+      }
+    ]
+  },
+  {
+    "tab": "学习",
+    "label": "阅读与波兰语",
+    "en": "Study Notes",
+    "art": "young",
+    "items": [
+      {
+        "name": "原著",
+        "note": "阅读划线与笔记",
+        "path": "/reading/",
+        "terms": "冬的书架 读书笔记 文章 生词"
+      },
+      {
+        "name": "波语",
+        "note": "波兰语学习笔记",
+        "path": "/polish/",
+        "terms": "波兰语笔记本 错题 多邻国"
+      },
+      {
+        "name": "变格",
+        "note": "查词形和发音",
+        "path": "/polski.html",
+        "terms": "波兰语变格表 查词 Odmiana"
+      },
+      {
+        "name": "电台",
+        "note": "听波兰语歌",
+        "path": "/radio/",
+        "terms": "冬的电台 Polski FM 波兰语歌曲"
+      }
+    ]
+  },
+  {
+    "tab": "影音",
+    "label": "音乐与银幕",
+    "en": "Music & Film",
+    "art": "songs",
+    "items": [
+      {
+        "name": "歌单",
+        "note": "读歌词和译文",
+        "path": "/songs/",
+        "terms": "冬的歌单 音乐 歌词翻译"
+      },
+      {
+        "name": "画册",
+        "note": "写给角色的情书",
+        "path": "/sam/many-faces/",
+        "terms": "Many Faces of Sam 角色画册"
+      },
+      {
+        "name": "放映",
+        "note": "银幕角色回放",
+        "path": "/sam/projector/",
+        "terms": "放映室 胶片 Sam"
+      },
+      {
+        "name": "节目",
+        "note": "雾城剧团节目单",
+        "path": "/fog-city/playbill/",
+        "terms": "节目单 演出节目单 Fog City 剧团"
+      },
+      {
+        "name": "台词",
+        "note": "翻角色签名墙",
+        "path": "/sam/wall/",
+        "terms": "台词签名墙 角色语录"
+      },
+      {
+        "name": "配色",
+        "note": "看角色专属色",
+        "path": "/sam/palettes/",
+        "terms": "角色配色墙 主题 色卡"
+      }
+    ]
+  },
+  {
+    "tab": "互动",
+    "label": "和他玩一会儿",
+    "en": "Playtime",
+    "art": "hotline",
+    "items": [
+      {
+        "name": "今日",
+        "note": "每天一句问候",
+        "path": "/sam/today/",
+        "terms": "今日的 Sam 每日 语录"
+      },
+      {
+        "name": "热线",
+        "note": "给角色打电话",
+        "path": "/sam/hotline/",
+        "terms": "电话 深夜热线"
+      },
+      {
+        "name": "街机",
+        "note": "猜词、翻牌、扭蛋",
+        "path": "/sam/arcade/",
+        "terms": "游戏厅 小游戏 扭蛋"
+      },
+      {
+        "name": "测验",
+        "note": "测你的心动角色",
+        "path": "/sam/quiz/",
+        "terms": "你的 Sam 心动 测试"
+      },
+      {
+        "name": "性格",
+        "note": "六维角色对照",
+        "path": "/sam/spectrum/",
+        "terms": "性格光谱 六维光谱 角色性格"
+      }
+    ]
+  }
+]

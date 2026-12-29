@@ -46,7 +46,7 @@ async function jsonFile(path,optional=false){
 // These references, thumbnails and filters belong to the current unlock only.
 // History marks a reader view without recording an entry id, title, date or query.
 let matches = [], cursor = -1, listY = 0, lastCard = null;
-const closedMeta = $("book-meta").textContent;
+
 const parasOf = e => Array.isArray(e.paragraphs) ? e.paragraphs.filter(p => typeof p === "string") : [];
 const validPhotos = e => Array.isArray(e.photos) ? e.photos.filter(p => p &&
   ["image/jpeg","image/png","image/webp","image/gif"].includes(p.mime) &&
@@ -63,9 +63,6 @@ function indexBook() {
   const months = [...new Set(data.map(monthOf).filter(Boolean))];
   for (const m of months) $("month").add(new Option(m.replace("-", " 年 ") + " 月",m));
   $("month").hidden = months.length < 2;
-  const years = months.map(m => m.slice(0,4));
-  const range = [...new Set([years[years.length-1], years[0]])].filter(Boolean).join("—");
-  $("book-meta").textContent = [data.length + " 篇", range].filter(Boolean).join(" · ");
   document.body.classList.add("diary-open");
   show(data);
 }
@@ -96,17 +93,108 @@ function action(label, cls, fn) {
   btn.addEventListener("click",fn);
   return btn;
 }
-function show(entries) {
-  const dest = $("entries");
-  dest.replaceChildren();
-  const needle = $("search").value.toLocaleLowerCase().trim();
-  matches = [];
-  entries.forEach((e, position) => {
-    if ($("month").value && monthOf(e) !== $("month").value) return;
-    const paras = parasOf(e);
-    if (needle && ![e.date, e.title, ...paras].join(" ").toLocaleLowerCase().includes(needle)) return;
-    const index = matches.push(e)-1;
-    const card = action(undefined,"c-post",() => {
+// Local day + optional wall time in Shanghai. Never sort old entries by file time.
+let view = "time", pickedDay = "";
+const cleanDate = s => {
+  if (!/^\d{4}-\d\d-\d\d$/.test(s)) return false;
+  const d = new Date(s + "T00:00:00Z");
+  return !isNaN(d) && d.toISOString().slice(0,10) === s;
+};
+const clockOK = t => typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+const periods = ["凌晨","清晨","早晨","早上","上午","中午","午间","午后","下午","傍晚","晚上","夜里","深夜"];
+function entryClock(e) {
+  if (clockOK(e.time)) return e.time;
+  if (periods.includes(e.period)) return e.period;
+  // Only the explicit source note is evidence. Never infer from a story or its upload.
+  const first = parasOf(e)[0] || "";
+  if (!sourceLine(first)) return "";
+  const exact = first.match(/(?:^|[^\d])((?:[01]?\d|2[0-3])[:：][0-5]\d)(?!\d)/g);
+  if (exact && exact.length === 1 && !/上午|下午|中午|晚上|早上|凌晨|夜里|至|到/.test(first))
+    return exact[0].replace(/^\D/,"").replace("：",":").padStart(5,"0");
+  const candidates = periods.filter(label => first.includes(label));
+  return candidates.length === 1 ? candidates[0] : "";
+}
+function orderTime(e) {
+  const t = entryClock(e);
+  if (clockOK(t)) return +t.slice(0,2)*60 + +t.slice(3);
+  const i = periods.indexOf(t);
+  return i < 0 ? Infinity : [3,6,7,8,10,12,12,13,15,18,20,21,23][i]*60;
+}
+function archiveOrder(a,b) {
+  return b.date.localeCompare(a.date) || orderTime(a)-orderTime(b) || 0;
+}
+function buildCalendar(items) {
+  const book = $("calendar");
+  items = items.filter(e => cleanDate(e.date));
+  if (!items.length) { book.hidden = true; return; }
+  const days = new Map();
+  for (const e of items) days.set(e.date,(days.get(e.date)||0)+1);
+  const months = [...new Set(items.map(monthOf))];
+  if (!days.has(pickedDay)) pickedDay = items[0].date;
+  const month = pickedDay.slice(0,7), i = months.indexOf(month);
+  const [year, m] = month.split("-").map(Number);
+  function jump(date) {
+    pickedDay = date;
+    show(data);
+    const active = book.querySelector('[aria-pressed="true"]');
+    if (active) active.focus({preventScroll:true});
+  }
+  function step(offset) {
+    const item = items.find(e => monthOf(e) === months[i + offset]);
+    if (item) jump(item.date);
+  }
+  const cap = element("div",undefined,"calendar-title");
+  const earlier = action("‹","",() => step(1)), later = action("›","",() => step(-1));
+  earlier.setAttribute("aria-label","上一个有日记的月份");
+  later.setAttribute("aria-label","下一个有日记的月份");
+  earlier.disabled = i === months.length-1; later.disabled = i === 0;
+  cap.append(earlier,element("h2",year+" 年 "+m+" 月"),later);
+  const grid = element("div",undefined,"c-cal__grid");
+  for (const s of "一二三四五六日") grid.append(element("span",s,"c-cal__wd"));
+  const first = new Date(month+"-01T00:00:00Z");
+  for(let n = (first.getUTCDay()+6)%7; n>0; n--) grid.append(element("span",undefined,"c-cal__cell c-cal__cell--pad"));
+  const end = new Date(first);
+  end.setUTCMonth(first.getUTCMonth()+1,0);
+  for (let d=1; d<=end.getUTCDate(); d++) {
+    const date = month + "-" + String(d).padStart(2,"0");
+    const count = days.get(date);
+    const cell = count ? action(undefined,"c-cal__cell c-cal__cell--on",() => jump(date)) : element("span",undefined,"c-cal__cell");
+    cell.append(element("i",String(d)));
+    if (count) {
+      const stamp = element("span",undefined,"c-cal__stamp"+(count>99?" c-cal__stamp--w3":count>9?" c-cal__stamp--w2":""));
+      stamp.append(element("b",String(count)),element("s",m+"·"+d));
+      cell.append(stamp);
+      cell.setAttribute("aria-label",date+"，"+count+" 篇");
+      cell.setAttribute("aria-pressed",String(pickedDay===date));
+    }
+    grid.append(cell);
+  }
+  book.append(cap,grid);
+}
+function newHeading(text,cls,node,extra) {
+  const row = element("h2",undefined,cls);
+  row.append(element("span",undefined,node),element("b",text));
+  if (extra) row.append(element("small",extra));
+  return row;
+}
+function drawEntries(entries) {
+  let previous = "";
+  const dest = $("entries"), asPhotos = view === "photo";
+  dest.className = asPhotos ? "c-post-grid c-post-grid--small c-wn-grid" : "c-tl diary-line";
+  const totals = new Map();
+  for (const e of entries) totals.set(e.date,(totals.get(e.date)||0)+1);
+  entries.forEach((e,index) => {
+    const clock = entryClock(e);
+    if (!asPhotos && previous !== e.date) {
+      if (cleanDate(e.date) && previous.slice(0,7) !== monthOf(e) && view !== "day") {
+        const [year,m] = e.date.split("-");
+        dest.append(newHeading(year+" 年 "+Number(m)+" 月","c-tl__year-head","c-tl__year-node",
+          new Date(e.date+"T12:00:00").toLocaleString("en-US",{month:"long"})));
+      }
+      dest.append(newHeading(cleanDate(e.date) ? Number(e.date.slice(-2))+" 日　"+weekday(e.date) : e.date,"line-day","c-tl__month-dot",totals.get(e.date)+" 篇"));
+      previous = e.date;
+    }
+    const card = action(undefined,asPhotos ? "c-post":"line-entry",() => {
       lastCard = card;
       listY = window.scrollY;
       try { history.pushState({diaryLeaf:true},""); } catch {}
@@ -118,19 +206,42 @@ function show(entries) {
       const img = element("img");
       img.alt = ""; img.loading = "lazy"; img.src = photoURL(photos[0]);
       media.append(img);
-      media.append(element("span",photos.length + " 张","photo-count"));
-    } else media.append(vignette(e,position));
-    const text = element("span",undefined,"c-post__body");
-    const date = element("time",e.date.replaceAll("-","."),"c-post__meta");
-    const summary = paras.find(p => p.trim() && !sourceLine(p));
-    text.append(element("span",weekday(e.date),"c-post__eyebrow"), element("span",e.title,"c-post__title"));
-    if (summary) text.append(element("span",summary,"c-post__summary"));
-    text.append(date);
+      if (asPhotos || photos.length > 1) media.append(element("span",photos.length + " 张","photo-count"));
+    } else media.append(vignette(e,index));
+    const text = element("span",undefined,asPhotos?"c-post__body":"line-text");
+    const label = element("time",asPhotos?[weekday(e.date),clock].filter(Boolean).join(" · "):clock || "","line-time");
+    label.dateTime = e.date + (clockOK(clock)?"T"+clock+"+08:00":"");
+    if (asPhotos) text.append(label);
+    const summary = parasOf(e).find(p => p.trim() && !sourceLine(p));
+    text.append(element("span",e.title,asPhotos?"c-post__title":"line-title"));
+    if (summary) text.append(element("span",summary,asPhotos?"c-post__summary":"line-snippet"));
+    if (asPhotos) text.append(element("span",e.date.replaceAll("-","."),"c-post__meta"));
+    else card.append(label);
     card.append(media,text);
     dest.append(card);
   });
-  $("entrycount").textContent = matches.length + " 篇";
+}
+function show(entries) {
+  const dest = $("entries"), book = $("calendar");
+  dest.replaceChildren(); book.replaceChildren();
+  book.hidden = view !== "day";
+  for (const type of ["time","day","photo"]) $("by-"+type).setAttribute("aria-pressed",String(view===type));
+  const needle = $("search").value.toLocaleLowerCase().trim().replaceAll("：",":");
+  const items = entries.filter(e => {
+    if ($("month").value && monthOf(e) !== $("month").value) return false;
+    return !needle || [e.date,entryClock(e),e.title,...parasOf(e)].join(" ").toLocaleLowerCase().includes(needle);
+  });
+  if (!book.hidden) buildCalendar(items);
+  matches = book.hidden ? items : items.filter(e => e.date === pickedDay);
+  drawEntries(matches);
+  $("entrycount").textContent = items.length + " 篇";
   if (!matches.length) dest.append(element("p",entries.length ? "没有找到相符的片段。" : "日记本刚刚打开，还没有新的日子。","empty"));
+}
+for (const type of ["time","day","photo"]) {
+  $("by-"+type).addEventListener("click",() => {
+    view = type;
+    show(data);
+  });
 }
 function openPage(index) {
   if (!opened || !matches[index]) return;
@@ -139,7 +250,8 @@ function openPage(index) {
   $("catalogue").hidden = $("front").hidden = true;
   $("return").hidden = leaf.hidden = false;
   const article = element("article",undefined,"diary-paper");
-  const time = element("time",[e.date.replaceAll("-","."), weekday(e.date)].filter(Boolean).join("　"));
+  const time = element("time",[e.date.replaceAll("-","."), weekday(e.date), entryClock(e)].filter(Boolean).join("　"));
+  time.dateTime = e.date + (clockOK(entryClock(e)) ? "T"+entryClock(e)+"+08:00" : "");
   const title = element("h1",e.title);
   title.tabIndex = -1;
   article.append(time, title);
@@ -256,7 +368,7 @@ $("unlockform").addEventListener("submit",async ev=>{
    results.push(...await decryptEntry(vault,key,e));
   }
   if(thisGen!==generation)return;
-  data=results.filter(e=>e && typeof e.title==="string" && typeof e.date==="string").sort((a,b)=>String(b.date).localeCompare(String(a.date)));opened=true;$("search").value="";indexBook();mode("reading");$("unlockstatus").textContent="";
+  data=results.filter(e=>e && typeof e.title==="string" && typeof e.date==="string").sort(archiveOrder);opened=true;$("search").value="";indexBook();mode("reading");$("unlockstatus").textContent="";
  }catch{$("unlockstatus").textContent="已开锁，但有日记暂时读取失败。请刷新重试，不会覆盖任何内容。";}
  finally{btn.disabled=false;}
 });
@@ -273,7 +385,9 @@ function lock() {
   $("month").options.length = 1;
   $("month").value = "";
   $("entrycount").textContent = $("search").value = $("password").value = "";
-  $("book-meta").textContent = closedMeta;
+  $("calendar").replaceChildren();
+  $("calendar").hidden = true;
+  pickedDay = ""; view = "time";
   document.body.classList.remove("diary-open");
   mode("unlock");
   window.scrollTo(0,0);

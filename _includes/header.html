@@ -17,16 +17,12 @@
     {% elsif page.url == '/' or page.url == '/index.html' or page.url contains '/about/' or page.url contains '/contact' or page.url contains '/archive/' %}{% assign nav_active = 'home' %}
     {% endif %}
 
-    {% if include.diary %}
-      {% include snowman.html size="small" %}
-    {% else %}
     <button class="c-scroll-top" type="button" id="js-scroll-top" aria-label="Scroll to top — click again to go home" title="Top of page (click again to go home)">
       {% if site.author-image %}
       <img src="{{site.baseurl}}/images/{{site.author-image}}" alt="">
       {% endif %}
     </button>
 
-    {% endif %}
     {%- comment -%}
       每个标签前面那个小图标（Winter 2026-09-26：「每个 tab 的标题是不是可以带一个
       emoji！更可爱🥺」）：⛄ 门厅 · ✍️ 我自己写的 · 📖 AU 故事 · ❣️ Sam · 🪑 书桌。
@@ -62,19 +58,15 @@
       </ul>
     </nav>
 
-    {% if include.diary %}
-      <button type="button" id="lock" hidden>锁好日记</button>
-    {% else %}
     <div class="c-search">
       <div class="c-search__box">
         <label for="js-search-input" class="u-screen-reader-text">Search</label>
         <div data-icon='ei-search' data-size='s'></div>
-        <input type="text" id="js-search-input" class="c-search__text" autocomplete="off" placeholder="Search…">
+        <input type="text" id="js-search-input" class="c-search__text" autocomplete="off" placeholder="找入口或文章…">
       </div>
       <ul id="js-results-container" class="c-search-results-list"></ul>
     </div>
 
-    {% endif %}
     <button class="c-palette-trigger" type="button" id="js-palette-trigger" aria-label="换个心情 · 配色主题" title="换个心情" data-baseurl="{{ site.baseurl }}">
       <svg class="c-palette-trigger__heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
