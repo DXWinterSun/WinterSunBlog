@@ -83,16 +83,19 @@
 <div class="c-notes__grid" id="desk-notes">
 <a class="c-wn-notebook c-wn-notebook--memo" href="{{ site.baseurl }}/memo/">
   <span class="c-wn-notebook__label"><small>Winter's Ideas</small><b>冬的灵感本</b><span>想做的事，和做到哪了</span></span>
+  {% include desk-note-art.html key="memo" %}
   <span class="c-wn-notebook__meta">✨ 当下的灵感<br>🌳 长期的计划</span>
 </a>
 <a class="c-wn-notebook c-wn-notebook--backs" href="{{ site.baseurl }}/notes/backs/">
-  <span class="c-wn-notebook__label"><small>The Backs</small><b>冬的背面</b><span>票根、照片批注和三本手记</span></span>
+  <span class="c-wn-notebook__label"><small>The Backs</small><b>冬的背面</b><span>票根、照片批注<wbr>和三本手记</span></span>
+  {% include desk-note-art.html key="backs" %}
   <span class="c-wn-notebook__meta" id="js-backs-meta">🔒 只在你这台设备上</span>
 </a>
 {%- if pn and pn.size > 0 %}
 <a class="c-wn-notebook c-wn-notebook--pl" href="{{ site.baseurl }}/polish/">
-  <span class="c-wn-notebook__label"><small lang="pl">Notatnik</small><b>波兰语笔记本</b><span>多邻国上做错的、看不懂的</span></span>
-  <span class="c-wn-notebook__meta"><b>{{ pn_sent }}</b> 句{% if pn_wrong > 0 %} · <b>{{ pn_wrong }}</b> 道错题{% endif %}</span>
+  <span class="c-wn-notebook__label"><small lang="pl">Notatnik</small><b>波兰语笔记本</b><span>多邻国上<wbr>做错的、<wbr>看不懂的</span></span>
+  {% include desk-note-art.html key="pl" %}
+  <span class="c-wn-notebook__meta desk-counts"><span><b>{{ pn_sent }}</b> 句</span>{% if pn_wrong > 0 %}<span><b>{{ pn_wrong }}</b> 道错题</span>{% endif %}</span>
 </a>
 {%- endif -%}
 {%- assign rd_books = 0 -%}{%- assign rd_arts = 0 -%}{%- assign rd_n = 0 -%}
@@ -103,8 +106,9 @@
 {%- endfor -%}
 {%- if rd_books > 0 or rd_arts > 0 %}
 <a class="c-wn-notebook c-wn-notebook--reading" href="{{ site.baseurl }}/reading/">
-  <span class="c-wn-notebook__label"><small>Reading Notes</small><b>冬的书架</b><span>读原著、读报道时划下来的词句</span></span>
-  <span class="c-wn-notebook__meta">{% if rd_books > 0 %}<b>{{ rd_books }}</b> 本书{% endif %}{% if rd_books > 0 and rd_arts > 0 %} · {% endif %}{% if rd_arts > 0 %}<b>{{ rd_arts }}</b> 篇文章{% endif %} · <b>{{ rd_n }}</b> 条</span>
+  <span class="c-wn-notebook__label"><small>Reading Notes</small><b>冬的书架</b><span>读原著、<wbr>读报道时<wbr>划下来的词句</span></span>
+  {% include desk-note-art.html key="reading" %}
+  <span class="c-wn-notebook__meta desk-counts">{% if rd_books > 0 %}<span><b>{{ rd_books }}</b> 本书</span>{% endif %}{% if rd_arts > 0 %}<span><b>{{ rd_arts }}</b> 篇文章</span>{% endif %}<span><b>{{ rd_n }}</b> 条</span></span>
 </a>
 {%- endif %}
 </div>

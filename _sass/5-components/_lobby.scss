@@ -471,11 +471,37 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
 }
 
 .c-desk .c-wn-notebook--backs .c-wn-notebook__meta { color:#493b30; }
-#desk-life .c-wn-notebook { gap:6px; grid-template-rows:auto minmax(68px,1fr) auto; }
-#desk-life .book-sticker { display:grid; justify-items:center; align-items:center; position:relative; }
-#desk-life .book-sticker svg {
+.c-desk .c-wn-notebook { gap:6px; grid-template-rows:auto minmax(68px,1fr) auto; }
+.c-desk .book-sticker { display:grid; justify-items:center; align-items:center; position:relative; pointer-events:none; }
+.c-desk .book-sticker svg {
   position:absolute; display:block; height:100%; width:100%; max-height:96px; max-width:160px;
-  filter:drop-shadow(0 3px 3px rgba(35,24,16,.14)); transition:transform .35s;
+  filter:drop-shadow(0 3px 3px rgba(35,24,16,.14));
+}
+/* 说明窄时均分为两行，避免最后一个“句”独占一行。 */
+.c-desk .c-wn-notebook__label span, .c-desk .c-wn-notebook__meta { text-wrap:balance; }
+#desk-notes .c-wn-notebook--reading .c-wn-notebook__label { padding-inline:7px; }
+#desk-notes .c-wn-notebook:not(.c-wn-notebook--memo) .c-wn-notebook__label span {
+  word-break:keep-all; line-break:strict; overflow-wrap:anywhere;
+}
+/* 每项统计连着单位一起换行，换行时把行首的分隔点藏到左边。 */
+#desk-notes .desk-counts {
+  display:flex; align-items:baseline; flex-wrap:wrap; column-gap:1em; overflow:hidden;
+  span { position:relative; white-space:nowrap; }
+  span + span::before { content:"·"; position:absolute; left:-1em; width:1em; text-align:center; }
+}
+@media(max-width:560px) {
+  #desk-notes .desk-counts { font-variant-numeric:lining-nums; }
+  #desk-notes .c-wn-notebook__label { padding-inline:6px; }
+}
+@media(max-width:374px) {
+  .c-desk .c-notes__grid .c-wn-notebook { padding-left:21px; padding-right:7px; }
+  .c-desk .c-notes__grid .c-wn-notebook__label { padding:7px 5px; }
+  .c-desk .c-notes__grid .c-wn-notebook__label b { font-size:14px; }
+  .c-desk .c-notes__grid .c-wn-notebook__label small { font-size:9px; letter-spacing:.075em; line-height:1.5; }
+  #desk-notes .c-wn-notebook__label span { font-size:11px; }
+  #desk-notes .c-wn-notebook--reading .c-wn-notebook__label { padding-inline:5px; }
+  #desk-notes .desk-counts { column-gap:.75em; }
+  #desk-notes .desk-counts span + span::before { left:-.75em; width:.75em; }
 }
 #desk-life .c-wn-notebook--trip .book-sticker svg { transform:translateY(-9px) rotate(-4deg); max-height:82px; }
 #desk-life .c-wn-notebook--trip { background-position:0 16px,0 16px,0 0; background-color:#2c6f97; background-repeat:no-repeat; }
@@ -483,6 +509,23 @@ $lb-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif
   #desk-life .c-wn-notebook--trip .book-sticker svg { transform:translateY(-6px); max-height:64px; }
   #desk-life .c-wn-notebook--trip { background-position:0 20px,0 20px,0 0; }
 }
+@media(max-width:374px) {
+  #desk-life .c-wn-notebook--trip { background-position:0 calc(100% - 57px),0 6px,0 0; }
+}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #desk-life .book-sticker svg { transition:transform .35s; }
   #desk-life .c-wn-notebook:hover .book-sticker svg { transform:translateY(-5px) rotate(4deg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .desk-rays, .desk-photo, .desk-postmark, .desk-glasses {
+    transform-box:fill-box;
+    transform-origin:center;
+    transition:transform .35s ease, opacity .35s ease, stroke .35s ease;
+  }
+  #desk-notes .c-wn-notebook:hover, #desk-notes .c-wn-notebook:focus-visible {
+    .desk-rays { transform:scale(1.19); stroke:#eda61e; }
+    .desk-photo { transform:translate(-7px,-2px) rotate(-5deg); }
+    .desk-postmark { transform:translate(-6px,4px) rotate(-12deg); opacity:.94; }
+    .desk-glasses { transform:translate(3px,-10px) rotate(-7deg); }
+  }
 }
