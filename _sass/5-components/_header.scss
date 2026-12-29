@@ -222,7 +222,24 @@
     font-size: 12px;
   }
   .c-search {
-    width: 180px;
+    // 手机搜索框在第一排中间。结果相对于整个站头定位，避开屏幕左右边缘。
+    position: static;
+    flex: 1 1 130px;
+    min-width: 0;
+    max-width: 345px;
+    .c-search__text { font-size: 16px; line-height: 20px; padding-top: 7px; padding-bottom: 7px; }
+    .c-search-results-list {
+      top: calc(100% + 3px);
+      width: auto;
+      max-width: 480px;
+      left: 14px;
+      right: 14px;
+      margin: 0 auto;
+      max-height: 50vh;
+      max-height: 50dvh;
+      overflow-wrap: anywhere;
+      &[hidden] { display: none; }
+    }
   }
 }
 

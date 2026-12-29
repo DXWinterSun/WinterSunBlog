@@ -50,7 +50,7 @@
     "art": "discs",
     "items": [
       {
-        "name": "收藏",
+        "name": "总览",
         "note": "影碟、唱片和书",
         "path": "/collections/",
         "terms": "冬的收藏 收藏馆 总览"
@@ -62,10 +62,10 @@
         "terms": "卡牌图鉴 集卡 卡册 Justin Hammer UD"
       },
       {
-        "name": "碟柜",
+        "name": "唱片",
         "note": "音乐 CD 与版本",
         "path": "/discs/",
-        "terms": "唱片 CD收藏 冬的碟柜 音乐专辑 Goo Goo Dolls"
+        "terms": "唱片 CD收藏 冬的碟柜 音乐专辑 Goo Goo Dolls 碟柜"
       },
       {
         "name": "影碟",
@@ -81,7 +81,7 @@
       },
       {
         "name": "藏品",
-        "note": "Sam 藏品总览",
+        "note": "Sam 的收藏架",
         "path": "/sam/shelf/",
         "terms": "Sam 的藏品架 收藏馆 书刊 原声带 海报"
       }
@@ -138,10 +138,10 @@
     "art": "young",
     "items": [
       {
-        "name": "原著",
+        "name": "阅读",
         "note": "阅读划线与笔记",
         "path": "/reading/",
-        "terms": "冬的书架 读书笔记 文章 生词"
+        "terms": "冬的书架 读书笔记 文章 生词 原著"
       },
       {
         "name": "波语",

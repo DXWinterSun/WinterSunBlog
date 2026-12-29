@@ -9,30 +9,57 @@ $(document).ready(function () {
   // 索引只在第一次点进搜索框时才下载（以前每一页一打开就拉 9 MB 的全文索引）
   var searchInput = document.getElementById('js-search-input');
   if (searchInput) {
-    var searchReady = false;
-    var initSearch = function () {
-      if (searchReady) return;
-      searchReady = true;
-      SimpleJekyllSearch({
-        searchInput: searchInput,
-        resultsContainer: document.getElementById('js-results-container'),
-        json: (window.SITE_BASEURL || '') + '/search.json',
-        searchResultTemplate: '<li><a href="{url}"><span class="c-search-result__title">{title}</span><span class="c-search-result__meta">{series} {chapter}</span></a></li>',
-        noResultsText: '<li><a>No results</a></li>',
-        limit: 12,
-        // 索引下载完成时，用户多半已经打了字：补搜一次，不然要再敲一下才出结果
-        success: function () {
-          if (searchInput.value) {
-            var ev = document.createEvent('Event'); ev.initEvent('keyup', true, true); searchInput.dispatchEvent(ev);
-          }
-        }
-      });
-    };
-    searchInput.addEventListener('focus', initSearch, { once: true });
-    searchInput.addEventListener('input', initSearch, { once: true });
-    // 库只听 keyup；中文输入法、粘贴、手机键盘有时只发 input —— 补一个转发
+    var results = document.getElementById('js-results-container');
+    var searchBox = searchInput.closest('.c-search');
+    var searchState = 'idle';
+    function replaySearch() {
+      searchInput.dispatchEvent(new Event('keyup', { bubbles: true }));
+    }
+    function initSearch() {
+      results.hidden = false;
+      if (searchState !== 'idle') return;
+      searchState = 'loading';
+      // 本站的 SimpleJekyllSearch 只在收到数据后绑定 keyup，不支持 success 回调。
+      // 先取索引，传入数组同步绑定，再读取最新输入（含粘贴和中文输入法）。
+      fetch((window.SITE_BASEURL || '') + '/search.json')
+        .then(function (response) {
+          if (!response.ok) throw new Error('Search index unavailable');
+          return response.json();
+        })
+        .then(function (index) {
+          if (!Array.isArray(index)) throw new Error('Invalid search index');
+          SimpleJekyllSearch({
+            searchInput: searchInput,
+            resultsContainer: results,
+            json: index,
+            searchResultTemplate: '<li><a href="{url}"><span class="c-search-result__title">{title}</span><span class="c-search-result__meta">{series} {chapter}</span></a></li>',
+            noResultsText: '<li><a>没找到，换个词试试。</a></li>',
+            limit: 12
+          });
+          searchState = 'ready';
+          replaySearch();
+        })
+        .catch(function () {
+          searchState = 'idle';
+          results.textContent = '暂时没取到目录，请重新输入。';
+        });
+    }
+    searchInput.addEventListener('focus', initSearch);
     searchInput.addEventListener('input', function () {
-      var ev = document.createEvent('Event'); ev.initEvent('keyup', true, true); searchInput.dispatchEvent(ev);
+      initSearch();
+      if (searchState === 'ready') replaySearch();
+      else results.textContent = searchInput.value ? '正在翻找…' : '';
+    });
+    function dismissSearch(event) {
+      if (!searchBox.contains(event.target)) results.hidden = true;
+    }
+    document.addEventListener('pointerdown', dismissSearch);
+    document.addEventListener('focusin', dismissSearch);
+    searchBox.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        searchInput.focus();
+        results.hidden = true;
+      }
     });
   }
 

@@ -59,6 +59,17 @@ $pol-mono: 'Special Elite', 'Courier New', monospace;
 .pol-pin.is-tucked { transform: translateX(calc(-100% + 14px)); opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .pol-pin { transition: none; } }
 
+/* 口袋和书桌的左列也有链接。手机上把笔收成窄书签，沿用原来的收起与展开动作。 */
+@media only screen and (max-width: 900px) {
+  body:has(.c-pocket) .pol-pin:not(.is-open),
+  body:has(.c-desk) .pol-pin:not(.is-open) {
+    left: 0; width: 27px; height: 46px;
+    border-left: 0; border-radius: 0 14px 14px 0;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, .2);
+    svg { width: 17px; height: 17px; }
+  }
+}
+
 .pol-pop {
   position: fixed; left: 16px; bottom: 70px; z-index: 1101;
   width: min(340px, calc(100vw - 32px));
