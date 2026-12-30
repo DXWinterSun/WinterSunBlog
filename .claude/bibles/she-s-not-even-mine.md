@@ -8,6 +8,8 @@
 
 封面沿用 she-s-not-even-mine.webp。四色为闪回墨青、诊室网球、隔街致意、病房咖啡，独立配色。前三章沿用原网址。2026 年 12 月 27 日的三篇公开旧稿单列于 archived/she-s-not-even-mine/2026-12-27/。本目录仅记载正文已出现的内容。
 
+第十二章是大学第一学期。第十三章起 Winter 二十三岁，已经独居。电影社的 Owen 与后来在酒吧问答夜认识的 Euan 是两个人。A 面跟着 Winter，B 面跟着 Carl。
+
 ## 章节流水
 
 1. [Carl 中枪的那天晚上](she-s-not-even-mine-revised/ch1.md)　十七岁的 Winter 在打游戏时接到电话。手术室外的新闻、圣诞节的车站和探病时的两句“刚到”。利斯街上偶遇 Carl 时，同行的是上法语课的同学 Fiona。
@@ -32,9 +34,29 @@
 
 11. [你爸是不是故意的？](she-s-not-even-mine-revised/ch11.md)　接星期日早饭，至星期一上学。Nina 来坐楼梯，Jamie 兄弟补上另一条街的事。Rose 打来电话，Akram 在玄关见到 Winter。七秒的问候。
 
+12. [你左边坐了谁？](she-s-not-even-mine-revised/ch12.md)　十八岁。电影社的 Owen，两个星期四。你和 Martin 在客厅里分一桶冰淇淋。
+
+13. [前面有辆车](she-s-not-even-mine-revised/ch13.md)　二十三岁，Winter 已独居。先跟 Carl 在车里接电话，再回到洗衣店的 Winter 身边。
+
+14. [对了，还有件事](she-s-not-even-mine-revised/ch14.md)　星期五回家的电话。手机摔坏了，楼梯上有两句话只在你心里。
+
+15. [一项非常严谨的私人研究](she-s-not-even-mine-revised/ch15.md)　Winter 做问卷，去打台球，想要一张二十三岁的 Carl 的照片。
+
+16. [那张拍得不好](she-s-not-even-mine-revised/ch16.md)　Carl 瞥见网页标题，后来自己挑了一张婚宴照。
+
+17. [还有一张](she-s-not-even-mine-revised/ch17.md)　你收下照片，又放大另一张照片里窄窄的镜子。
+
+18. [第二支是他请的](she-s-not-even-mine-revised/ch18.md)　Gwen 和 Frank 的结婚纪念日。Carl 请 Ruth 跳了第二支舞。Winter 想留到下一次。
+
+19. [替他挑衬衫的那个人](she-s-not-even-mine-revised/ch19.md)　派对后的厨房。五周后 Carl 来拿备用钥匙，撞见你打扮好去见 Euan。星期日约了晚饭。
+
 ## 已出现的线索
 
 - 第一章的七秒新闻在放学时又被提起，周一校门口的视频也有七秒。
 - 第二章那天准备忘在家里的三样东西，第十一章在楼梯上又被 Carl 数了一遍。
 - 第三章以后的来电和第五章生日那天的接听方式分别对应伤后和伤前。
 - 周六十点四十七分发消息，十一点应到，十一点三十二分见到 Carl。星期日才知道另一条街上的事。
+
+- 第十四章的楼梯上，Carl 只听到 Winter 说还没想好怎么开头。第十五至十七章的问卷与相片从两面展开，Winter 不知道 Carl 看见过标题。
+- 第十八、十九章里的第一次共舞还没有发生。厨房里只有 Winter 一个人。Carl 在车里想起的婚礼只是一幅想象。
+- 第十九章结束在星期五深夜。星期日的晚饭已约好，Euan 和 Murphy 会来。Martin 约好次日上午去看长桌。
