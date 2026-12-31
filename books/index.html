@@ -18,10 +18,218 @@
 @media(max-width:650px){.hero{padding:0 13px}.top{padding:15px 15px 0}.hero__photo{border-radius:17px;height:58vw}.hero h1{font-size:34px}.summary{padding:0 13px;grid-template-columns:repeat(2,1fr)}.bar{padding:12px 13px}.bar select{flex:1}.museum{padding:0 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.book{min-height:265px;padding:14px 12px 13px 16px}.book h3{font-size:17px}.book dl{display:none}.book__note{font-size:11px}.book__original{font-size:12px}.tags{margin:9px 0}}
 @media(max-width:650px){.views{padding:0 13px}.work{grid-template-columns:48px minmax(0,1fr);gap:8px}.work__mark{grid-column:2}.work__year{font-size:16px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr}.book{min-height:235px}.book dl{display:grid}}
+[hidden]{display:none!important}
+body{font-family:'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif}
+button,select,summary{cursor:pointer;color:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #956445;outline-offset:3px}
+.top,.shelfbar,.picker,.progress-row,.listbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{padding-top:14px}.views{margin:0;padding:0}.views button{white-space:nowrap}
+.museum{margin:18px auto 48px}.bar{padding:10px 0;margin:0 auto 16px}
+.bar select,.bar input,.picker select,.shelfbar select,.listbar input[type=search]{
+  border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:22px;min-width:0;
+  padding:9px 12px;max-width:100%;font-size:13px;text-overflow:ellipsis}
+.search{flex:1 1 40%}.bar select{flex:1 0 145px}
+.plain{border:0;background:none;color:var(--accent);font-size:13px;padding:9px}
+.picker{justify-content:flex-end;font-size:13px;color:var(--soft)}
+.picker+.roomhead,.roomhead:first-child{margin-top:10px}
+.roomhead{flex-wrap:wrap;gap:8px}.roomhead h2{font-size:21px}
+.scope,.tag,.book dl,.acquired,.work__mark{font-size:12px}.work__names i{font-size:14px}
+.work__names,.book,.work__mark,.book dd{overflow-wrap:anywhere;min-width:0}
+.work__mark{white-space:normal}.work__names i:empty,.book__original:empty{display:none}
+.book dl{display:grid;margin-bottom:12px}.book__note:empty{display:none}
+.book__year{letter-spacing:.05em;font-size:13px}.book dt{color:#857569}
+.book .who{font-size:12px;color:var(--soft);margin-top:7px}
+.book .tag.status{color:#355951;border-color:#acbdb2;background:#e9ede3}
+.shelfbar{font-size:13px;color:var(--soft);margin:0 0 12px}
+.shelfbar i{color:#b59e87;padding:0 6px}.shelfbar select{color:var(--accent);padding:7px 12px}
+.banner{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;background:#61483d;color:#fff7de;
+  padding:36px 5%;box-shadow:0 10px 25px var(--shadow);border:1px solid #4e443a}
+.banner.tiger{background:#162e40}
+.banner:after{position:absolute;inset:9px;content:"";border:1px solid #f6dc9c77;border-radius:13px;pointer-events:none}
+.banner svg{position:absolute;right:0;top:0;height:100%;width:70%;z-index:-2}
+.banner.tiger:before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#142b3b 18%,#142b3be6 32%,transparent 63%)}
+.banner h1{font-size:clamp(30px,4vw,44px);margin:7px 0 10px;font-weight:500;letter-spacing:.09em}
+.banner p{margin:0;color:#e5dfcf;font-size:14px;letter-spacing:.09em}
+.banner .eyebrow{font:14px 'EB Garamond',serif;letter-spacing:.14em;color:#f3cd8f}
+.editions{display:flex;align-items:center;gap:8px 32px;flex-wrap:wrap;margin:20px 0 0;border-bottom:1px solid var(--line)}
+.editions button{border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);
+  padding:7px 1px 11px;font-size:15px}
+.editions button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:600}
+.editions button:hover,.plain:hover,.back:hover{color:#9e4d2c}
+#progress{margin:16px 0 23px}
+.progress-row{font-size:13px;color:var(--soft);flex-wrap:wrap;gap:6px}
+.progress-row b{font:600 25px 'EB Garamond',serif;color:var(--accent);margin:0 5px}
+.ticks{display:flex;gap:4px;margin-top:10px}.ticks i{height:7px;flex:1;border-radius:2px;background:#dfd3c2}
+.ticks .lit{background:var(--accent)}
+.rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 3%;padding:5px 2% 0}
+.volume{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:13px;min-width:0}
+.cover{width:min(88%,170px);aspect-ratio: .733;position:relative;color:#ffedc2;border-radius:3px 7px 7px 3px;
+  background:linear-gradient(90deg,#0005,transparent 3%,#fff2 4%,#0002 6%,transparent 8%),linear-gradient(160deg,#ffffff06,#0003),var(--tone);
+  box-shadow:inset 0 -2px #0003,inset 1px 1px #fff4,0 3px 0 #f5dfba,0 4px 0 #a98a6b,0 6px 0 #ebdabe,0 7px 0 var(--tone),2px 10px 12px #3c281f38;
+  display:flex;flex-direction:column;align-items:center;padding:11% 5% 9% 10%;container-type:inline-size;transition:transform .22s}
+.cover:before{content:"";position:absolute;inset:5% 6% 5% 10%;border:1px solid #ffe0a277;border-radius:2px}
+.cover small{font-size:8cqw;letter-spacing:.12em;opacity:.94;margin-top:2%}
+.cover b{font-size:15cqw;line-height:1.45;font-weight:600;margin:6% auto 4%;max-width:94%;overflow-wrap:anywhere}
+.cover b.long{font-size:12.8cqw}.cover svg{width:90%;margin:auto 0;height:auto;max-height:58%}
+.cover em{font:10cqw serif;margin:auto 0;color:#edcf97}
+.cover .ornament{font-size:9cqw;line-height:1.15;color:#f4d59a;margin-top:auto}
+.volume .caption{font-size:12px;color:#706055;margin-top:6px}
+.caption.done{color:#316257;font-weight:600}
+.caption:before{content:"";display:inline-block;border:1px solid currentColor;width:6px;height:6px;border-radius:50%;margin:0 7px 1px 0}
+.caption.done:before{background:currentColor}
+@media(hover:hover){.volume:hover .cover{transform:translateY(-5px)}}
+#rack{margin-bottom:24px}
+.rack:after{content:"";grid-column:1/-1;height:9px;border:1px solid #bda184;border-radius:2px;margin:-13px -2% 0;
+  background:linear-gradient(#e3c8a5 30%,#b8926b 36%,#cca880 60%,#b28e6a);box-shadow:0 6px 11px #67421e26}
+.fold{border-top:1px solid var(--line);font-size:13px}
+.fold summary{padding:16px 0;color:var(--accent);list-style:none;display:flex;align-items:center;gap:10px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:after{content:"＋";margin-left:auto;font-size:16px}.fold[open] summary:after{content:"−"}
+.fold summary span{font-size:12px;color:var(--soft)}.fold summary strong{font-size:16px;font-weight:500;color:var(--ink)}
+.listbar{justify-content:flex-start;margin-bottom:12px}.listbar label{white-space:nowrap}.listbar input{accent-color:var(--accent)}
+#catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin-bottom:22px}
+.entry{display:flex;gap:8px;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dotted var(--line)}
+.entry span{white-space:nowrap;color:var(--soft);font-size:11px}.entry.has span{color:#356259}
+#memories p{margin:0 0 12px;line-height:1.8;color:var(--soft)}
+dialog{width:min(90vw,400px);border:0;border-radius:18px;background:var(--sheet);padding:0;color:var(--ink)}
+dialog::backdrop{background:#1d21278c;backdrop-filter:blur(3px)}dialog .book{padding:25px;min-height:0}
+dialog form button{position:absolute;top:11px;right:12px;z-index:1;width:36px;height:36px;border:0;background:transparent;color:var(--accent);font-size:22px}
+dialog .book h3{font-size:23px}dialog .book dl,dialog .book__note{font-size:14px}
+@media(max-width:760px){
+  .top{flex-direction:column;align-items:flex-start;gap:10px}.views{align-self:center}
+  .views button{font-size:13px;padding:9px clamp(7px,3vw,16px)}
+  .museum{margin:14px auto 34px}.picker{justify-content:flex-start}
+  .shelfbar{font-size:12px}.shelfbar i{padding:0 2px}.shelfbar select{font-size:12px;max-width:48%}
+  .banner{padding:22px 6% 26px;border-radius:16px}.banner h1{font-size:27px;letter-spacing:.03em}
+  .banner.tiger{min-height:185px;padding:21px 6%}.banner svg{width:100%;height:100%}
+  .banner.tiger:before{background:linear-gradient(90deg,#142b3bf5 0,#142b3bb0 31%,transparent 65%)}
+  .banner:after{inset:6px;border-radius:10px}.banner .eyebrow,.banner p{font-size:11px}
+  .editions{gap:0;justify-content:space-between;margin-top:12px}.editions button{font-size:clamp(11px,3.15vw,15px);padding:10px 1px}
+  #progress{margin:12px 0 18px}.progress-row{font-size:12px}.progress-row b{font-size:21px}.ticks{gap:2px}
+  .rack{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 4%;padding:3px 0 0}
+  .cover{width:min(85%,155px);padding:10% 6% 8% 10%}
+  .volume{gap:10px}.rack:after{margin:-8px 0 0}
+  .fold summary{gap:7px}.fold summary strong{font-size:14px}.fold summary span{font-size:11px}
+  #catalog{grid-template-columns:1fr}.bar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:none}
+  .bar .search{min-width:0;grid-column:1/-1}.bar select,.plain{width:100%;padding:9px 6px}
+  .bar #clear{grid-column:1/-1;padding:4px}.roomhead span{font-size:13px}.roomhead h2{font-size:19px}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}.book{min-height:0}.book__original{min-height:0}.book__note{font-size:13px}
+  .banner.tiger svg{width:126%;right:-6%}.banner h1{font-size:clamp(22px,6.4vw,28px)}
+  .banner.tiger:before{background:linear-gradient(90deg,#142b3be6,transparent 84%),linear-gradient(#142b3b77,transparent 60%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover{transition:none}}
+.banner.tiger{min-height:234px;display:flex;flex-direction:column;justify-content:center}
+.banner svg{width:64%}
+@media (max-width:960px){.banner svg{width:75%}}
+@media (max-width:760px){.banner.tiger{min-height:185px;display:block}.banner svg{width:92%}}
+@media (max-width:480px){
+  .banner.tiger svg{width:130%;right:-20%}
+  .banner.tiger:before{background:linear-gradient(90deg,#142b3bf5,transparent 76%)}
+  .banner h1{font-size:clamp(22px,6.1vw,28px)}
+}
 </style>
 </head>
 <body>
-<div class="top"><a class="back" href="/WinterSunBlog/collections/">← 回到冬的收藏</a></div>
+<!-- Original shelf ornaments. These are illustrations, not scans of the books. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#172e40"/><stop offset=".58" stop-color="#365f68"/><stop offset="1" stop-color="#cfac74"/>
+  </linearGradient>
+  <pattern id="windows" width="8" height="8" patternUnits="userSpaceOnUse">
+    <path fill="#ffdf98" d="M1 2h4v5H1z"/>
+  </pattern>
+  <pattern id="stars" width="167" height="95" patternUnits="userSpaceOnUse" fill="#ffebbc">
+    <circle cx="14" cy="8" r=".9"/><circle cx="31" cy="46" r="1.1"/><circle cx="117" cy="40" r=".7"/>
+    <circle cx="62" cy="20" r=".6"/><circle cx="52" cy="75" r=".8"/><circle cx="154" cy="68" r="1"/>
+    <path d="M96 9l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+  </pattern>
+  <g id="pine"><path d="M0 0l-5 14 3-1-6 12 4-2-7 12 6-2-9 13 11-2-1 9h7l-1-9 12 2-9-14 7 3-8-13 5 3-7-12 4 2z"/></g>
+  <g id="forest">
+    <use href="#pine" transform="translate(10 37) scale(.7)"/><use href="#pine" x="24" y="21"/>
+    <use href="#pine" transform="translate(48 0) scale(1.45)"/><use href="#pine" x="69" y="27"/>
+    <use href="#pine" transform="translate(84 39) scale(.65)"/>
+    <path d="M0 68Q40 52 100 67v20H0Z"/>
+  </g>
+  <g id="boat" fill="#122939">
+    <path d="M0 70h141l-11 11H13zM9 68v-9h114v9zm9-12V44h92v12zm28-15v-9h35v9zM23 44V9h7v35zm70 0V9h7v35z"/>
+    <path d="M21 8h11v4H21zm70 0h11v4H91zM7 59h120v3H7zm9-16h98v3H16zm27-12h41v3H43z"/>
+    <path stroke="#162c37" stroke-width="1.6" d="M18 37v34m93-36v36M13 57v14m108-15v15M57 17v16m-24 9 24-20 33 20m43-13v41M0 69l18-26 36-11 55 10 24-10"/>
+    <path fill="url(#windows)" d="M21 48h85v7H21zm-8 16h102v5H13zm37-30h27v5H50z"/>
+    <path fill="#d59552" d="M57 17l-15 3 15 3zm76 12-18 3 18 4zM23 16h7v4h-7zm70 0h7v4h-7z"/>
+    <circle cx="34" cy="73" r="13" stroke="#122939" stroke-width="3" fill="#c58c4c"/>
+    <path d="M34 60v26M21 73h26m-22-9 18 18m0-18-18 18" stroke="#1e3440" stroke-width="2"/>
+  </g>
+  <g id="ripples" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M0 3h42m5 0h29m-56 4h38m-48 5h32m5 0h12m-34 6h26m4 0h16m-36 6h22m-47 3h18m3 6h14m-19 4h35m-27 6h7"/>
+  </g>
+  <symbol id="river" viewBox="0 0 560 218">
+    <path fill="url(#sky)" d="M0 0h560v165H0z"/>
+    <path fill="url(#stars)" d="M0 0h560v124H0z"/>
+    <circle cx="351" cy="90" r="54" fill="#f8db9f"/>
+    <g fill="none" stroke="#f6dcab" opacity=".33"><circle cx="351" cy="90" r="60"/><circle cx="351" cy="90" r="65"/></g>
+    <path fill="#eddbb4" opacity=".4" d="M224 83l63-5 35 2 16 3zm159-17 40-4 38 4zm-30 36 41-4 49 4zM121 55l56-6 35 6z"/>
+    <path fill="#4e7072" d="M0 80l85-6 40 27 41-10 45 17 39-5 34 18 38-10 35 17 58-29 26 7 49-40 70 22v76H0Z"/>
+    <path fill="#2d5258" d="M0 104l74-13 62 28 72-8 108 37 97-25 38 2 109-47v92H0z"/>
+    <g fill="#1c3f48"><use href="#forest" x="85" y="90"/><use href="#forest" transform="translate(155 111) scale(.7)"/><use href="#forest" x="452" y="88"/></g>
+    <path fill="#193943" d="M0 141q150-10 234 16l120 4 206-35v58H0z"/>
+    <path fill="#48747a" d="M0 163h560v55H0z"/>
+    <path fill="#2c545f" d="M0 165l237 2-108 4 131 3-70 4 109 16-86 1 181 23H0zM560 165l-155 6 77 4-99 14 44 8-89 19h222z"/>
+    <use href="#ripples" color="#efc385" transform="translate(297 164) scale(1.45 1.22)"/>
+    <use href="#ripples" color="#95ada0" transform="translate(190 169) scale(.84 .64)"/>
+    <path fill="#132f3d" d="M193 168h206l-20 4-84 1 24 3-74-2 8-2-52-2z"/>
+    <use href="#boat" transform="translate(222 71) scale(1.18)"/>
+    <g fill="#102b36"><use href="#forest" transform="translate(438 36) scale(2.2)"/><use href="#forest" transform="translate(402 117) scale(1.25)"/>
+      <path d="M560 218H362l67-25 81-15h50zM0 218V110l85 45 46 40 100 23z"/>
+      <use href="#forest" transform="translate(65 94) scale(1.5)"/></g>
+    <path d="M178 77q8-2 13 4 3-8 12-9m0-9q6-1 9 4 3-5 9-6" stroke="#142e3a" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="steamer" viewBox="0 0 148 106">
+    <circle cx="86" cy="45" r="35" fill="#f5d491"/>
+    <path d="M0 63l25-14 39 14 60-20 24 14v32H0z" fill="#86a29b"/>
+    <use href="#boat" transform="translate(9 9) scale(.92)"/>
+    <path d="M0 86h148" stroke="#f1d4a1" stroke-width="2"/><use href="#ripples" color="#f1d4a1" transform="translate(18 87) scale(1.5 .43)"/>
+  </symbol>
+  <symbol id="beacon" viewBox="0 0 148 106">
+    <path d="M58 28L148 10v39z" fill="#f4d8a0" opacity=".76"/>
+    <path d="M0 72l24-20 31 19 29-8 17 10 47-16v26H0z" fill="#91aca3"/>
+    <path d="M40 79l6-42h13l6 42zM43 25l9-9 10 9z" fill="#ffdda3"/>
+    <path d="M52 37h7l6 42H52z" fill="#bd8655"/>
+    <path d="M45 26h15v10H45zm-5 10h25M52 11v5M8 36q6-2 10 3 3-5 9-5m-2 12q4-1 7 3 3-4 8-3" fill="none" stroke="#142d31" stroke-width="2.7"/>
+    <path d="M0 71l26-5 14 7 25-4 23 11 19 11H0z" fill="#102c32"/>
+    <path d="M32 94h83m-26-7h54m-63 13h51m-16-24h30" fill="none" stroke="#e5cb93"/>
+  </symbol>
+  <symbol id="road" viewBox="0 0 148 106">
+    <circle cx="60" cy="41" r="31" fill="#ffe0a3"/>
+    <path d="M5 75L43 32l35 43 30-59 40 58v8H5" fill="#e3ae6e"/>
+    <path d="M43 32l9 42H7zm65-16 15 59H74z" fill="#663a38"/>
+    <path d="M0 67q30 10 63 4t85-4v39H0z" fill="#c78758"/>
+    <path d="M4 98l103-28h6L55 99zm60 0 53-28h3L86 98z" fill="#edc086"/>
+    <g fill="#382b32"><path d="M45 80v-9l17-5 9-11h25l13 12 8 2 3 11z"/>
+      <circle cx="60" cy="80" r="7"/><circle cx="104" cy="80" r="7"/></g>
+    <path d="M75 58h6v8H68zm10 0h9l8 8H85zM46 73h6v4h-6z" fill="#fdd597"/>
+  </symbol>
+  <symbol id="peak" viewBox="0 0 148 106">
+    <circle cx="108" cy="31" r="22" fill="#eccd95"/>
+    <path d="M0 66L36 30l13 15L77 9l27 38 15-8 29 27v40H0" fill="#a2b4c9"/>
+    <path d="M13 56l23-26 13 15 28-36 27 38-14-5-5 4-9-14-8 12-6-2-31 27 7-26z" fill="#f6e7ca"/>
+    <path d="M0 70l23-8 25 14 28-44-6 28 20-18 14 6 15-8-13 28 42-9v47H0" fill="#36435c"/>
+    <g fill="#182a3e"><use href="#forest" x="-29" y="31"/><use href="#forest" x="79" y="39"/>
+      <path d="M0 82l51 6 24 12 73-18v24H0z"/></g>
+  </symbol>
+</defs>
+</svg>
+<div class="top">
+  <a class="back" href="/WinterSunBlog/collections/">← 回到冬的收藏</a>
+  <nav class="views" aria-label="查看方式"><div class="views__inner">
+    <button id="viewTimeline" data-view="timeline">作者作品年表</button>
+    <button id="viewOwned" data-view="owned">我的实体藏书</button>
+    <button id="viewShelf" data-view="shelf">丛书书架</button>
+  </div></nav>
+</div>
+<div id="overview">
 <header class="hero">
   <div class="hero__photo">
     <img src="images/modiano-20261216.jpeg" alt="Winter现有的九本莫迪亚诺作品">
@@ -34,30 +242,246 @@
   <div class="stat"><b id="read">—</b><span>已经读过</span></div>
   <div class="stat"><b id="authors">—</b><span>作者</span></div>
 </section>
-<nav class="views" aria-label="查看方式"><div class="views__inner"><button id="viewTimeline" class="is-on">作者作品年表</button><button id="viewOwned">我的实体藏书</button></div></nav>
-<div id="bar" class="bar hide">
-  <div class="search"><input id="q" type="search" placeholder="找书名、作者、译者或一句记忆……" aria-label="搜索藏书"></div>
-  <select id="status" aria-label="阅读状态"><option value="">所有状态</option></select>
-  <select id="location" aria-label="存放地点"><option value="">所有地点</option></select>
-  <select id="sort" aria-label="排列方式"><option value="year">按原作时间</option><option value="acquired">按买到的顺序</option><option value="title">按书名</option></select>
 </div>
-<main class="museum"><div class="roomhead"><h2>莫迪亚诺馆</h2><span>Memory, absence, Paris</span></div><p id="scope" class="scope"></p><div id="timeline" class="timeline"></div><div id="grid" class="grid hide"></div><div id="empty" class="empty" hidden>这一格暂时没有书。</div></main>
+<main class="museum">
+  <section id="timeline" hidden>
+    <div class="picker"><label for="writer">作者</label><select id="writer"></select></div>
+    <div id="chronology"></div>
+  </section>
+  <section id="owned" hidden>
+    <div id="bar" class="bar">
+      <div class="search"><input id="q" type="search" placeholder="找书名、作者、译者或一句记忆……" aria-label="搜索藏书"></div>
+      <select id="author" aria-label="筛选作者"></select>
+      <select id="series" aria-label="筛选丛书"></select>
+      <select id="edition" aria-label="筛选版本"></select>
+      <select id="status" aria-label="阅读状态"></select>
+      <select id="location" aria-label="存放地点"></select>
+      <select id="sort" aria-label="排列方式"><option value="year">按原作时间</option><option value="acquired">按买到的顺序</option><option value="title">按书名</option></select>
+      <button id="clear" class="plain">重置</button>
+    </div>
+    <p class="scope" id="count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>这一格暂时没有书。</div>
+  </section>
+  <section id="shelf" hidden>
+    <div class="shelfbar"><span>冬的藏书馆 <i> / </i> 丛书书架</span><select aria-label="切换丛书" id="seriesPick"></select></div>
+    <div id="banner"></div>
+    <div class="editions" id="editions" role="group" aria-label="选择版本"></div>
+    <div id="progress" aria-live="polite"></div>
+    <div id="rack"></div>
+    <details class="fold" id="checklist">
+      <summary id="listLabel"></summary>
+      <div class="listbar"><input id="findTitle" type="search" aria-label="搜索本版书目" placeholder="搜索本版书目"><label><input type="checkbox" id="missing"> 只看待收</label></div>
+      <div id="catalog"></div>
+    </details>
+    <div id="memories"></div>
+  </section>
+  <p id="error" role="alert" hidden>藏书记录暂时没有打开，请稍后再来。</p>
+</main>
+<dialog id="record" aria-label="藏书详情">
+  <form method="dialog"><button aria-label="关闭详情">×</button></form>
+  <div id="detail"></div>
+</dialog>
 <footer class="foot">版本未知的书，等回到它身边以后再慢慢补全。</footer>
 <script>
-const $=id=>document.getElementById(id);let books=[],author=null;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uniq=a=>[...new Set(a.filter(Boolean))];
-function fillSelect(id,values){const el=$(id);uniq(values).sort((a,b)=>a.localeCompare(b,'zh-CN')).forEach(v=>{const o=document.createElement('option');o.value=o.textContent=v;el.appendChild(o)})}
-function stats(){const confirmed=books.filter(b=>b.ownership!=='待核实'),titles=uniq(confirmed.map(b=>b.originalTitle||b.title)),authorNames=uniq(confirmed.flatMap(b=>b.author.split('、')).filter(a=>!a.includes('桑贝')));$('copies').textContent=confirmed.length;$('titles').textContent=titles.length;$('read').textContent=confirmed.filter(b=>b.status==='已读').length;$('authors').textContent=authorNames.length}
-function acquiredInfo(b){if(b.id==='modiano-lost-youth-cafe-home')return['2014年 · 第1本莫迪亚诺',1];if(b.id==='modiano-dark-shops-home')return['约2014年 · 第2本莫迪亚诺',2];if(['modiano-flowers-ruin-home','modiano-spring-dog-home'].includes(b.id))return['研究生时期 · 带到上海并读完',80];if(b.source==='早年购入')return['早年 · 顺序待补',90];if(b.source==='多抓鱼')return['2026年 · 多抓鱼三册',110];return['2026-12-16 · 精装六册到家',120]}
-function card(b){const acq=acquiredInfo(b);return `<article class="book" style="--tone:${esc(b.tone||'#aa8a72')}"><div class="book__year">${esc(b.originalYear||'YEAR UNKNOWN')}</div><h3>${esc(b.title)}</h3><div class="book__original">${esc(b.originalTitle||'')}</div><div class="acquired">${esc(acq[0])}</div><div class="tags">${b.ownership==='待核实'?'<span class="tag">？馆藏待核实</span>':''}<span class="tag">${esc(b.status)}</span><span class="tag">${esc(b.location)}</span><span class="tag">${esc(b.format)}</span></div><dl><dt>作者</dt><dd>${esc(b.author)}</dd><dt>版本</dt><dd>${esc(b.publisher)}${b.translator&&b.translator!=='待核对'&&b.translator!=='待拆封核对'?' · '+esc(b.translator)+'译':''}</dd><dt>来处</dt><dd>${esc(b.source||'待补')}</dd>${b.condition?`<dt>品相</dt><dd>${esc(b.condition)}</dd>`:''}</dl><p class="book__note">${esc(b.note||'')}</p></article>`}
-function renderTimeline(){const owned=new Map,possible=new Set;books.forEach(b=>b.ownership==='待核实'?possible.add(b.originalTitle):owned.set(b.originalTitle,(owned.get(b.originalTitle)||0)+1));$('scope').textContent=`年表按${author.language}原作首次出版时间排列；当前范围：${author.scope}。已确认的点亮，记得可能买过的保留问号。`;$('timeline').innerHTML=author.works.map(w=>{const n=owned.get(w.originalTitle)||0,p=possible.has(w.originalTitle);return `<article class="work ${n?'is-owned':''}"><div class="work__year">${w.year}</div><div class="work__names"><b>${esc(w.cnTitle)}</b><i>${esc(w.originalTitle)} · ${esc(w.type)}</i></div><div class="work__mark">${n?`✓ 已有${n>1?' '+n+' 版':''}`:p?'？老家待核实':'○ 暂未收藏'}</div></article>`}).join('')}
-function render(){const q=$('q').value.trim().toLowerCase(),st=$('status').value,loc=$('location').value,sort=$('sort').value;let shown=books.filter(b=>(!st||b.status===st)&&(!loc||b.location===loc)&&(!q||JSON.stringify(b).toLowerCase().includes(q)));shown.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,'zh-CN'):sort==='acquired'?acquiredInfo(a)[1]-acquiredInfo(b)[1]:(a.originalYear||9999)-(b.originalYear||9999));$('grid').innerHTML=shown.map(card).join('');$('empty').hidden=!!shown.length}
-function setView(owned){$('viewOwned').classList.toggle('is-on',owned);$('viewTimeline').classList.toggle('is-on',!owned);$('grid').classList.toggle('hide',!owned);$('timeline').classList.toggle('hide',owned);$('scope').classList.toggle('hide',owned);$('bar').classList.toggle('hide',!owned)}
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{books=d.items||[];author=(d.authors||[])[0];stats();fillSelect('status',books.map(b=>b.status));fillSelect('location',books.map(b=>b.location));renderTimeline();render();setView(false)}).catch(()=>{$('timeline').innerHTML='<div class="empty">藏书记录暂时没有打开，请稍后再来。</div>'});
-['q','status','location','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));
-$('viewTimeline').addEventListener('click',()=>setView(false));
-$('viewOwned').addEventListener('click',()=>setView(true));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uniq = a => [...new Set(a.filter(Boolean))];
+const confirmed = b => !b.ownership || b.ownership === '已确认';
+const key = b => b.workId || b.originalTitle || b.cnTitle || b.title;
+const tone = b => /^#[a-f0-9]{6}$/i.test(b.tone) ? b.tone : '#845e4d';
+const statusOf = b => b.status || '待确认';
+const norm = v => String(v || '').toLowerCase().replace(/[“”"‘’《》\s]/g,'');
+let authors, series, books, current, edition;
+const seriesOf = b => series.find(s=>s.id===b.seriesId);
+const editionOf = b => seriesOf(b)?.editions.find(e=>e.id===b.editionId);
+const authorOf = b => authors.find(a=>a.id===b.authorId);
+const byTitle = (a,b) => a.title.localeCompare(b.title,'zh-CN');
+const compareYear = (a,b) => (Number(a)||Infinity)-(Number(b)||Infinity) || 0;
+
+function options(id, list, label) {
+  const el=$(id), prev=el.value;
+  el.replaceChildren(...(label?[new Option(label,'')]:[]), ...list.map(x=>new Option(x.name||x,x.id||x)));
+  if([...el.options].some(o=>o.value===prev)) el.value=prev;
+}
+function stats() {
+  const held=books.filter(confirmed);
+  $('copies').textContent=held.length;
+  $('titles').textContent=uniq(held.map(b=>JSON.stringify([b.authorId,key(b)]))).length;
+  $('read').textContent=held.filter(b=>b.status==='已读').length;
+  $('authors').textContent=uniq(held.map(b=>b.authorId)).length;
+}
+
+// Real dates sort chronologically. Imprecise early memories have a separate relative order.
+function purchaseKey(b) {
+  if(Number.isFinite(b.acquisitionOrder)) return b.acquisitionOrder;
+  if(/^\d{4}(-\d\d){0,2}$/.test(b.acquired||'')) return Number(b.acquired.replaceAll('-','').padEnd(8,'0'));
+  return Infinity;
+}
+function purchase(b) {
+  const date=/^\d{4}$/.test(b.acquired)? b.acquired+'年' : b.acquired;
+  return [date,b.acquisitionNote].filter(Boolean).join(' · ') || (b.observedOn ? b.observedOn+' · 实物确认' : '购入时间待补');
+}
+function card(b) {
+  const ed=editionOf(b), s=seriesOf(b);
+  const tags=uniq([!confirmed(b)&&('馆藏'+b.ownership),ed?.name,statusOf(b),b.location,b.format]);
+  const rows=[['作者',b.author || authorOf(b)?.name],['丛书',s?.name],['出版',b.publisher],
+    ['译者',b.translator],['来处',b.source],['品相',b.condition],['解密卡',b.decoder===true?'有':b.decoder===false?'无':null],['读完',b.readOn]];
+  return `<article class="book" style="--tone:${tone(b)}">
+    <div class="book__year">${esc(b.originalYear||s?.name||'原作年份待补')}</div>
+    <h3>${esc(b.title)}</h3><div class="book__original">${esc(b.originalTitle)}</div>
+    <div class="acquired">${esc(purchase(b))}</div>
+    <div class="tags">${tags.map(t=>`<span class="tag ${t===statusOf(b)?'status':''}">${esc(t)}</span>`).join('')}</div>
+    <dl>${rows.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <p class="book__note">${esc(b.note)}</p></article>`;
+}
+
+function timeline(a) {
+  const entries=new Map((a.works||[]).map(w=>[key(w),{...w,copies:[]}]));
+  for(const b of books.filter(b=>b.authorId===a.id)){
+    if(!entries.has(key(b))) entries.set(key(b),{cnTitle:b.title,year:b.originalYear,
+      originalTitle:b.originalTitle,type:seriesOf(b)?.name,copies:[]});
+    entries.get(key(b)).copies.push(b);
+  }
+  const scope=[a.language&&('按'+a.language+'原作首次出版时间排列'),a.scope].filter(Boolean).join(' · ');
+  const works=[...entries.values()].sort((x,y)=>compareYear(x.year,y.year));
+  return `<section><div class="roomhead"><h2>${esc(a.room||a.name)}</h2><span>${esc(a.subtitle)}</span></div>
+    <p class="scope">${esc(scope)}</p><div class="timeline">${works.map(w=>{
+      const copies=w.copies.filter(confirmed), n=copies.length;
+      const mark=n?'✓ 已有'+(n>1?' '+n+' 册':(copies[0].seriesId?' · '+statusOf(copies[0]):'')):
+        w.copies.length?'？'+(w.copies[0].location||'')+w.copies[0].ownership:'○ 暂未收藏';
+      return `<article class="work ${n?'is-owned':''}"><div class="work__year">${esc(w.year||'待考')}</div>
+        <div class="work__names"><b>${esc(w.cnTitle||w.title)}</b><i>${esc([w.originalTitle,w.type].filter(Boolean).join(' · '))}</i></div>
+        <div class="work__mark">${esc(mark)}</div></article>`;
+    }).join('')||'<p class="scope">作品年表待补。</p>'}</div></section>`;
+}
+function renderTimeline(){
+  $('chronology').innerHTML=authors.filter(a=>!$('writer').value||a.id===$('writer').value).map(timeline).join('');
+}
+
+function renderOwned(){
+  const val=id=>$(id).value;
+  const q=norm(val('q'));
+  const candidates=books.filter(b=>(!val('author')||b.authorId===val('author')));
+  options('series',series.filter(s=>candidates.some(b=>b.seriesId===s.id)),'所有丛书');
+  const group=candidates.filter(b=>!val('series')||b.seriesId===val('series'));
+  options('edition',uniq(group.map(b=>editionOf(b)?.name||b.format)),'所有版本');
+  const result=group.filter(b=>{
+    const e=editionOf(b);
+    return (!val('edition')||(e?.name||b.format)===val('edition')) &&
+      (!val('status')||statusOf(b)===val('status')) && (!val('location')||b.location===val('location')) &&
+      (!q||[...Object.values(b),authorOf(b)?.name,seriesOf(b)?.name,e?.name,e?.alias,purchase(b)].some(x=>norm(x).includes(q)));
+  });
+  const sort=val('sort');
+  result.sort((a,b)=>sort==='title'?byTitle(a,b):sort==='acquired'?purchaseKey(a)-purchaseKey(b):compareYear(a.originalYear,b.originalYear));
+  $('grid').innerHTML=result.map(card).join('');
+  $('empty').hidden=!!result.length;
+  $('count').textContent=`共 ${result.length} 条记录 · 确认在藏 ${result.filter(confirmed).length} 册`;
+}
+
+function volume(b) {
+  const scene=['steamer','beacon','road','peak'].includes(b.motif)
+    ?`<svg viewBox="0 0 148 106" aria-hidden="true"><use href="#${b.motif}"/></svg>`:'<em>❧</em>';
+  return `<button class="volume" data-book="${esc(b.id)}" aria-label="查看${esc(b.title)}，${esc(statusOf(b))}">
+    <span class="cover" style="--tone:${tone(b)}">
+      <small>${esc(current.name)}</small><b class="${b.title.length>6?'long':''}">${esc(b.title)}</b>${scene}
+      <span class="ornament">─ ✦ ─</span></span>
+    <span class="caption ${b.status==='已读'?'done':''}">${esc(statusOf(b))}</span></button>`;
+}
+function switchShelf(id){
+  current=series.find(s=>s.id===id)||series[0];
+  if(!current){ $('shelf').textContent='丛书书架待补。';return; }
+  $('seriesPick').value=current.id;
+  const tiger=current.theme==='tiger';
+  $('banner').innerHTML=`<header class="banner ${tiger?'tiger':''}">
+    ${tiger?'<svg viewBox="0 0 560 218" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#river"/></svg>':''}
+    <div class="eyebrow">${esc(current.subtitle)}</div><h1>${esc(current.name)}</h1>
+    <p>${esc(authorOf(current)?.name)}</p></header>`;
+  $('editions').innerHTML=current.editions.map(e=>`<button data-id="${esc(e.id)}">${esc(e.name)}</button>`).join('');
+  $('memories').innerHTML=current.memories?.length?`<details class="fold"><summary><strong>童年旧藏</strong><span>不计入现藏</span></summary>
+    ${current.memories.map(m=>`<p>《${esc(m.title)}》${esc(m.note)}</p>`).join('')}</details>`:'';
+  switchEdition(current.editions[0].id);
+}
+const inEdition=()=>books.filter(b=>b.seriesId===current.id && b.editionId===edition.id && confirmed(b));
+function switchEdition(id){
+  edition=current.editions.find(e=>e.id===id);
+  for(const button of $('editions').children) button.setAttribute('aria-pressed',button.dataset.id===id);
+  const held=inEdition();
+  const titles=uniq(edition.titles||[]);
+  const n=titles.filter(t=>held.some(b=>b.title===t)).length;
+  const total=titles.length;
+  const done=held.filter(b=>statusOf(b)==='已读').length;
+  const rest=total-n;
+  const counts=uniq(held.map(statusOf)).filter(s=>s!=='已读').map(s=>s+' '+held.filter(b=>statusOf(b)===s).length);
+  $('progress').innerHTML=`<div class="progress-row"><span>${edition.subset?'选读进度':'集齐进度'} <b>${total?n+' / '+total:held.length}</b>
+    ${!total?'册 · 总数待补':rest?'· 待收 '+rest+' 册':'· 已集齐'}</span>
+    <span>${['已读 '+done,...counts].join('　·　')}</span></div>
+    ${total?`<div class="ticks" aria-hidden="true">${titles.map((_,i)=>`<i class="${i<n?'lit':''}"></i>`).join('')}</div>`:''}`;
+  $('rack').innerHTML=held.length?`<div class="rack">${held.map(volume).join('')}</div>`:'<p class="scope">这一版还没有确认入藏的书。</p>';
+  $('checklist').hidden=!total;
+  $('checklist').open=!held.length;
+  $('listLabel').innerHTML=`<strong>${esc(edition.name)}书目</strong><span>${total} 册${edition.subset?' · 仅选读书单':''}</span>`;
+  $('findTitle').value=''; $('missing').checked=false;
+  renderCatalog();
+}
+function renderCatalog(){
+  const held=inEdition(), q=norm($('findTitle').value);
+  $('catalog').innerHTML=uniq(edition.titles||[]).map(t=>{
+    const copies=held.filter(b=>b.title===t);
+    if(!norm(t).includes(q)||($('missing').checked&&copies.length))return '';
+    return `<div class="entry ${copies.length?'has':''}">${esc(t)}<span>${copies.length?'✓ '+esc(uniq(copies.map(statusOf)).join(' / ')):'待收'}</span></div>`;
+  }).join('')||'<p>没有符合条件的书目。</p>';
+}
+function setView(view){
+  for(const button of document.querySelectorAll('[data-view]')){
+    const active=button.dataset.view===view;
+    button.classList.toggle('is-on',active);
+    button.setAttribute('aria-pressed',active);
+    $(button.dataset.view).hidden=!active;
+  }
+  $('overview').hidden=view==='shelf';
+}
+function start(d){
+  authors=d.authors||[]; series=d.series||[]; books=d.items||[];
+  // Resolve legacy rows once, without guessing a writer from the position of a record.
+  for(const b of books){
+    if(!b.authorId)b.authorId=authors.find(a=>b.author?.split('、').includes(a.name))?.id || b.author;
+  }
+  stats();
+  options('writer',authors,'全部作者');
+  options('author',authors,'所有作者');
+  options('seriesPick',series);
+  options('status',uniq(books.map(statusOf)),'所有状态');
+  options('location',uniq(books.map(b=>b.location)),'所有地点');
+  $('writer').onchange=renderTimeline;
+  for(const id of ['author','series','edition','status','location','sort']) $(id).onchange=renderOwned;
+  $('q').oninput=renderOwned;
+  $('clear').onclick=()=>{
+    for(const id of ['q','author','series','edition','status','location']) $(id).value='';
+    $('sort').value='year';renderOwned();
+  };
+  $('seriesPick').onchange=()=>switchShelf($('seriesPick').value);
+  $('editions').onclick=e=>{const b=e.target.closest('button');if(b)switchEdition(b.dataset.id)};
+  $('findTitle').oninput=renderCatalog; $('missing').onchange=renderCatalog;
+  $('rack').onclick=e=>{
+    const button=e.target.closest('[data-book]');
+    if(!button)return;
+    $('detail').innerHTML=card(books.find(b=>b.id===button.dataset.book));
+    $('record').showModal();
+  };
+  $('record').onclick=e=>{if(e.target===$('record'))$('record').close()};
+  for(const button of document.querySelectorAll('[data-view]')) button.onclick=()=>setView(button.dataset.view);
+  renderOwned();renderTimeline();switchShelf($('seriesPick').value);
+  setView(location.hash==='#shelf'?'shelf':location.hash==='#owned'?'owned':'timeline');
+}
+async function loadLibrary(){
+  const embedded=$('snapshot');
+  if(embedded)return JSON.parse(embedded.textContent);
+  const response=await fetch('data.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  return response.json();
+}
+loadLibrary().then(start).catch(err=>{console.error(err);$('error').hidden=false});
 </script>
 </body>
 </html>

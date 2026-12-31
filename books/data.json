@@ -1,11 +1,13 @@
 {
-  "version": 1,
-  "updated": "2026-12-16",
+  "version": 2,
+  "updated": "2026-12-31",
   "note": "冬的实体藏书主账。一件实物一条记录；同书不同版本分别登记。",
   "authors": [
     {
       "id": "modiano",
       "name": "帕特里克·莫迪亚诺",
+      "room": "莫迪亚诺馆",
+      "subtitle": "Memory, absence, Paris",
       "language": "法语",
       "scope": "小说与叙事；另列已收藏的插图小说",
       "works": [
@@ -41,11 +43,201 @@
         {"year":2021,"originalTitle":"Chevreuse","cnTitle":"Chevreuse","type":"小说"},
         {"year":2023,"originalTitle":"La Danseuse","cnTitle":"La Danseuse","type":"小说"}
       ]
+    },
+    {
+      "id": "brezina",
+      "name": "托马斯·布热齐纳",
+      "room": "布热齐纳馆",
+      "subtitle": "Thomas Brezina",
+      "scope": "仅列已登记的藏书，原作首版年份待核对",
+      "works": []
+    }
+  ],
+  "series": [
+    {
+      "id": "tiger",
+      "name": "冒险小虎队",
+      "theme": "tiger",
+      "subtitle": "第四只小虎  ·  Winter",
+      "authorId": "brezina",
+      "editions": [
+        {
+          "id": "classic",
+          "name": "经典版",
+          "titles": [
+            "“恶魔”号之谜",
+            "死亡海岸",
+            "木乃伊汽车",
+            "大雪怪",
+            "巫婆沼泽",
+            "非洲之旅",
+            "威尼斯惊魂",
+            "神秘的头盔",
+            "幽灵飞机",
+            "直升机梦魇",
+            "法老王的咒语",
+            "马场闹“鬼”记",
+            "雷神庙寻宝之旅",
+            "机器骑士",
+            "银豹宫殿",
+            "河边寻宝",
+            "课堂“幽灵”",
+            "神秘的“吸血鬼”",
+            "恐龙的坟墓",
+            "互联网上的匪徒",
+            "智擒黑帮",
+            "山下阴谋",
+            "喷火面具",
+            "球场“鬼怪”",
+            "灰色别墅的秘密",
+            "无面骑士",
+            "火眼",
+            "来自“太空”的蓝色怪人",
+            "被遗忘的土牢",
+            "魔爪"
+          ],
+          "alias": "普通版"
+        },
+        {
+          "id": "growth",
+          "name": "超级成长版",
+          "titles": [
+            "疯狂的黄金",
+            "林中飘过白衣女人",
+            "会流泪的骷髅",
+            "一张被“幽灵”纠缠的旧照片",
+            "被诅咒的海底城堡",
+            "滴血的龙",
+            "解开死亡密码",
+            "武士宝刀之谜",
+            "沉默的证人",
+            "来自亡者的信件"
+          ]
+        },
+        {
+          "id": "super",
+          "name": "超级版",
+          "titles": [
+            "毒药博士的恐怖计划",
+            "孤岛紧急呼救",
+            "“鬼屋”惊魂",
+            "寻找沉睡千年的法老",
+            "被困于石器时代",
+            "太空陵墓",
+            "消失在女巫狂欢夜",
+            "捉拿隐身大盗",
+            "间谍在行动",
+            "可怕的魔术"
+          ]
+        },
+        {
+          "id": "upgrade",
+          "name": "升级版",
+          "titles": [
+            "女巫沼泽地 & 死鬼城堡",
+            "非洲死亡禁区 & 夏令营的麻烦事",
+            "在威尼斯潜行 & 别惹蝎子",
+            "了不起的囚徒 & 鲨海13小时",
+            "大战维京海盗 & 外星人的幸运石",
+            "鬼船之谜 & 惊魂恐龙岛",
+            "高山雪怪 & 寻找救命的毒药",
+            "空中伸来夺魂手 & 绑架木乃伊",
+            "法老王在诅咒 & 诡秘的绿桶",
+            "亡命海岸 & 被加密的盔甲",
+            "幽灵马 & 不能说的狗秘密",
+            "第6张藏宝图 & 骷髅咒",
+            "伦敦紧急呼救 & 禁闭岛"
+          ]
+        },
+        {
+          "id": "forward",
+          "name": "挺进版",
+          "titles": [
+            "寻找失落的宝藏 & 夜半隐形人",
+            "步步惊心河 & 盗梦贼",
+            "白日“鬼”呻吟 & 最后一份遗嘱",
+            "墓地“吸血鬼” & 小丑回魂夜",
+            "恐龙葬地 & 史前怪兽在尖叫",
+            "永不消失的魔咒 & 被困食人鱼岛",
+            "蒙面人在行动 & 强盗谷",
+            "悬崖上的谎言 & 穿越魔鬼沼泽",
+            "猫头里的秘密 & 危险的北欧海盗",
+            "赛场凶魔 & 无人小屋的炊烟",
+            "别靠近郊外灰色别墅 & 午夜幽灵密会",
+            "马背上的无脸骑士 & 万圣夜，恐怖夜",
+            "海怪的火眼 & 带毒的护身符",
+            "太空走来蓝色怪人 & 人皮面具",
+            "地下13米的土牢 & 海湾绝命杀手",
+            "魔鬼海 & 地狱实验室",
+            "夺命木乃伊 & 十字架下第三只手"
+          ]
+        }
+      ],
+      "memories": [
+        {
+          "title": "疯狂的黄金",
+          "note": "八岁左右买的第一本正版，后来弄丢了。"
+        },
+        {
+          "title": "沉默的证人",
+          "note": "小时候有过一本正版。"
+        },
+        {
+          "title": "林中飘过白衣女人",
+          "note": "小时候买过。"
+        },
+        {
+          "title": "会流泪的骷髅",
+          "note": "小时候买过。"
+        }
+      ]
+    },
+    {
+      "id": "exile",
+      "name": "在记忆中流亡",
+      "subtitle": "上海译文出版社",
+      "authorId": "modiano",
+      "editions": [
+        {
+          "id": "box",
+          "name": "精装礼盒",
+          "titles": [
+            "废墟的花朵",
+            "狗样的春天"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detective",
+      "name": "小虎神探队",
+      "subtitle": "《第四只小虎》补读书单",
+      "authorId": "brezina",
+      "editions": [
+        {
+          "id": "selected",
+          "name": "手册选读",
+          "titles": [
+            "僵尸小店的阴谋",
+            "深水怪兽",
+            "神秘的海底绿光",
+            "会行走的神灯",
+            "沙暴巨人",
+            "厄运猫头鹰",
+            "亚特兰蒂斯之书"
+          ],
+          "subset": true
+        }
+      ]
     }
   ],
   "items": [
     {
       "id": "modiano-place-etoile-home",
+      "authorId": "modiano",
+      "acquired": "早年",
+      "acquisitionNote": "顺序待补",
+      "acquisitionOrder": 90,
       "ownership": "待核实",
       "title": "星形广场",
       "author": "帕特里克·莫迪亚诺",
@@ -63,6 +255,10 @@
     },
     {
       "id": "modiano-ring-roads-home",
+      "authorId": "modiano",
+      "acquired": "早年",
+      "acquisitionNote": "顺序待补",
+      "acquisitionOrder": 90,
       "ownership": "待核实",
       "title": "环城大道",
       "author": "帕特里克·莫迪亚诺",
@@ -80,6 +276,8 @@
     },
     {
       "id": "modiano-villa-triste-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "凄凉别墅",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Villa Triste",
@@ -97,6 +295,10 @@
     },
     {
       "id": "modiano-dark-shops-home",
+      "authorId": "modiano",
+      "acquired": "约2014年",
+      "acquisitionNote": "第2本莫迪亚诺",
+      "acquisitionOrder": 2,
       "title": "暗店街",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Rue des boutiques obscures",
@@ -113,6 +315,8 @@
     },
     {
       "id": "modiano-catherine-certitude-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "多抓鱼三册",
       "title": "戴眼镜的女孩",
       "author": "帕特里克·莫迪亚诺、让-雅克·桑贝",
       "originalTitle": "Catherine Certitude",
@@ -131,6 +335,8 @@
     },
     {
       "id": "modiano-honeymoon-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "蜜月旅行",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Voyage de noces",
@@ -148,6 +354,11 @@
     },
     {
       "id": "modiano-flowers-ruin-home",
+      "authorId": "modiano",
+      "seriesId": "exile",
+      "editionId": "box",
+      "acquisitionNote": "带到上海并读完",
+      "acquisitionOrder": 80,
       "title": "废墟的花朵",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Fleurs de ruine",
@@ -165,6 +376,11 @@
     },
     {
       "id": "modiano-spring-dog-home",
+      "authorId": "modiano",
+      "seriesId": "exile",
+      "editionId": "box",
+      "acquisitionNote": "带到上海并读完",
+      "acquisitionOrder": 80,
       "title": "狗样的春天",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Chien de printemps",
@@ -182,6 +398,8 @@
     },
     {
       "id": "modiano-beyond-oblivion-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "来自遗忘的最深处",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Du plus loin de l’oubli",
@@ -199,6 +417,8 @@
     },
     {
       "id": "modiano-dora-bruder-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "多拉·布吕代",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Dora Bruder",
@@ -216,6 +436,10 @@
     },
     {
       "id": "modiano-night-accident-home",
+      "authorId": "modiano",
+      "acquired": "早年",
+      "acquisitionNote": "顺序待补",
+      "acquisitionOrder": 90,
       "title": "夜半撞车",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Accident nocturne",
@@ -232,6 +456,8 @@
     },
     {
       "id": "modiano-pedigree-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "家谱",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Un pedigree",
@@ -249,6 +475,10 @@
     },
     {
       "id": "modiano-lost-youth-cafe-home",
+      "authorId": "modiano",
+      "acquired": "2014",
+      "acquisitionNote": "第1本莫迪亚诺",
+      "acquisitionOrder": 1,
       "title": "青春咖啡馆",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Dans le café de la jeunesse perdue",
@@ -265,6 +495,8 @@
     },
     {
       "id": "modiano-lost-youth-cafe-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "精装六册到家",
       "title": "青春咖啡馆",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Dans le café de la jeunesse perdue",
@@ -282,6 +514,8 @@
     },
     {
       "id": "modiano-horizon-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "多抓鱼三册",
       "title": "地平线",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "L’Horizon",
@@ -299,6 +533,8 @@
     },
     {
       "id": "modiano-invisible-ink-2026",
+      "authorId": "modiano",
+      "acquisitionNote": "多抓鱼三册",
       "title": "隐形墨水",
       "author": "帕特里克·莫迪亚诺",
       "originalTitle": "Encre sympathique",
@@ -313,6 +549,69 @@
       "note": "办美签排队时读完，很喜欢。",
       "collection": "莫迪亚诺",
       "tone": "#576678"
+    },
+    {
+      "id": "tiger-classic-steamer",
+      "authorId": "brezina",
+      "seriesId": "tiger",
+      "editionId": "classic",
+      "title": "“恶魔”号之谜",
+      "author": "托马斯·布热齐纳",
+      "publisher": "浙江少年儿童出版社",
+      "status": "已读",
+      "source": "多抓鱼",
+      "observedOn": "2026-12-28",
+      "collection": "冒险小虎队",
+      "motif": "steamer",
+      "tone": "#2d5567",
+      "readOn": "2026-12-28",
+      "decoder": true,
+      "note": "这个阅读体验和我小的时候看小虎队的时候的阅读体验简直一模一样。"
+    },
+    {
+      "id": "tiger-classic-beacon",
+      "authorId": "brezina",
+      "seriesId": "tiger",
+      "editionId": "classic",
+      "title": "死亡海岸",
+      "author": "托马斯·布热齐纳",
+      "publisher": "浙江少年儿童出版社",
+      "status": "未拆封",
+      "source": "多抓鱼",
+      "observedOn": "2026-12-28",
+      "collection": "冒险小虎队",
+      "motif": "beacon",
+      "tone": "#46665f"
+    },
+    {
+      "id": "tiger-classic-road",
+      "authorId": "brezina",
+      "seriesId": "tiger",
+      "editionId": "classic",
+      "title": "木乃伊汽车",
+      "author": "托马斯·布热齐纳",
+      "publisher": "浙江少年儿童出版社",
+      "status": "未拆封",
+      "source": "多抓鱼",
+      "observedOn": "2026-12-28",
+      "collection": "冒险小虎队",
+      "motif": "road",
+      "tone": "#9f5139"
+    },
+    {
+      "id": "tiger-classic-peak",
+      "authorId": "brezina",
+      "seriesId": "tiger",
+      "editionId": "classic",
+      "title": "大雪怪",
+      "author": "托马斯·布热齐纳",
+      "publisher": "浙江少年儿童出版社",
+      "status": "未拆封",
+      "source": "多抓鱼",
+      "observedOn": "2026-12-28",
+      "collection": "冒险小虎队",
+      "motif": "peak",
+      "tone": "#55597a"
     }
   ]
 }
