@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "fingerprint": "iistcU79vAYZjmM1zn6A2Apf17ENsvY4oMiW5avbLRc=",
+  "iv": "gbJzfW2ax3mn6l0C",
+  "wrapped_key": "jLVNOP3p8nrVLDLq89ViKVkVE/wFvXxhuiuN1obTK5uTzB+qSzTK5/yjxLZZyr6xKZYYGrx7g2LPVx97cmk9bCBSAbTGCdu5e+GlWDiFatqWE/MQONElnTnQvRL8XwNFcLHN3LVsSZV23C4yhMHfxEZl0Fs2n+yWw3hqQyhtByTgcgTEkuFlbVZ0jRgL5PHhNdp2NDlgn7/tzuTYiCGZb+lclfZY7qjdbwVQeM7aZq+Ga74kSduq3brRyMxAF/c1gO5R4ZTzS7ymeLEXmLgzBNsFk5w/Jj8UXLpE6LBdIHwqMh8ZnPP1/Vt5YrEqKeCfBWdsi5U9g5qG//NKFW9uyVrxZEy3Nigh4zeomJsUpMq3t0z7hiWObk+AHo3I/JJmqmYss9XbxJfDrMasnZ6r61zMr8Rl4x7CWs7izepzquPGHeREWqOj5vWrpjQGUOqewA8QE74/c28eUiJMhCBmfiHzcjBsyx+KlAyCQm/cnDV0YXEHrcEoA9+yjyauy236",
+  "parts": [
+    "entries/e687acc5a6d74d278713f0bcc90cec0f-p00.json",
+    "entries/e687acc5a6d74d278713f0bcc90cec0f-p01.json",
+    "entries/e687acc5a6d74d278713f0bcc90cec0f-p02.json",
+    "entries/e687acc5a6d74d278713f0bcc90cec0f-p03.json",
+    "entries/e687acc5a6d74d278713f0bcc90cec0f-p04.json"
+  ]
+}
