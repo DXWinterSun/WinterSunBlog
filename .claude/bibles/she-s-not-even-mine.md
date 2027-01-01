@@ -50,6 +50,24 @@
 
 19. [替他挑衬衫的那个人](she-s-not-even-mine-revised/ch19.md)　派对后的厨房。五周后 Carl 来拿备用钥匙，撞见你打扮好去见 Euan。星期日约了晚饭。
 
+20. [刚才那一下](she-s-not-even-mine-revised/ch20.md)　和 Euan 在一起的一个晚上。那滴水让你想起了 Carl。
+
+21. [你说的是 Carl Morck 吗？](she-s-not-even-mine-revised/ch21.md)　在炸鱼店遇见 Rose。你们两个对 Carl 说的两分钟各有各的理解。
+
+22. [挂了，再给我打过来](she-s-not-even-mine-revised/ch22.md)　Dennis 的退休聚会。凌晨的电话、校门口的花摊和第二天的红邮筒。
+
+23. [还有什么想带走的？](she-s-not-even-mine-revised/ch23.md)　回到搬家那天。新家冰箱里放着两块牛排，你还想带走一把椅子。
+
+24. [再让我转一圈](she-s-not-even-mine-revised/ch24.md)　星期六，旧电影院。Carl 邀你跳了第一支舞。
+
+25. [从星期五有没有空开始](she-s-not-even-mine-revised/ch25.md)　星期二收衣服时的一通电话。你们约好星期五一起吃晚饭。
+
+26. [你来接我的这一天](she-s-not-even-mine-revised/ch26.md)　星期三的早饭和星期五的酒红丝绒裙。去餐厅以前，你们在公寓里接了吻。
+
+27. [七点半，玻璃房](she-s-not-even-mine-revised/ch27.md)　七点半的玻璃房。靠窗那桌有三把椅子，花坐了一把。
+
+28. [我爸爸眼光一向很好](she-s-not-even-mine-revised/ch28.md)　晚餐后的钢琴酒吧。Tom 过来搭讪，后来你和 Carl 握了手。
+
 ## 已出现的线索
 
 - 第一章的七秒新闻在放学时又被提起，周一校门口的视频也有七秒。
@@ -60,3 +78,7 @@
 - 第十四章的楼梯上，Carl 只听到 Winter 说还没想好怎么开头。第十五至十七章的问卷与相片从两面展开，Winter 不知道 Carl 看见过标题。
 - 第十八、十九章里的第一次共舞还没有发生。厨房里只有 Winter 一个人。Carl 在车里想起的婚礼只是一幅想象。
 - 第十九章结束在星期五深夜。星期日的晚饭已约好，Euan 和 Murphy 会来。Martin 约好次日上午去看长桌。
+
+- 第二十至二十三章。Winter 的念头没有讲给 Carl。她和 Rose 在炸鱼店聊起他的脾气。Dennis 退休那晚，Carl 说起大学门口的花摊。搬家那天是回叙。
+- 第二十四至二十六章。从旧电影院里那一支舞，到礼拜二约会的电话，再到星期五傍晚来接她。两个人都说了喜欢。Carl 终于当面叫她宝贝。
+- 第二十七至二十八章。玻璃房晚餐和隔壁楼上的钢琴。她约他星期六上午十点在自己家吃早饭。他说九点半到。
