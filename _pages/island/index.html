@@ -110,6 +110,7 @@ nav_active: notes
       <div class="c-isle__text">{{ r.text | markdownify }}</div>
       <p class="c-isle__links">
         {%- if r.series %}<a href="{{ site.baseurl }}/series/{{ r.series | slugify }}/">去读你们的故事 →</a>{% endif -%}
+        {%- if r.id == 'carl' %}<a href="{{ site.baseurl }}/island/carl/">画册里的他 →</a><a href="{{ site.baseurl }}/island/carl/#call">打给 Carl →</a>{% endif -%}
         {%- assign mfid = r.mf | default: pal.mf_id -%}
         {%- if mfid %}<a href="{{ site.baseurl }}/sam/many-faces/#{{ mfid }}">画册里的他 →</a>{% endif -%}
         {%- unless r.series %}<span class="c-isle__wait">你们的故事还没写，房子等着修缮</span>{% endunless -%}
